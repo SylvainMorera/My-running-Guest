@@ -1,13 +1,17 @@
 {
  "format": 1,
- "genereLe": "2026-11-11T10:11:31.148Z",
+ "genereLe": "2026-12-06T20:41:48.548Z",
  "sources": [
   "Plan.csv",
   "Règles.csv",
   "S1.csv",
   "S2.csv",
   "S3.csv",
-  "S4.csv"
+  "S4.csv",
+  "S5.csv",
+  "S6.csv",
+  "S7.csv",
+  "S8.csv"
  ],
  "debut": "2026-11-09",
  "seancesParSemaine": 3,
@@ -4884,14 +4888,1202 @@
    },
    "type": "Progression",
    "typeCle": "progression",
-   "objectif": "Charges et exercices fixés à partir des résultats du bloc 1.",
+   "objectif": "Force-vitesse : charges autour de 80 % du bloc 1, peu de reps, montée de barre rapide, pliométrie progressive.",
    "course": null,
    "poidsSheet": "",
    "fractionneSheet": "",
    "retourSheet": "",
-   "titre": null,
-   "consigne": null,
-   "seances": null
+   "titre": "Semaine 5 · du 7/12 au 13/12/2026 · Bloc 2 : Force-vitesse et pliométrie · Progression",
+   "consigne": "Force-vitesse : charges autour de 80 % du bloc 1, peu de reps, montée de barre la plus rapide possible, pliométrie progressive. Charges de départ calculées sur les charges prévues du bloc 1 : à corriger avec tes charges réellement réalisées.",
+   "seances": [
+    {
+     "n": 1,
+     "nom": "Jambes",
+     "jour": "lundi",
+     "jourIndex": 1,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 10,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "rameur-ou-velo-facile",
+         "nom": "Rameur ou vélo facile",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 min",
+         "remarques": "Rythme facile",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "mobilite-chevilles-et-hanches",
+         "nom": "Mobilité chevilles et hanches",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "2 min",
+         "remarques": "Cercles de chevilles, fentes dynamiques, ouverture de hanche",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "2 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "cars-standing-hip",
+         "nom": "CARS standing Hip",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3/3",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3/3"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "flexion-dorsale-de-cheville-avec-elastique",
+         "nom": "Flexion dorsale de cheville avec élastique",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1'/1'",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "1'/1'"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "kb-hip-flexor",
+         "nom": "KB Hip flexor",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 x 6/6 + 8/8\nNo rest",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 x 6/6 + 8/8\nNo rest"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "hip-extension-activation",
+         "nom": "Hip extension activation",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC pliométrie",
+       "minutes": 6,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "pogos",
+         "nom": "Pogos",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 15 appuis",
+         "remarques": "Talons légers, contact court, jambes presque tendues.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 15,
+          "unite": "",
+          "repsTexte": "appuis",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "saut-vertical-sans-elan-cmj",
+         "nom": "Saut vertical sans élan (CMJ)",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 4 · R 60\"",
+         "remarques": "Réception souple sur les deux pieds, rester 2 s en position avant de repartir. Éviter : réception jambes tendues, genoux qui rentrent.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 4,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 60,
+          "recupTexte": "60\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC force",
+       "minutes": 30,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "squat-arriere",
+         "nom": "Squat arrière",
+         "cle": "squat-arriere",
+         "chargePrevue": "47,5 kg",
+         "prescription": "4 × 3 · RPE 6-7 · Tempo 2-0-X · R 3'",
+         "remarques": "Descente contrôlée, montée la plus rapide possible : l'intention de vitesse compte autant que la charge. Arrêter la série si la barre ralentit nettement. Éviter : genoux qui rentrent, talons qui décollent.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "6-7",
+          "tempo": "2-0-X",
+          "recupSec": 180,
+          "recupTexte": "3'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 47.5,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "souleve-de-terre",
+         "nom": "Soulevé de terre",
+         "cle": "souleve-de-terre",
+         "chargePrevue": "47,5 kg",
+         "prescription": "3 × 3 · RPE 6-7 · R 3'",
+         "remarques": "Barre au-dessus du milieu du pied, dos plat, pousser le sol vite. Reposer la barre entre chaque rep. Éviter : dos arrondi, barre éloignée des jambes.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "6-7",
+          "tempo": "",
+          "recupSec": 180,
+          "recupTexte": "3'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 47.5,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "montee-sur-banc-explosive",
+         "nom": "Montée sur banc explosive",
+         "cle": null,
+         "chargePrevue": "2 × 8 kg",
+         "prescription": "3 × 5/jambe · R 90\"",
+         "remarques": "Banc à hauteur du genou, pied entier posé, pousser avec la jambe d'appui, descente contrôlée. Éviter : s'aider de la jambe arrière.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "/jambe",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": 8,
+          "mult": 2,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "leg-curl",
+         "nom": "Leg Curl",
+         "cle": null,
+         "chargePrevue": "30 kg",
+         "prescription": "3 × 5 · Tempo 1-0-2 · R 90\"",
+         "remarques": "Montée rapide, descente contrôlée.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "1-0-2",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": 30,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC prehab",
+       "minutes": 8,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "elevation-de-mollets-debout-genou-tendu",
+         "nom": "Élévation de mollets debout, genou tendu",
+         "cle": null,
+         "chargePrevue": "Poids du corps, puis 2 × 10 kg",
+         "prescription": "3 tours · 8 reps · Tempo 3-1-1 · R 30\"",
+         "remarques": "Circuit avec le Nordic curl. Éviter : rebonds sans contrôle.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 8,
+          "unite": "tours",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "3-1-1",
+          "recupSec": 30,
+          "recupTexte": "30\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "nordic-curl-assiste",
+         "nom": "Nordic curl assisté",
+         "cle": null,
+         "chargePrevue": "Élastique ou main au sol",
+         "prescription": "3 tours · 4 reps · descente en 4 s",
+         "remarques": "Remonter avec les mains. Éviter : hanches qui plient.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 4,
+          "unite": "tours",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "descente en 4 s"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 5,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "etirements-ischios-mollets-flechisseurs-de-hanche",
+         "nom": "Étirements ischios, mollets, fléchisseurs de hanche",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "30\" par groupe",
+         "remarques": "Tension progressive, sans à-coups ni douleur, respiration lente.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "30\" par groupe"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "respiration-lente",
+         "nom": "Respiration lente",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 min",
+         "remarques": "Inspirer par le nez, expirer plus longtemps qu'on inspire.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "1 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "nom": "Tronc et prévention",
+     "jour": "mardi",
+     "jourIndex": 2,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 8,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "chat-vache",
+         "nom": "Chat-vache",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 × 10",
+         "remarques": "Mouvement lent",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "respiration-90-90",
+         "nom": "Respiration 90/90",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "6 respirations",
+         "remarques": "Sur le dos, hanches et genoux à 90°, pieds au mur ; expirer à fond, côtes basses, lombaires au sol.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "6 respirations"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "dead-bug-leger",
+         "nom": "Dead bug léger",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 × 6/côté",
+         "remarques": "Lombaires collées au sol, bras et jambe opposés, mouvement lent.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 6,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "marche-laterale-elastique",
+         "nom": "Marche latérale élastique",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "1 × 10 pas/côté",
+         "remarques": "Genoux légèrement fléchis, élastique toujours tendu. Éviter : genoux qui rentrent.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "pas/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC tronc",
+       "minutes": 28,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "planche-frontale",
+         "nom": "Planche frontale",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 40\" · R 45\"",
+         "remarques": "Bassin légèrement rétroversé, fessiers serrés. Éviter : creux lombaire.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 40,
+          "unite": "s",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 45,
+          "recupTexte": "45\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "pallof-press-elastique",
+         "nom": "Pallof press (élastique)",
+         "cle": null,
+         "chargePrevue": "Élastique moyen",
+         "prescription": "3 × 12/côté · R 45\"",
+         "remarques": "Rester de face, sans tourner le buste.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 12,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 45,
+          "recupTexte": "45\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "planche-laterale",
+         "nom": "Planche latérale",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 40\"/côté",
+         "remarques": "Corps aligné. Éviter : bassin qui tombe.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 40,
+          "unite": "s",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "dead-bug",
+         "nom": "Dead bug",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 8/côté · extension en 4 s, pause 2 s",
+         "remarques": "Lombaires collées au sol.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "extension en 4 s, pause 2 s"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC prehab hanches et chevilles",
+       "minutes": 14,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "marche-laterale-elastique-2",
+         "nom": "Marche latérale élastique",
+         "cle": null,
+         "chargePrevue": "Élastique autour des genoux",
+         "prescription": "3 × 12 pas/côté",
+         "remarques": "Moyen fessier",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 12,
+          "unite": "",
+          "repsTexte": "pas/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "chevilles-eversion-et-inversion",
+         "nom": "Chevilles : éversion et inversion",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "2 × 15",
+         "remarques": "Mouvement lent",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 15,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "marche-sur-les-talons",
+         "nom": "Marche sur les talons",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 20 m",
+         "remarques": "Tibial antérieur",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 20,
+          "unite": "m",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "equilibre-unipodal-sur-coussin-instable",
+         "nom": "Équilibre unipodal sur coussin instable",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 30\"/jambe",
+         "remarques": "Genou légèrement fléchi, bassin horizontal, regard devant.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 30,
+          "unite": "s",
+          "repsTexte": "/jambe",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC pliométrie légère",
+       "minutes": 5,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "pogos",
+         "nom": "Pogos",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 20 appuis",
+         "remarques": "Talons légers, contact court, jambes presque tendues. Éviter : sauts trop hauts.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 20,
+          "unite": "",
+          "repsTexte": "appuis",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 5,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "respiration-et-mobilite-des-hanches",
+         "nom": "Respiration et mobilité des hanches",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "5 min",
+         "remarques": "Mouvements amples et lents, sans forcer en fin d'amplitude.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "5 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "nom": "Haut du corps",
+     "jour": "jeudi",
+     "jourIndex": 4,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 8,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "rameur",
+         "nom": "Rameur",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 min",
+         "remarques": "Facile",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "rotations-d-epaules-a-l-elastique",
+         "nom": "Rotations d'épaules à l'élastique",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "2 × 10",
+         "remarques": "Bras tendus, écarter les mains si ça bloque. Éviter : cambrer.",
+         "saisie": "case",
+         "p": {
+          "series": 2,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "pompes-scapulaires",
+         "nom": "Pompes scapulaires",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 8",
+         "remarques": "Bras tendus, rapprocher puis écarter les omoplates sans plier les coudes.",
+         "saisie": "case",
+         "p": {
+          "series": 2,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "developpe-couche-a-vide",
+         "nom": "Développé couché à vide",
+         "cle": null,
+         "chargePrevue": "Barre seule",
+         "prescription": "1 série",
+         "remarques": "Même placement que les séries : omoplates serrées, pieds au sol.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC force",
+       "minutes": 41,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "tractions-strictes",
+         "nom": "Tractions strictes",
+         "cle": "tractions-strictes",
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 séries · max − 3 reps · R 2'",
+         "remarques": "Montée rapide, descente contrôlée. Éviter : balancer le corps.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "max − 3 reps",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 120,
+          "recupTexte": "2'",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "developpe-couche",
+         "nom": "Développé couché",
+         "cle": "developpe-couche",
+         "chargePrevue": "35 kg",
+         "prescription": "4 × 3 · RPE 6-7 · Tempo 2-0-X · R 2'",
+         "remarques": "Descente contrôlée, poussée rapide. Omoplates serrées, pieds au sol. Éviter : fesses qui décollent, rebond sur la poitrine.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "6-7",
+          "tempo": "2-0-X",
+          "recupSec": 120,
+          "recupTexte": "2'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 35,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "rowing-haltere-unilateral",
+         "nom": "Rowing haltère unilatéral",
+         "cle": null,
+         "chargePrevue": "14 à 18 kg",
+         "prescription": "3 × 6/côté · R 60\"",
+         "remarques": "Repère de départ. Dos plat, coude vers la hanche.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 6,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 60,
+          "recupTexte": "60\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": 14,
+          "max": 18
+         }
+        },
+        {
+         "id": "developpe-militaire-halteres-debout",
+         "nom": "Développé militaire haltères debout",
+         "cle": null,
+         "chargePrevue": "10 à 12 kg par main",
+         "prescription": "3 × 5 · R 90\"",
+         "remarques": "Repère de départ. Tronc gainé, ne pas cambrer.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 2,
+          "min": 10,
+          "max": 12
+         }
+        },
+        {
+         "id": "marche-du-fermier",
+         "nom": "Marche du fermier",
+         "cle": null,
+         "chargePrevue": "16 à 20 kg par main",
+         "prescription": "3 × 30 m",
+         "remarques": "Repère de départ. Épaules basses, buste droit.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 30,
+          "unite": "m",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 2,
+          "min": 16,
+          "max": 20
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 6,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "etirements-pectoraux-dorsaux-epaules",
+         "nom": "Étirements pectoraux, dorsaux, épaules",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "6 min",
+         "remarques": "Respiration lente",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "6 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 6,
@@ -4906,14 +6098,1254 @@
    },
    "type": "Progression",
    "typeCle": "progression",
-   "objectif": "Charges et exercices fixés à partir des résultats du bloc 1.",
+   "objectif": "Progression : monter la charge si toutes les séries étaient à RPE 7 ou moins et la vitesse de barre conservée.",
    "course": null,
    "poidsSheet": "",
    "fractionneSheet": "",
    "retourSheet": "",
-   "titre": null,
-   "consigne": null,
-   "seances": null
+   "titre": "Semaine 6 · du 14/12 au 20/12/2026 · Bloc 2 : Force-vitesse et pliométrie · Progression",
+   "consigne": "Progression : monter la charge si toutes les séries étaient à RPE 7 ou moins et la vitesse de barre conservée. Pliométrie : un exercice de plus.",
+   "seances": [
+    {
+     "n": 1,
+     "nom": "Jambes",
+     "jour": "lundi",
+     "jourIndex": 1,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 10,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "rameur-ou-velo-facile",
+         "nom": "Rameur ou vélo facile",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 min",
+         "remarques": "Rythme facile",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "mobilite-chevilles-et-hanches",
+         "nom": "Mobilité chevilles et hanches",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "2 min",
+         "remarques": "Cercles de chevilles, fentes dynamiques, ouverture de hanche",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "2 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "cars-standing-hip",
+         "nom": "CARS standing Hip",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3/3",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3/3"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "flexion-dorsale-de-cheville-avec-elastique",
+         "nom": "Flexion dorsale de cheville avec élastique",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1'/1'",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "1'/1'"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "kb-hip-flexor",
+         "nom": "KB Hip flexor",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 x 6/6 + 8/8\nNo rest",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 x 6/6 + 8/8\nNo rest"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "hip-extension-activation",
+         "nom": "Hip extension activation",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC pliométrie",
+       "minutes": 6,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "pogos",
+         "nom": "Pogos",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 15 appuis",
+         "remarques": "Talons légers, contact court, jambes presque tendues.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 15,
+          "unite": "",
+          "repsTexte": "appuis",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "saut-vertical-sans-elan-cmj",
+         "nom": "Saut vertical sans élan (CMJ)",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 5 · R 60\"",
+         "remarques": "Réception souple, jambes pas tendues. Éviter : genoux qui rentrent.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 60,
+          "recupTexte": "60\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "saut-en-longueur-sans-elan",
+         "nom": "Saut en longueur sans élan",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 3 · R 60\"",
+         "remarques": "Réception stable avant de repartir.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 60,
+          "recupTexte": "60\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC force",
+       "minutes": 30,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "squat-arriere",
+         "nom": "Squat arrière",
+         "cle": "squat-arriere",
+         "chargePrevue": "50 kg",
+         "prescription": "4 × 3 · RPE 7 · Tempo 2-0-X · R 3'",
+         "remarques": "Descente contrôlée, montée la plus rapide possible : l'intention de vitesse compte autant que la charge. Arrêter la série si la barre ralentit nettement. Éviter : genoux qui rentrent, talons qui décollent.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "7",
+          "tempo": "2-0-X",
+          "recupSec": 180,
+          "recupTexte": "3'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 50,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "souleve-de-terre",
+         "nom": "Soulevé de terre",
+         "cle": "souleve-de-terre",
+         "chargePrevue": "50 kg",
+         "prescription": "3 × 3 · RPE 7 · R 3'",
+         "remarques": "Barre au-dessus du milieu du pied, dos plat, pousser le sol vite. Reposer la barre entre chaque rep. Éviter : dos arrondi, barre éloignée des jambes.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "7",
+          "tempo": "",
+          "recupSec": 180,
+          "recupTexte": "3'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 50,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "montee-sur-banc-explosive",
+         "nom": "Montée sur banc explosive",
+         "cle": null,
+         "chargePrevue": "2 × 10 kg",
+         "prescription": "3 × 5/jambe · R 90\"",
+         "remarques": "Banc à hauteur du genou, pied entier posé, pousser avec la jambe d'appui, descente contrôlée. Éviter : s'aider de la jambe arrière.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "/jambe",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": 10,
+          "mult": 2,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "leg-curl",
+         "nom": "Leg Curl",
+         "cle": null,
+         "chargePrevue": "30 kg",
+         "prescription": "4 × 5 · Tempo 1-0-2 · R 90\"",
+         "remarques": "Montée rapide, descente contrôlée.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "1-0-2",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": 30,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC prehab",
+       "minutes": 8,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "elevation-de-mollets-debout-genou-tendu",
+         "nom": "Élévation de mollets debout, genou tendu",
+         "cle": null,
+         "chargePrevue": "Poids du corps, puis 2 × 10 kg",
+         "prescription": "3 tours · 8 reps · Tempo 3-1-1 · R 30\"",
+         "remarques": "Circuit avec le Nordic curl. Éviter : rebonds sans contrôle.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 8,
+          "unite": "tours",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "3-1-1",
+          "recupSec": 30,
+          "recupTexte": "30\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "nordic-curl-assiste",
+         "nom": "Nordic curl assisté",
+         "cle": null,
+         "chargePrevue": "Élastique ou main au sol",
+         "prescription": "3 tours · 4 reps · descente en 4 s",
+         "remarques": "Remonter avec les mains. Éviter : hanches qui plient.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 4,
+          "unite": "tours",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "descente en 4 s"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 5,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "etirements-ischios-mollets-flechisseurs-de-hanche",
+         "nom": "Étirements ischios, mollets, fléchisseurs de hanche",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "30\" par groupe",
+         "remarques": "Tension progressive, sans à-coups ni douleur, respiration lente.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "30\" par groupe"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "respiration-lente",
+         "nom": "Respiration lente",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 min",
+         "remarques": "Inspirer par le nez, expirer plus longtemps qu'on inspire.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "1 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "nom": "Tronc et prévention",
+     "jour": "mardi",
+     "jourIndex": 2,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 8,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "chat-vache",
+         "nom": "Chat-vache",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 × 10",
+         "remarques": "Mouvement lent",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "respiration-90-90",
+         "nom": "Respiration 90/90",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "6 respirations",
+         "remarques": "Sur le dos, hanches et genoux à 90°, pieds au mur ; expirer à fond, côtes basses, lombaires au sol.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "6 respirations"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "dead-bug-leger",
+         "nom": "Dead bug léger",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 × 6/côté",
+         "remarques": "Lombaires collées au sol, bras et jambe opposés, mouvement lent.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 6,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "marche-laterale-elastique",
+         "nom": "Marche latérale élastique",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "1 × 10 pas/côté",
+         "remarques": "Genoux légèrement fléchis, élastique toujours tendu. Éviter : genoux qui rentrent.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "pas/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC tronc",
+       "minutes": 28,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "planche-frontale",
+         "nom": "Planche frontale",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 40\" · R 45\"",
+         "remarques": "Bassin légèrement rétroversé, fessiers serrés. Éviter : creux lombaire.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 40,
+          "unite": "s",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 45,
+          "recupTexte": "45\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "pallof-press-elastique",
+         "nom": "Pallof press (élastique)",
+         "cle": null,
+         "chargePrevue": "Élastique moyen",
+         "prescription": "3 × 12/côté · R 45\"",
+         "remarques": "Rester de face, sans tourner le buste.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 12,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 45,
+          "recupTexte": "45\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "planche-laterale",
+         "nom": "Planche latérale",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 40\"/côté",
+         "remarques": "Corps aligné. Éviter : bassin qui tombe.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 40,
+          "unite": "s",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "dead-bug",
+         "nom": "Dead bug",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 8/côté · extension en 4 s, pause 2 s",
+         "remarques": "Lombaires collées au sol.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "extension en 4 s, pause 2 s"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC prehab hanches et chevilles",
+       "minutes": 14,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "marche-laterale-elastique-2",
+         "nom": "Marche latérale élastique",
+         "cle": null,
+         "chargePrevue": "Élastique autour des genoux",
+         "prescription": "3 × 12 pas/côté",
+         "remarques": "Moyen fessier",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 12,
+          "unite": "",
+          "repsTexte": "pas/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "chevilles-eversion-et-inversion",
+         "nom": "Chevilles : éversion et inversion",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "2 × 15",
+         "remarques": "Mouvement lent",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 15,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "marche-sur-les-talons",
+         "nom": "Marche sur les talons",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 20 m",
+         "remarques": "Tibial antérieur",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 20,
+          "unite": "m",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "equilibre-unipodal-sur-coussin-instable",
+         "nom": "Équilibre unipodal sur coussin instable",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 30\"/jambe",
+         "remarques": "Genou légèrement fléchi, bassin horizontal, regard devant.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 30,
+          "unite": "s",
+          "repsTexte": "/jambe",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC pliométrie légère",
+       "minutes": 5,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "pogos",
+         "nom": "Pogos",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 20 appuis",
+         "remarques": "Talons légers, contact court, jambes presque tendues. Éviter : sauts trop hauts.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 20,
+          "unite": "",
+          "repsTexte": "appuis",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "sauts-lateraux-patineur-court",
+         "nom": "Sauts latéraux (patineur court)",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 8/côté",
+         "remarques": "Réception stable sur un pied, genou dans l'axe.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 5,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "respiration-et-mobilite-des-hanches",
+         "nom": "Respiration et mobilité des hanches",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "5 min",
+         "remarques": "Mouvements amples et lents, sans forcer en fin d'amplitude.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "5 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "nom": "Haut du corps",
+     "jour": "jeudi",
+     "jourIndex": 4,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 8,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "rameur",
+         "nom": "Rameur",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 min",
+         "remarques": "Facile",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "rotations-d-epaules-a-l-elastique",
+         "nom": "Rotations d'épaules à l'élastique",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "2 × 10",
+         "remarques": "Bras tendus, écarter les mains si ça bloque. Éviter : cambrer.",
+         "saisie": "case",
+         "p": {
+          "series": 2,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "pompes-scapulaires",
+         "nom": "Pompes scapulaires",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 8",
+         "remarques": "Bras tendus, rapprocher puis écarter les omoplates sans plier les coudes.",
+         "saisie": "case",
+         "p": {
+          "series": 2,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "developpe-couche-a-vide",
+         "nom": "Développé couché à vide",
+         "cle": null,
+         "chargePrevue": "Barre seule",
+         "prescription": "1 série",
+         "remarques": "Même placement que les séries : omoplates serrées, pieds au sol.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC force",
+       "minutes": 41,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "tractions-strictes",
+         "nom": "Tractions strictes",
+         "cle": "tractions-strictes",
+         "chargePrevue": "Poids du corps",
+         "prescription": "4 séries · max − 3 reps · R 2'",
+         "remarques": "Montée rapide, descente contrôlée. Éviter : balancer le corps.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "max − 3 reps",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 120,
+          "recupTexte": "2'",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "developpe-couche",
+         "nom": "Développé couché",
+         "cle": "developpe-couche",
+         "chargePrevue": "37,5 kg",
+         "prescription": "4 × 3 · RPE 7 · Tempo 2-0-X · R 2'",
+         "remarques": "Descente contrôlée, poussée rapide. Omoplates serrées, pieds au sol. Éviter : fesses qui décollent, rebond sur la poitrine.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "7",
+          "tempo": "2-0-X",
+          "recupSec": 120,
+          "recupTexte": "2'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 37.5,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "rowing-haltere-unilateral",
+         "nom": "Rowing haltère unilatéral",
+         "cle": null,
+         "chargePrevue": "14 à 18 kg",
+         "prescription": "3 × 6/côté · R 60\"",
+         "remarques": "Repère de départ. Dos plat, coude vers la hanche.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 6,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 60,
+          "recupTexte": "60\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": 14,
+          "max": 18
+         }
+        },
+        {
+         "id": "developpe-militaire-halteres-debout",
+         "nom": "Développé militaire haltères debout",
+         "cle": null,
+         "chargePrevue": "10 à 12 kg par main",
+         "prescription": "3 × 5 · R 90\"",
+         "remarques": "Repère de départ. Tronc gainé, ne pas cambrer.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 2,
+          "min": 10,
+          "max": 12
+         }
+        },
+        {
+         "id": "marche-du-fermier",
+         "nom": "Marche du fermier",
+         "cle": null,
+         "chargePrevue": "16 à 20 kg par main",
+         "prescription": "3 × 30 m",
+         "remarques": "Repère de départ. Épaules basses, buste droit.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 30,
+          "unite": "m",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 2,
+          "min": 16,
+          "max": 20
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 6,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "etirements-pectoraux-dorsaux-epaules",
+         "nom": "Étirements pectoraux, dorsaux, épaules",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "6 min",
+         "remarques": "Respiration lente",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "6 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 7,
@@ -4928,14 +7360,1254 @@
    },
    "type": "Progression",
    "typeCle": "progression",
-   "objectif": "Charges et exercices fixés à partir des résultats du bloc 1.",
+   "objectif": "Progression : une série de plus sur les mouvements principaux ; pliométrie sur box bas et bondissements.",
    "course": null,
    "poidsSheet": "",
    "fractionneSheet": "",
    "retourSheet": "",
-   "titre": null,
-   "consigne": null,
-   "seances": null
+   "titre": "Semaine 7 · du 21/12 au 27/12/2026 · Bloc 2 : Force-vitesse et pliométrie · Progression",
+   "consigne": "Progression : une série de plus sur les mouvements principaux, charges inchangées ou en hausse seulement si RPE 7 ou moins. Pliométrie : sauts sur box bas et bondissements.",
+   "seances": [
+    {
+     "n": 1,
+     "nom": "Jambes",
+     "jour": "lundi",
+     "jourIndex": 1,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 10,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "rameur-ou-velo-facile",
+         "nom": "Rameur ou vélo facile",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 min",
+         "remarques": "Rythme facile",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "mobilite-chevilles-et-hanches",
+         "nom": "Mobilité chevilles et hanches",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "2 min",
+         "remarques": "Cercles de chevilles, fentes dynamiques, ouverture de hanche",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "2 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "cars-standing-hip",
+         "nom": "CARS standing Hip",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3/3",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3/3"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "flexion-dorsale-de-cheville-avec-elastique",
+         "nom": "Flexion dorsale de cheville avec élastique",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1'/1'",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "1'/1'"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "kb-hip-flexor",
+         "nom": "KB Hip flexor",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 x 6/6 + 8/8\nNo rest",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 x 6/6 + 8/8\nNo rest"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "hip-extension-activation",
+         "nom": "Hip extension activation",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC pliométrie",
+       "minutes": 6,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "pogos",
+         "nom": "Pogos",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 20 appuis",
+         "remarques": "Talons légers, contact court.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 20,
+          "unite": "",
+          "repsTexte": "appuis",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "saut-sur-box-bas",
+         "nom": "Saut sur box bas",
+         "cle": null,
+         "chargePrevue": "Box 30 à 40 cm",
+         "prescription": "3 × 4 · R 75\"",
+         "remarques": "Descendre du box en marchant, ne pas sauter vers le bas. Éviter : box trop haut.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 4,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 75,
+          "recupTexte": "75\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "bondissements-alternes",
+         "nom": "Bondissements alternés",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 15 m · R 60\"",
+         "remarques": "Poussée vers l'avant, contact court. Éviter : foulées qui s'allongent sans contrôle.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 15,
+          "unite": "m",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 60,
+          "recupTexte": "60\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC force",
+       "minutes": 30,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "squat-arriere",
+         "nom": "Squat arrière",
+         "cle": "squat-arriere",
+         "chargePrevue": "50 kg",
+         "prescription": "5 × 3 · RPE 7 · Tempo 2-0-X · R 3'",
+         "remarques": "Descente contrôlée, montée la plus rapide possible : l'intention de vitesse compte autant que la charge. Arrêter la série si la barre ralentit nettement. Éviter : genoux qui rentrent, talons qui décollent.",
+         "saisie": "series",
+         "p": {
+          "series": 5,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "7",
+          "tempo": "2-0-X",
+          "recupSec": 180,
+          "recupTexte": "3'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 50,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "souleve-de-terre",
+         "nom": "Soulevé de terre",
+         "cle": "souleve-de-terre",
+         "chargePrevue": "50 kg",
+         "prescription": "4 × 3 · RPE 7 · R 3'",
+         "remarques": "Barre au-dessus du milieu du pied, dos plat, pousser le sol vite. Reposer la barre entre chaque rep. Éviter : dos arrondi, barre éloignée des jambes.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "7",
+          "tempo": "",
+          "recupSec": 180,
+          "recupTexte": "3'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 50,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "montee-sur-banc-explosive",
+         "nom": "Montée sur banc explosive",
+         "cle": null,
+         "chargePrevue": "2 × 10 kg",
+         "prescription": "4 × 5/jambe · R 90\"",
+         "remarques": "Banc à hauteur du genou, pied entier posé, pousser avec la jambe d'appui, descente contrôlée. Éviter : s'aider de la jambe arrière.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "/jambe",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": 10,
+          "mult": 2,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "leg-curl",
+         "nom": "Leg Curl",
+         "cle": null,
+         "chargePrevue": "32,5 kg",
+         "prescription": "4 × 5 · Tempo 1-0-2 · R 90\"",
+         "remarques": "Montée rapide, descente contrôlée.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "1-0-2",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": 32.5,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC prehab",
+       "minutes": 8,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "elevation-de-mollets-debout-genou-tendu",
+         "nom": "Élévation de mollets debout, genou tendu",
+         "cle": null,
+         "chargePrevue": "Poids du corps, puis 2 × 10 kg",
+         "prescription": "3 tours · 8 reps · Tempo 3-1-1 · R 30\"",
+         "remarques": "Circuit avec le Nordic curl. Éviter : rebonds sans contrôle.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 8,
+          "unite": "tours",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "3-1-1",
+          "recupSec": 30,
+          "recupTexte": "30\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "nordic-curl-assiste",
+         "nom": "Nordic curl assisté",
+         "cle": null,
+         "chargePrevue": "Élastique ou main au sol",
+         "prescription": "3 tours · 4 reps · descente en 4 s",
+         "remarques": "Remonter avec les mains. Éviter : hanches qui plient.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 4,
+          "unite": "tours",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "descente en 4 s"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 5,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "etirements-ischios-mollets-flechisseurs-de-hanche",
+         "nom": "Étirements ischios, mollets, fléchisseurs de hanche",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "30\" par groupe",
+         "remarques": "Tension progressive, sans à-coups ni douleur, respiration lente.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "30\" par groupe"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "respiration-lente",
+         "nom": "Respiration lente",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 min",
+         "remarques": "Inspirer par le nez, expirer plus longtemps qu'on inspire.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "1 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "nom": "Tronc et prévention",
+     "jour": "mardi",
+     "jourIndex": 2,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 8,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "chat-vache",
+         "nom": "Chat-vache",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 × 10",
+         "remarques": "Mouvement lent",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "respiration-90-90",
+         "nom": "Respiration 90/90",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "6 respirations",
+         "remarques": "Sur le dos, hanches et genoux à 90°, pieds au mur ; expirer à fond, côtes basses, lombaires au sol.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "6 respirations"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "dead-bug-leger",
+         "nom": "Dead bug léger",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 × 6/côté",
+         "remarques": "Lombaires collées au sol, bras et jambe opposés, mouvement lent.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 6,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "marche-laterale-elastique",
+         "nom": "Marche latérale élastique",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "1 × 10 pas/côté",
+         "remarques": "Genoux légèrement fléchis, élastique toujours tendu. Éviter : genoux qui rentrent.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "pas/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC tronc",
+       "minutes": 28,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "planche-frontale",
+         "nom": "Planche frontale",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 40\" · R 45\"",
+         "remarques": "Bassin légèrement rétroversé, fessiers serrés. Éviter : creux lombaire.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 40,
+          "unite": "s",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 45,
+          "recupTexte": "45\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "pallof-press-elastique",
+         "nom": "Pallof press (élastique)",
+         "cle": null,
+         "chargePrevue": "Élastique moyen",
+         "prescription": "3 × 12/côté · R 45\"",
+         "remarques": "Rester de face, sans tourner le buste.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 12,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 45,
+          "recupTexte": "45\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "planche-laterale",
+         "nom": "Planche latérale",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 40\"/côté",
+         "remarques": "Corps aligné. Éviter : bassin qui tombe.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 40,
+          "unite": "s",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "dead-bug",
+         "nom": "Dead bug",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 8/côté · extension en 4 s, pause 2 s",
+         "remarques": "Lombaires collées au sol.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "extension en 4 s, pause 2 s"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC prehab hanches et chevilles",
+       "minutes": 14,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "marche-laterale-elastique-2",
+         "nom": "Marche latérale élastique",
+         "cle": null,
+         "chargePrevue": "Élastique autour des genoux",
+         "prescription": "3 × 12 pas/côté",
+         "remarques": "Moyen fessier",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 12,
+          "unite": "",
+          "repsTexte": "pas/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "chevilles-eversion-et-inversion",
+         "nom": "Chevilles : éversion et inversion",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "2 × 15",
+         "remarques": "Mouvement lent",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 15,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "marche-sur-les-talons",
+         "nom": "Marche sur les talons",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 20 m",
+         "remarques": "Tibial antérieur",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 20,
+          "unite": "m",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "equilibre-unipodal-sur-coussin-instable",
+         "nom": "Équilibre unipodal sur coussin instable",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 30\"/jambe",
+         "remarques": "Genou légèrement fléchi, bassin horizontal, regard devant.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 30,
+          "unite": "s",
+          "repsTexte": "/jambe",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC pliométrie légère",
+       "minutes": 5,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "pogos",
+         "nom": "Pogos",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 25 appuis",
+         "remarques": "Talons légers, contact court, jambes presque tendues. Éviter : sauts trop hauts.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 25,
+          "unite": "",
+          "repsTexte": "appuis",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "sauts-lateraux-patineur-court",
+         "nom": "Sauts latéraux (patineur court)",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 8/côté",
+         "remarques": "Réception stable sur un pied, genou dans l'axe.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 5,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "respiration-et-mobilite-des-hanches",
+         "nom": "Respiration et mobilité des hanches",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "5 min",
+         "remarques": "Mouvements amples et lents, sans forcer en fin d'amplitude.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "5 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "nom": "Haut du corps",
+     "jour": "jeudi",
+     "jourIndex": 4,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 8,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "rameur",
+         "nom": "Rameur",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 min",
+         "remarques": "Facile",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "rotations-d-epaules-a-l-elastique",
+         "nom": "Rotations d'épaules à l'élastique",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "2 × 10",
+         "remarques": "Bras tendus, écarter les mains si ça bloque. Éviter : cambrer.",
+         "saisie": "case",
+         "p": {
+          "series": 2,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "pompes-scapulaires",
+         "nom": "Pompes scapulaires",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 8",
+         "remarques": "Bras tendus, rapprocher puis écarter les omoplates sans plier les coudes.",
+         "saisie": "case",
+         "p": {
+          "series": 2,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "developpe-couche-a-vide",
+         "nom": "Développé couché à vide",
+         "cle": null,
+         "chargePrevue": "Barre seule",
+         "prescription": "1 série",
+         "remarques": "Même placement que les séries : omoplates serrées, pieds au sol.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC force",
+       "minutes": 41,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "tractions-strictes",
+         "nom": "Tractions strictes",
+         "cle": "tractions-strictes",
+         "chargePrevue": "Poids du corps",
+         "prescription": "4 séries · max − 3 reps · R 2'",
+         "remarques": "Montée rapide, descente contrôlée. Éviter : balancer le corps.",
+         "saisie": "series",
+         "p": {
+          "series": 4,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "max − 3 reps",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 120,
+          "recupTexte": "2'",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "developpe-couche",
+         "nom": "Développé couché",
+         "cle": "developpe-couche",
+         "chargePrevue": "37,5 kg",
+         "prescription": "5 × 3 · RPE 7 · Tempo 2-0-X · R 2'",
+         "remarques": "Descente contrôlée, poussée rapide. Omoplates serrées, pieds au sol. Éviter : fesses qui décollent, rebond sur la poitrine.",
+         "saisie": "series",
+         "p": {
+          "series": 5,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "7",
+          "tempo": "2-0-X",
+          "recupSec": 120,
+          "recupTexte": "2'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 37.5,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "rowing-haltere-unilateral",
+         "nom": "Rowing haltère unilatéral",
+         "cle": null,
+         "chargePrevue": "14 à 18 kg",
+         "prescription": "3 × 6/côté · R 60\"",
+         "remarques": "Repère de départ. Dos plat, coude vers la hanche.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 6,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 60,
+          "recupTexte": "60\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": 14,
+          "max": 18
+         }
+        },
+        {
+         "id": "developpe-militaire-halteres-debout",
+         "nom": "Développé militaire haltères debout",
+         "cle": null,
+         "chargePrevue": "10 à 12 kg par main",
+         "prescription": "3 × 5 · R 90\"",
+         "remarques": "Repère de départ. Tronc gainé, ne pas cambrer.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 2,
+          "min": 10,
+          "max": 12
+         }
+        },
+        {
+         "id": "marche-du-fermier",
+         "nom": "Marche du fermier",
+         "cle": null,
+         "chargePrevue": "16 à 20 kg par main",
+         "prescription": "3 × 30 m",
+         "remarques": "Repère de départ. Épaules basses, buste droit.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 30,
+          "unite": "m",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 2,
+          "min": 16,
+          "max": 20
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 6,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "etirements-pectoraux-dorsaux-epaules",
+         "nom": "Étirements pectoraux, dorsaux, épaules",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "6 min",
+         "remarques": "Respiration lente",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "6 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 8,
@@ -4955,9 +8627,1197 @@
    "poidsSheet": "",
    "fractionneSheet": "",
    "retourSheet": "",
-   "titre": null,
-   "consigne": null,
-   "seances": null
+   "titre": "Semaine 8 · du 28/12 au 3/1/2027 · Bloc 2 : Force-vitesse et pliométrie · Allégée",
+   "consigne": "Semaine allégée (Noël) : séries divisées par deux, charges autour de 85 % de la semaine 7. Récupération.",
+   "seances": [
+    {
+     "n": 1,
+     "nom": "Jambes",
+     "jour": "lundi",
+     "jourIndex": 1,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 10,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "rameur-ou-velo-facile",
+         "nom": "Rameur ou vélo facile",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 min",
+         "remarques": "Rythme facile",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "mobilite-chevilles-et-hanches",
+         "nom": "Mobilité chevilles et hanches",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "2 min",
+         "remarques": "Cercles de chevilles, fentes dynamiques, ouverture de hanche",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "2 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "cars-standing-hip",
+         "nom": "CARS standing Hip",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3/3",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3/3"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "flexion-dorsale-de-cheville-avec-elastique",
+         "nom": "Flexion dorsale de cheville avec élastique",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1'/1'",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "1'/1'"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "kb-hip-flexor",
+         "nom": "KB Hip flexor",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 x 6/6 + 8/8\nNo rest",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 x 6/6 + 8/8\nNo rest"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "hip-extension-activation",
+         "nom": "Hip extension activation",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "",
+         "remarques": "",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC pliométrie",
+       "minutes": 6,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "pogos",
+         "nom": "Pogos",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 15 appuis",
+         "remarques": "Talons légers, contact court.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 15,
+          "unite": "",
+          "repsTexte": "appuis",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "saut-vertical-sans-elan-cmj",
+         "nom": "Saut vertical sans élan (CMJ)",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 4 · R 60\"",
+         "remarques": "Réception souple.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 4,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 60,
+          "recupTexte": "60\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC force",
+       "minutes": 30,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "squat-arriere",
+         "nom": "Squat arrière",
+         "cle": "squat-arriere",
+         "chargePrevue": "42,5 kg",
+         "prescription": "2 × 3 · RPE 6 · Tempo 2-0-X · R 3'",
+         "remarques": "Descente contrôlée, montée la plus rapide possible : l'intention de vitesse compte autant que la charge. Arrêter la série si la barre ralentit nettement. Éviter : genoux qui rentrent, talons qui décollent.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "6",
+          "tempo": "2-0-X",
+          "recupSec": 180,
+          "recupTexte": "3'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 42.5,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "souleve-de-terre",
+         "nom": "Soulevé de terre",
+         "cle": "souleve-de-terre",
+         "chargePrevue": "42,5 kg",
+         "prescription": "2 × 3 · RPE 6 · R 3'",
+         "remarques": "Barre au-dessus du milieu du pied, dos plat, pousser le sol vite. Reposer la barre entre chaque rep. Éviter : dos arrondi, barre éloignée des jambes.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "6",
+          "tempo": "",
+          "recupSec": 180,
+          "recupTexte": "3'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 42.5,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "montee-sur-banc-explosive",
+         "nom": "Montée sur banc explosive",
+         "cle": null,
+         "chargePrevue": "2 × 8 kg",
+         "prescription": "2 × 5/jambe · R 90\"",
+         "remarques": "Banc à hauteur du genou, pied entier posé, pousser avec la jambe d'appui, descente contrôlée. Éviter : s'aider de la jambe arrière.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "/jambe",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": 8,
+          "mult": 2,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "leg-curl",
+         "nom": "Leg Curl",
+         "cle": null,
+         "chargePrevue": "30 kg",
+         "prescription": "2 × 5 · Tempo 1-0-2 · R 90\"",
+         "remarques": "Montée rapide, descente contrôlée.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "1-0-2",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": 30,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC prehab",
+       "minutes": 8,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "elevation-de-mollets-debout-genou-tendu",
+         "nom": "Élévation de mollets debout, genou tendu",
+         "cle": null,
+         "chargePrevue": "Poids du corps, puis 2 × 10 kg",
+         "prescription": "3 tours · 8 reps · Tempo 3-1-1 · R 30\"",
+         "remarques": "Circuit avec le Nordic curl. Éviter : rebonds sans contrôle.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 8,
+          "unite": "tours",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "3-1-1",
+          "recupSec": 30,
+          "recupTexte": "30\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "nordic-curl-assiste",
+         "nom": "Nordic curl assisté",
+         "cle": null,
+         "chargePrevue": "Élastique ou main au sol",
+         "prescription": "3 tours · 4 reps · descente en 4 s",
+         "remarques": "Remonter avec les mains. Éviter : hanches qui plient.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 4,
+          "unite": "tours",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "descente en 4 s"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 5,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "etirements-ischios-mollets-flechisseurs-de-hanche",
+         "nom": "Étirements ischios, mollets, fléchisseurs de hanche",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "30\" par groupe",
+         "remarques": "Tension progressive, sans à-coups ni douleur, respiration lente.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "30\" par groupe"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "respiration-lente",
+         "nom": "Respiration lente",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 min",
+         "remarques": "Inspirer par le nez, expirer plus longtemps qu'on inspire.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "1 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "nom": "Tronc et prévention",
+     "jour": "mardi",
+     "jourIndex": 2,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 8,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "chat-vache",
+         "nom": "Chat-vache",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 × 10",
+         "remarques": "Mouvement lent",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "respiration-90-90",
+         "nom": "Respiration 90/90",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "6 respirations",
+         "remarques": "Sur le dos, hanches et genoux à 90°, pieds au mur ; expirer à fond, côtes basses, lombaires au sol.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "6 respirations"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "dead-bug-leger",
+         "nom": "Dead bug léger",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "1 × 6/côté",
+         "remarques": "Lombaires collées au sol, bras et jambe opposés, mouvement lent.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 6,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "marche-laterale-elastique",
+         "nom": "Marche latérale élastique",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "1 × 10 pas/côté",
+         "remarques": "Genoux légèrement fléchis, élastique toujours tendu. Éviter : genoux qui rentrent.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "pas/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC tronc",
+       "minutes": 28,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "planche-frontale",
+         "nom": "Planche frontale",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 40\" · R 45\"",
+         "remarques": "Bassin légèrement rétroversé, fessiers serrés. Éviter : creux lombaire.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 40,
+          "unite": "s",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 45,
+          "recupTexte": "45\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "pallof-press-elastique",
+         "nom": "Pallof press (élastique)",
+         "cle": null,
+         "chargePrevue": "Élastique moyen",
+         "prescription": "3 × 12/côté · R 45\"",
+         "remarques": "Rester de face, sans tourner le buste.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 12,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 45,
+          "recupTexte": "45\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "planche-laterale",
+         "nom": "Planche latérale",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 40\"/côté",
+         "remarques": "Corps aligné. Éviter : bassin qui tombe.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 40,
+          "unite": "s",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "dead-bug",
+         "nom": "Dead bug",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "3 × 8/côté · extension en 4 s, pause 2 s",
+         "remarques": "Lombaires collées au sol.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "extension en 4 s, pause 2 s"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC prehab hanches et chevilles",
+       "minutes": 14,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "marche-laterale-elastique-2",
+         "nom": "Marche latérale élastique",
+         "cle": null,
+         "chargePrevue": "Élastique autour des genoux",
+         "prescription": "3 × 12 pas/côté",
+         "remarques": "Moyen fessier",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 12,
+          "unite": "",
+          "repsTexte": "pas/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "chevilles-eversion-et-inversion",
+         "nom": "Chevilles : éversion et inversion",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "2 × 15",
+         "remarques": "Mouvement lent",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 15,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "marche-sur-les-talons",
+         "nom": "Marche sur les talons",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 20 m",
+         "remarques": "Tibial antérieur",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 20,
+          "unite": "m",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "equilibre-unipodal-sur-coussin-instable",
+         "nom": "Équilibre unipodal sur coussin instable",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 30\"/jambe",
+         "remarques": "Genou légèrement fléchi, bassin horizontal, regard devant.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 30,
+          "unite": "s",
+          "repsTexte": "/jambe",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC pliométrie légère",
+       "minutes": 5,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "pogos",
+         "nom": "Pogos",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 15 appuis",
+         "remarques": "Talons légers, contact court, jambes presque tendues. Éviter : sauts trop hauts.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 15,
+          "unite": "",
+          "repsTexte": "appuis",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 5,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "respiration-et-mobilite-des-hanches",
+         "nom": "Respiration et mobilité des hanches",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "5 min",
+         "remarques": "Mouvements amples et lents, sans forcer en fin d'amplitude.",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "5 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "nom": "Haut du corps",
+     "jour": "jeudi",
+     "jourIndex": 4,
+     "moment": "midi",
+     "duree": "60 min",
+     "sections": [
+      {
+       "nom": "Warm up / préparation",
+       "minutes": 8,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "rameur",
+         "nom": "Rameur",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "3 min",
+         "remarques": "Facile",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "3 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "rotations-d-epaules-a-l-elastique",
+         "nom": "Rotations d'épaules à l'élastique",
+         "cle": null,
+         "chargePrevue": "Élastique",
+         "prescription": "2 × 10",
+         "remarques": "Bras tendus, écarter les mains si ça bloque. Éviter : cambrer.",
+         "saisie": "case",
+         "p": {
+          "series": 2,
+          "reps": 10,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "pompes-scapulaires",
+         "nom": "Pompes scapulaires",
+         "cle": null,
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 × 8",
+         "remarques": "Bras tendus, rapprocher puis écarter les omoplates sans plier les coudes.",
+         "saisie": "case",
+         "p": {
+          "series": 2,
+          "reps": 8,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "developpe-couche-a-vide",
+         "nom": "Développé couché à vide",
+         "cle": null,
+         "chargePrevue": "Barre seule",
+         "prescription": "1 série",
+         "remarques": "Même placement que les séries : omoplates serrées, pieds au sol.",
+         "saisie": "case",
+         "p": {
+          "series": 1,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      },
+      {
+       "nom": "BLOC force",
+       "minutes": 41,
+       "type": "travail",
+       "exercices": [
+        {
+         "id": "tractions-strictes",
+         "nom": "Tractions strictes",
+         "cle": "tractions-strictes",
+         "chargePrevue": "Poids du corps",
+         "prescription": "2 séries · max − 4 reps · R 2'",
+         "remarques": "Montée rapide, descente contrôlée. Éviter : balancer le corps.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "max − 4 reps",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 120,
+          "recupTexte": "2'",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "developpe-couche",
+         "nom": "Développé couché",
+         "cle": "developpe-couche",
+         "chargePrevue": "32,5 kg",
+         "prescription": "2 × 3 · RPE 6 · Tempo 2-0-X · R 2'",
+         "remarques": "Descente contrôlée, poussée rapide. Omoplates serrées, pieds au sol. Éviter : fesses qui décollent, rebond sur la poitrine.",
+         "saisie": "series",
+         "p": {
+          "series": 2,
+          "reps": 3,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "6",
+          "tempo": "2-0-X",
+          "recupSec": 120,
+          "recupTexte": "2'",
+          "autres": []
+         },
+         "charge": {
+          "kg": 32.5,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        },
+        {
+         "id": "rowing-haltere-unilateral",
+         "nom": "Rowing haltère unilatéral",
+         "cle": null,
+         "chargePrevue": "14 à 18 kg",
+         "prescription": "3 × 6/côté · R 60\"",
+         "remarques": "Repère de départ. Dos plat, coude vers la hanche.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 6,
+          "unite": "",
+          "repsTexte": "/côté",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 60,
+          "recupTexte": "60\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": 14,
+          "max": 18
+         }
+        },
+        {
+         "id": "developpe-militaire-halteres-debout",
+         "nom": "Développé militaire haltères debout",
+         "cle": null,
+         "chargePrevue": "10 à 12 kg par main",
+         "prescription": "3 × 5 · R 90\"",
+         "remarques": "Repère de départ. Tronc gainé, ne pas cambrer.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 5,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": 90,
+          "recupTexte": "90\"",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 2,
+          "min": 10,
+          "max": 12
+         }
+        },
+        {
+         "id": "marche-du-fermier",
+         "nom": "Marche du fermier",
+         "cle": null,
+         "chargePrevue": "16 à 20 kg par main",
+         "prescription": "3 × 30 m",
+         "remarques": "Repère de départ. Épaules basses, buste droit.",
+         "saisie": "series",
+         "p": {
+          "series": 3,
+          "reps": 30,
+          "unite": "m",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": []
+         },
+         "charge": {
+          "kg": null,
+          "mult": 2,
+          "min": 16,
+          "max": 20
+         }
+        }
+       ]
+      },
+      {
+       "nom": "Retour au calme",
+       "minutes": 6,
+       "type": "liste",
+       "exercices": [
+        {
+         "id": "etirements-pectoraux-dorsaux-epaules",
+         "nom": "Étirements pectoraux, dorsaux, épaules",
+         "cle": null,
+         "chargePrevue": "",
+         "prescription": "6 min",
+         "remarques": "Respiration lente",
+         "saisie": "case",
+         "p": {
+          "series": null,
+          "reps": null,
+          "unite": "",
+          "repsTexte": "",
+          "rpeCible": "",
+          "tempo": "",
+          "recupSec": null,
+          "recupTexte": "",
+          "autres": [
+           "6 min"
+          ]
+         },
+         "charge": {
+          "kg": null,
+          "mult": 1,
+          "min": null,
+          "max": null
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 9,
@@ -5167,6 +10027,10 @@
   "Onglet S1, ligne 48 : jour absent de « SÉANCE 3 : HAUT DU CORPS · 60 min » ; repris de l'onglet Plan (jeudi).",
   "Onglet S2, ligne 12 : « Hip extension activation » n'a que la colonne A remplie ; traité comme un exercice sans charge ni séries (pas comme une section).",
   "Onglet S3, ligne 12 : « Hip extension activation » n'a que la colonne A remplie ; traité comme un exercice sans charge ni séries (pas comme une section).",
-  "Onglet S4, ligne 12 : « Hip extension activation » n'a que la colonne A remplie ; traité comme un exercice sans charge ni séries (pas comme une section)."
+  "Onglet S4, ligne 12 : « Hip extension activation » n'a que la colonne A remplie ; traité comme un exercice sans charge ni séries (pas comme une section).",
+  "Onglet S5, ligne 12 : « Hip extension activation » n'a que la colonne A remplie ; traité comme un exercice sans charge ni séries (pas comme une section).",
+  "Onglet S6, ligne 12 : « Hip extension activation » n'a que la colonne A remplie ; traité comme un exercice sans charge ni séries (pas comme une section).",
+  "Onglet S7, ligne 12 : « Hip extension activation » n'a que la colonne A remplie ; traité comme un exercice sans charge ni séries (pas comme une section).",
+  "Onglet S8, ligne 12 : « Hip extension activation » n'a que la colonne A remplie ; traité comme un exercice sans charge ni séries (pas comme une section)."
  ]
 }
