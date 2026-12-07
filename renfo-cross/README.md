@@ -8,3 +8,7 @@
 - **Données** : stockées uniquement dans le navigateur (localStorage), rien n'est envoyé. iOS peut effacer ce stockage : onglet Données > « Sauvegarde JSON » chaque semaine (rappel le dimanche), « Restaurer une sauvegarde » pour revenir.
 - **Coller dans le Sheet** : Données > « Copier les séries » (une ligne par série, tabulations), puis coller dans une feuille.
 - **Tester une autre date** : `index.html?jour=2026-11-12`.
+
+## Apparence
+Quatre palettes au choix dans l'onglet Données (Marine ACNA, Sous-bois, Volt nuit, Terre et brique), en mode Auto, Clair ou Sombre. Le réglage reste dans le navigateur (clé `renfo-cross-apparence`), hors sauvegarde JSON.
+Après toute modification de couleurs : `node tools/contrastes.js` (vérifie les seuils WCAG AA de chaque palette, en clair et en sombre).
