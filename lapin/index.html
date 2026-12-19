@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Lapin Runner</title>
+<meta name="theme-color" content="#14183a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lapin Runner">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  :root { --police:ui-monospace,"SF Mono",Menlo,Consolas,monospace; --fond:#14183a; --jaune:#ffd23f; --texte:#fff; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body {
+    margin:0; height:100%; background:var(--fond); color:var(--texte);
+    overflow:hidden; overscroll-behavior:none; touch-action:none;
+    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+    font-family:var(--police);
+  }
+  #app {
+    position:fixed; inset:0; height:100dvh; display:flex; flex-direction:column;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+  #zone { position:relative; flex:1; min-height:0; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; display:block; image-rendering:pixelated; }
+  #hud {
+    position:absolute; top:8px; left:10px; right:10px; display:flex; align-items:center; gap:12px;
+    font-weight:800; font-size:16px; letter-spacing:1px; text-shadow:2px 2px 0 rgba(0,0,0,.45); pointer-events:none;
+  }
+  #hud .carottes { color:#ffb347; }
+  #hud .espace { flex:1; }
+  #hud .record { opacity:.85; }
+  #son {
+    pointer-events:auto; width:44px; height:44px; border-radius:10px; border:3px solid #fff;
+    background:rgba(0,0,0,.35); color:#fff; font:800 18px/1 var(--police); display:grid; place-items:center; padding:0;
+  }
+  .ecran {
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:14px; text-align:center; padding:20px; pointer-events:none;
+  }
+  .ecran[hidden] { display:none; }
+  .ecran h1 { margin:0; font-size:34px; letter-spacing:2px; color:var(--jaune); text-shadow:3px 3px 0 #000; }
+  .ecran p { margin:0; font-size:16px; font-weight:700; text-shadow:2px 2px 0 rgba(0,0,0,.6); }
+  .ecran .gros { font-size:22px; }
+  .ecran button { pointer-events:auto; }
+  .ecran .astuce { font-size:13px; opacity:.85; }
+  @media (orientation:landscape) { .ecran .astuce { display:none; } }
+  .bouton-rejouer {
+    font:800 20px/1 var(--police); color:#14183a; background:var(--jaune); border:4px solid #fff; border-radius:12px;
+    padding:14px 26px; box-shadow:0 5px 0 #b8901a; letter-spacing:1px;
+  }
+  .bouton-rejouer:active { transform:translateY(4px); box-shadow:0 1px 0 #b8901a; }
+  #commandes {
+    flex:none; display:flex; justify-content:center; align-items:center;
+    padding:12px 16px calc(14px + env(safe-area-inset-bottom)); background:#2b1d10;
+    border-top:4px solid #5a3a1c;
+  }
+  #sauter {
+    width:100%; max-width:520px; height:96px; border-radius:20px; border:5px solid #fff;
+    background:#e8463a; color:#fff; font:900 30px/1 var(--police); letter-spacing:4px;
+    box-shadow:0 8px 0 #8e211a; text-shadow:2px 2px 0 rgba(0,0,0,.3); touch-action:none;
+  }
+  #sauter.appuye { transform:translateY(6px); box-shadow:0 2px 0 #8e211a; background:#d23a2f; }
+  @media (orientation:landscape) and (max-height:500px) {
+    #app { flex-direction:row; }
+    #commandes { flex-direction:column; width:150px; border-top:0; border-left:4px solid #5a3a1c;
+      padding:12px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) 12px; }
+    #sauter { height:100%; max-height:240px; font-size:22px; letter-spacing:2px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="zone">
+    <canvas id="jeu"></canvas>
+    <div id="hud">
+      <span class="score" id="score">00000</span>
+      <span class="carottes" id="nbCarottes">🥕 0</span>
+      <span class="espace"></span>
+      <span class="record" id="record">REC 00000</span>
+      <button id="son" type="button" aria-label="Couper le son">♪</button>
+    </div>
+    <div class="ecran" id="ecranDebut">
+      <h1>LAPIN RUNNER</h1>
+      <p>Saute par-dessus les buissons,<br>les renards et les chasseurs !</p>
+      <p>Appui court = petit saut<br>Appui long = grand saut</p>
+      <p class="gros">Touche SAUTER pour partir</p>
+      <p class="astuce">Astuce : tourne ton téléphone pour voir plus loin.</p>
+    </div>
+    <div class="ecran" id="ecranFin" hidden>
+      <h1>PERDU !</h1>
+      <p class="gros" id="finScore">Score : 0</p>
+      <p id="finRecord"></p>
+      <button class="bouton-rejouer" id="rejouer" type="button">REJOUER</button>
+    </div>
+  </div>
+  <div id="commandes">
+    <button id="sauter" type="button">SAUTER</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+// =====================================================================
+// Lapin Runner : jeu de course sans fin, dessins originaux en pixel art.
+// Tout est dans ce fichier : aucune image ni son externe.
+// =====================================================================
+
+// ---------- Palette et dessins (1 caractère = 1 pixel) ----------
+const PAL = {
+  W:'#f4f4f4', G:'#a7a7a7', D:'#6b6b6b', K:'#1d1d1d', P:'#f29bb0',
+  O:'#e0661c', o:'#fbe9cc', R:'#a8410f',
+  g:'#2f8a35', L:'#63c447', B:'#6e4320',
+  V:'#3d5c2a', H:'#ff7a00', S:'#f1c08f',
+  C:'#ff8a1a', c:'#c9600c', F:'#3fae3a', Y:'#fff6b0'
+};
+
+const DESSINS = {
+  lapin1: [
+    "........GG.GG...",
+    "........GP.GP...",
+    "........GP.GP...",
+    "........GP.GP...",
+    ".......GGGGGGG..",
+    "......GGGGGGKGG.",
+    "......GGGGGGGGGP",
+    ".WW..GGGGGGGGGG.",
+    "WWWGGGGGGGGGGG..",
+    ".WGGGGGGGGGGG...",
+    "..GGGGWWWWGGG...",
+    "..GGGWWWWWGGG...",
+    "...GGGGGGGGG....",
+    "...GG.....GG....",
+    "..GG.......GG...",
+    "..DD.......DD..."
+  ],
+  lapin2: [
+    "........GG.GG...",
+    "........GP.GP...",
+    "........GP.GP...",
+    "........GP.GP...",
+    ".......GGGGGGG..",
+    "......GGGGGGKGG.",
+    "......GGGGGGGGGP",
+    ".WW..GGGGGGGGGG.",
+    "WWWGGGGGGGGGGG..",
+    ".WGGGGGGGGGGG...",
+    "..GGGGWWWWGGG...",
+    "..GGGWWWWWGGG...",
+    "...GGGGGGGGG....",
+    "....GG...GG.....",
+    "....GG...GG.....",
+    "....DD...DD....."
+  ],
+  lapinSaut: [
+    ".........GG.GG..",
+    ".........GP.GP..",
+    "........GP.GP...",
+    "........GP.GP...",
+    ".......GGGGGGG..",
+    "......GGGGGGKGG.",
+    "......GGGGGGGGGP",
+    ".WW..GGGGGGGGGG.",
+    "WWWGGGGGGGGGGG..",
+    ".WGGGGGGGGGGG...",
+    "..GGGGWWWWGGG...",
+    "..GGGWWWWWGGGG..",
+    ".GGGGGGGGG..GGG.",
+    "GGG...........DD",
+    "DD..............",
+    "................"
+  ],
+  lapinMort: [
+    "........GG.GG...",
+    "........GP.GP...",
+    "........GP.GP...",
+    "........GP.GP...",
+    ".......GGGGGGG..",
+    "......GGGGGKGKG.",
+    "......GGGGGGKGGP",
+    ".WW..GGGGGKGKGG.",
+    "WWWGGGGGGGGGGG..",
+    ".WGGGGGGGGGGG...",
+    "..GGGGWWWWGGG...",
+    "..GGGWWWWWGGG...",
+    "...GGGGGGGGG....",
+    "...GG.....GG....",
+    "..GG.......GG...",
+    "..DD.......DD..."
+  ],
+  renard1: [
+    "..O.O...............",
+    "..OOO...............",
+    ".OOKOO..............",
+    "KOOOOOOOOOOOOOO....O",
+    ".ooOOOOOOOOOOOOO..OO",
+    "..ooOOOOOOOOOOOOOOOo",
+    "....OOOOOOOOOOOO.ooo",
+    "....OO........OO....",
+    "...OO..........OO...",
+    "...KK..........KK..."
+  ],
+  renard2: [
+    "..O.O...............",
+    "..OOO...............",
+    ".OOKOO..............",
+    "KOOOOOOOOOOOOOO.....",
+    ".ooOOOOOOOOOOOOO...O",
+    "..ooOOOOOOOOOOOOOOOO",
+    "....OOOOOOOOOOOO.ooo",
+    ".....OO......OO.....",
+    ".....OO......OO.....",
+    ".....KK......KK....."
+  ],
+  chasseur: [
+    "......VVVV......",
+    ".....VVVVVV.....",
+    "...HHHHHHHHHH...",
+    ".....SSSSSS.....",
+    "....SKSSSSS.....",
+    ".....SSSSSS.....",
+    ".....SBBBSS.....",
+    "......SSSS......",
+    "....HHHHHHHH....",
+    "...HHHHHHHHHH...",
+    "KKKKKKKKKKSHH...",
+    "..BKKKKKKSHHH...",
+    "...HHHHHHHHHH...",
+    "...HHHHHHHHHH...",
+    "...HHHHHHHHHH...",
+    "....HHHHHHHH....",
+    "....VVVVVVVV....",
+    "....VVVVVVVV....",
+    "....VVVVVVVV....",
+    "....VVV..VVV....",
+    "....VVV..VVV....",
+    "....VVV..VVV....",
+    "....VVV..VVV....",
+    "....VVV..VVV....",
+    "....VVV..VVV....",
+    "....VVV..VVV....",
+    "...BBBB..BBBB...",
+    "...BBBB..BBBB..."
+  ],
+  buisson: [
+    ".....gggg.......",
+    "...ggLLggg.gg...",
+    "..gLLggggggLLg..",
+    ".gLggggLgggggLg.",
+    ".ggggLggggLgggg.",
+    "gLgggggggggggLgg",
+    "gggLggggLgggggLg",
+    "ggggggggggggLggg",
+    "gLgggLgggggggggg",
+    "gggggggggLgggggg",
+    ".gggggggggggggg.",
+    "..BB........BB.."
+  ],
+  carotte: [
+    "..F.F..",
+    "...F...",
+    "..FFF..",
+    ".CCCCC.",
+    ".CCcCC.",
+    "..CCCC.",
+    "..CcC..",
+    "..CCC..",
+    "...CC..",
+    "...C..."
+  ],
+  nuage: [
+    ".....WWWW.......",
+    "...WWWWWWWW.WW..",
+    ".WWWWWWWWWWWWWW.",
+    "WWWWWWWWWWWWWWWW",
+    ".WWWWWWWWWWWWWW."
+  ],
+  lune: [
+    "..YYYY..",
+    ".YYYY...",
+    "YYYY....",
+    "YYYY....",
+    "YYYY....",
+    "YYYYY...",
+    ".YYYYYY.",
+    "..YYYY.."
+  ]
+};
+
+function fabriquerSprite(lignes) {
+  const h = lignes.length, w = Math.max(...lignes.map(l => l.length));
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  lignes.forEach((ligne, j) => {
+    for (let i = 0; i < ligne.length; i++) {
+      const coul = PAL[ligne[i]];
+      if (coul) { x.fillStyle = coul; x.fillRect(i, j, 1, 1); }
+    }
+  });
+  return c;
+}
+const SPR = {};
+for (const nom in DESSINS) SPR[nom] = fabriquerSprite(DESSINS[nom]);
+
+// ---------- Réglages du jeu (unités : pixels du jeu, secondes) ----------
+const REGLAGES = {
+  impulsion: 280,        // vitesse verticale au départ du saut
+  gravite: 2200,         // gravité normale
+  graviteTenue: 0.45,    // gravité réduite tant que le bouton reste appuyé pendant la montée
+  memoireAppui: 0.12,    // un appui juste avant l'atterrissage déclenche le saut suivant
+  vitesseDepart: 150,
+  vitesseMax: 380,
+  accel: 0.16,           // vitesse gagnée par point de score
+  bonusRenard: 60,       // le renard court vers le lapin
+  pointsParPixel: 0.06,
+  pointsCarotte: 50,
+  cycleNuit: 700         // le jour et la nuit alternent tous les 700 points
+};
+
+// ---------- Écran ----------
+const canvas = document.getElementById('jeu');
+const ctx = canvas.getContext('2d');
+let W = 240, H = 170, echelle = 1, solY = 140;
+
+function redimensionner() {
+  const zone = canvas.parentElement.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = Math.round(zone.width * dpr);
+  canvas.height = Math.round(zone.height * dpr);
+  // Au moins 200 pixels de jeu en largeur et 170 en hauteur.
+  echelle = Math.min(canvas.width / 200, canvas.height / 170);
+  W = canvas.width / echelle;
+  H = canvas.height / echelle;
+  solY = Math.round(H - Math.max(26, H * 0.16));
+  dessiner();
+}
+window.addEventListener('resize', redimensionner);
+
+// ---------- Sons (générés, aucun fichier) ----------
+let audio = null;
+let sonActif = localStorage.getItem('lapin-son') !== 'non';
+function initAudio() {
+  if (!audio) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audio = new AC();
+  }
+  if (audio && audio.state === 'suspended') audio.resume();
+}
+function bip(f1, f2, duree, type, volume, delai) {
+  if (!sonActif || !audio) return;
+  const t = audio.currentTime + (delai || 0);
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = type || 'square';
+  o.frequency.setValueAtTime(f1, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + duree);
+  g.gain.setValueAtTime(volume || 0.07, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + duree);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t + duree + 0.02);
+}
+const SONS = {
+  saut:    () => bip(420, 820, 0.12, 'square', 0.06),
+  carotte: () => { bip(880, 0, 0.07, 'square', 0.06); bip(1320, 0, 0.1, 'square', 0.06, 0.07); },
+  palier:  () => { bip(660, 0, 0.08, 'square', 0.05); bip(990, 0, 0.12, 'square', 0.05, 0.09); },
+  choc:    () => { bip(300, 50, 0.4, 'sawtooth', 0.1); bip(150, 40, 0.35, 'square', 0.06, 0.05); }
+};
+const boutonSon = document.getElementById('son');
+function afficherSon() {
+  boutonSon.textContent = sonActif ? '♪' : '×';
+  boutonSon.setAttribute('aria-label', sonActif ? 'Couper le son' : 'Activer le son');
+}
+boutonSon.addEventListener('pointerdown', e => {
+  e.stopPropagation();
+  initAudio();
+  sonActif = !sonActif;
+  localStorage.setItem('lapin-son', sonActif ? 'oui' : 'non');
+  afficherSon();
+});
+afficherSon();
+
+function vibrer(ms) {
+  // Safari sur iPhone ne permet pas la vibration : la fonction n'existe pas et rien ne se passe.
+  if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} }
+}
+
+// ---------- État ----------
+let etat = 'debut';             // 'debut' | 'jeu' | 'fin'
+let record = parseInt(localStorage.getItem('lapin-record') || '0', 10) || 0;
+let lapin, obstacles, carottes, nuages, etoiles, vitesse, distance, bonus, nbCarottes,
+    prochainObstacle, defilement, nuit, palierPrec, finDepuis, tempsAnim;
+let appuye = false, appuiRecent = -1;
+
+function nouvellePartie() {
+  lapin = { x: 30, h: 0, v: 0, auSol: true };
+  obstacles = []; carottes = [];
+  vitesse = REGLAGES.vitesseDepart;
+  distance = 0; bonus = 0; nbCarottes = 0;
+  prochainObstacle = 160;
+  defilement = 0; palierPrec = 0; tempsAnim = 0;
+  nuit = 0;
+  nuages = [];
+  for (let i = 0; i < 4; i++) nuages.push({ x: Math.random() * 400, y: 10 + Math.random() * 50 });
+  etoiles = [];
+  for (let i = 0; i < 40; i++) etoiles.push({ x: Math.random(), y: Math.random() * 0.6 });
+}
+function score() { return Math.floor(distance * REGLAGES.pointsParPixel) + bonus; }
+
+// ---------- Commandes ----------
+const boutonSauter = document.getElementById('sauter');
+function appui() {
+  initAudio();
+  if (etat === 'debut') { demarrer(); }
+  else if (etat === 'fin') { if (performance.now() - finDepuis > 600) demarrer(); return; }
+  appuye = true;
+  appuiRecent = 0;
+}
+function relache() { appuye = false; }
+
+function brancher(el) {
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (el.setPointerCapture) { try { el.setPointerCapture(e.pointerId); } catch (_) {} }
+    boutonSauter.classList.add('appuye');
+    appui();
+  });
+  const fin = e => { boutonSauter.classList.remove('appuye'); relache(); };
+  el.addEventListener('pointerup', fin);
+  el.addEventListener('pointercancel', fin);
+  el.addEventListener('lostpointercapture', fin);
+}
+brancher(boutonSauter);
+brancher(canvas);
+document.getElementById('rejouer').addEventListener('pointerdown', e => {
+  e.preventDefault(); e.stopPropagation(); initAudio(); demarrer();
+});
+window.addEventListener('keydown', e => {
+  if ((e.code === 'Space' || e.code === 'ArrowUp') && !e.repeat) { e.preventDefault(); appui(); }
+});
+window.addEventListener('keyup', e => { if (e.code === 'Space' || e.code === 'ArrowUp') relache(); });
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// ---------- Déroulement ----------
+const ecranDebut = document.getElementById('ecranDebut');
+const ecranFin = document.getElementById('ecranFin');
+function demarrer() {
+  nouvellePartie();
+  etat = 'jeu';
+  ecranDebut.hidden = true; ecranFin.hidden = true;
+  dernier = performance.now();
+}
+function perdre() {
+  etat = 'fin';
+  finDepuis = performance.now();
+  appuye = false;
+  SONS.choc();
+  vibrer(250);
+  const s = score();
+  const nouveau = s > record;
+  if (nouveau) { record = s; localStorage.setItem('lapin-record', String(record)); }
+  document.getElementById('finScore').textContent = 'Score : ' + s + '  ·  🥕 ' + nbCarottes;
+  document.getElementById('finRecord').textContent = nouveau ? '★ NOUVEAU RECORD ! ★' : 'Record : ' + record;
+  setTimeout(() => { if (etat === 'fin') ecranFin.hidden = false; }, 350);
+  majHud();
+}
+
+function hasard(a, b) { return a + Math.random() * (b - a); }
+
+function choisirType() {
+  const s = score(), r = Math.random();
+  if (s < 80) return 'buisson';
+  if (s < 200) return r < 0.6 ? 'buisson' : 'renard';
+  if (r < 0.35) return 'buisson';
+  if (r < 0.5) return 'grandBuisson';
+  if (r < 0.75) return 'renard';
+  return 'chasseur';
+}
+const FORMES = {
+  buisson:      { w: 16, h: 12, boite: [3, 3, 10, 9] },
+  grandBuisson: { w: 28, h: 12, boite: [3, 3, 22, 9] },
+  renard:       { w: 20, h: 10, boite: [1, 3, 17, 7] },
+  chasseur:     { w: 16, h: 28, boite: [4, 4, 8, 24] }
+};
+function creerObstacle() {
+  const type = choisirType();
+  const f = FORMES[type];
+  obstacles.push({ type, x: W + 10, w: f.w, h: f.h });
+  // Écart avant le prochain obstacle : toujours assez pour atterrir et réagir.
+  let ecart = vitesse * hasard(0.85, 1.7) + hasard(30, 70);
+  if (type === 'renard') ecart += 40;
+  prochainObstacle = ecart;
+  // Parfois une carotte en l'air dans l'écart.
+  if (score() > 30 && Math.random() < 0.35) {
+    carottes.push({ x: W + 10 + ecart * hasard(0.35, 0.6), h: hasard(20, 36), prise: false });
+  }
+}
+
+function boiteLapin() {
+  const y = solY - 16 - lapin.h;
+  return { x: lapin.x + 3, y: y + 4, w: 10, h: 11 };
+}
+function collision(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+function maj(dt) {
+  tempsAnim += dt;
+  if (etat !== 'jeu') return;
+  const R = REGLAGES;
+
+  // Vitesse et distance
+  vitesse = Math.min(R.vitesseMax, R.vitesseDepart + score() * R.accel);
+  const pas = vitesse * dt;
+  distance += pas;
+  defilement += pas;
+
+  // Saut
+  if (appuiRecent >= 0) {
+    appuiRecent += dt;
+    if (lapin.auSol) {
+      lapin.v = R.impulsion; lapin.auSol = false; appuiRecent = -1; SONS.saut();
+    } else if (appuiRecent > R.memoireAppui) appuiRecent = -1;
+  }
+  if (!lapin.auSol) {
+    const g = (appuye && lapin.v > 0) ? R.gravite * R.graviteTenue : R.gravite;
+    lapin.v -= g * dt;
+    lapin.h += lapin.v * dt;
+    if (lapin.h <= 0) { lapin.h = 0; lapin.v = 0; lapin.auSol = true; }
+  }
+
+  // Obstacles
+  prochainObstacle -= pas;
+  if (prochainObstacle <= 0) creerObstacle();
+  const bl = boiteLapin();
+  for (const o of obstacles) {
+    o.x -= pas + (o.type === 'renard' ? R.bonusRenard * dt : 0);
+    const f = FORMES[o.type];
+    const b = { x: o.x + f.boite[0], y: solY - o.h + f.boite[1], w: f.boite[2], h: f.boite[3] };
+    if (collision(bl, b)) { perdre(); return; }
+  }
+  obstacles = obstacles.filter(o => o.x > -40);
+
+  // Carottes
+  for (const c of carottes) {
+    c.x -= pas;
+    if (!c.prise && collision(bl, { x: c.x + 1, y: solY - c.h - 10, w: 5, h: 10 })) {
+      c.prise = true; bonus += R.pointsCarotte; nbCarottes++; SONS.carotte();
+    }
+  }
+  carottes = carottes.filter(c => c.x > -20 && !c.prise);
+
+  // Nuages (plus lents que le sol)
+  for (const n of nuages) {
+    n.x -= pas * 0.15;
+    if (n.x < -20) { n.x = W + hasard(0, 80); n.y = 10 + Math.random() * Math.max(20, solY * 0.4); }
+  }
+
+  // Paliers de 100 points, jour et nuit
+  const s = score();
+  const palier = Math.floor(s / 100);
+  if (palier > palierPrec) { palierPrec = palier; SONS.palier(); }
+  const cible = Math.floor(s / R.cycleNuit) % 2;
+  nuit += Math.sign(cible - nuit) * Math.min(Math.abs(cible - nuit), dt * 0.6);
+
+  majHud();
+}
+
+// ---------- Affichage ----------
+function melange(a, b, t) {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  const r = ((pa >> 16) & 255) * (1 - t) + ((pb >> 16) & 255) * t;
+  const g = ((pa >> 8) & 255) * (1 - t) + ((pb >> 8) & 255) * t;
+  const bl = (pa & 255) * (1 - t) + (pb & 255) * t;
+  return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (bl | 0) + ')';
+}
+function sprite(img, x, y) { ctx.drawImage(img, Math.round(x), Math.round(y)); }
+
+function dessiner() {
+  if (!lapin) return;
+  ctx.setTransform(echelle, 0, 0, echelle, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  const n = nuit;
+
+  // Ciel
+  ctx.fillStyle = melange('#8fd3f4', '#14183a', n);
+  ctx.fillRect(0, 0, W, H);
+
+  // Étoiles et lune la nuit
+  if (n > 0.05) {
+    ctx.globalAlpha = n;
+    ctx.fillStyle = '#ffffff';
+    for (const e of etoiles) ctx.fillRect(Math.round(e.x * W), Math.round(e.y * solY), 1, 1);
+    sprite(SPR.lune, W - 70, 36);
+    ctx.globalAlpha = 1;
+  }
+  // Nuages le jour
+  if (n < 0.95) {
+    ctx.globalAlpha = 1 - n * 0.8;
+    for (const c of nuages) sprite(SPR.nuage, c.x, c.y);
+    ctx.globalAlpha = 1;
+  }
+
+  // Collines lointaines (en escalier, effet pixel)
+  ctx.fillStyle = melange('#7cc771', '#26365a', n);
+  const decal = defilement * 0.2;
+  for (let x = 0; x < W + 4; x += 4) {
+    const u = (x + decal) / 40;
+    const hc = 14 + Math.sin(u) * 8 + Math.sin(u * 0.37 + 1) * 10;
+    const hh = Math.round(Math.max(4, hc) / 2) * 2;
+    ctx.fillRect(x, solY - hh, 4, hh);
+  }
+
+  // Sol
+  ctx.fillStyle = melange('#5fbf3f', '#2f5a3a', n);
+  ctx.fillRect(0, solY, W, 3);
+  ctx.fillStyle = melange('#c98a4b', '#4e3b2b', n);
+  ctx.fillRect(0, solY + 3, W, H - solY - 3);
+  ctx.fillStyle = melange('#9c6634', '#33271c', n);
+  const d = defilement % 60;
+  for (let x = -d; x < W; x += 60) {
+    ctx.fillRect(Math.round(x + 7), solY + 7, 4, 2);
+    ctx.fillRect(Math.round(x + 31), solY + 13, 2, 2);
+    ctx.fillRect(Math.round(x + 48), solY + 9, 6, 2);
+  }
+
+  // Carottes (elles flottent doucement)
+  for (const c of carottes) sprite(SPR.carotte, c.x, solY - c.h - 10 + Math.round(Math.sin(tempsAnim * 5 + c.x) * 1.5));
+
+  // Obstacles
+  const pasAnim = Math.floor(tempsAnim * 10) % 2;
+  for (const o of obstacles) {
+    if (o.type === 'buisson') sprite(SPR.buisson, o.x, solY - 12);
+    else if (o.type === 'grandBuisson') { sprite(SPR.buisson, o.x, solY - 12); sprite(SPR.buisson, o.x + 12, solY - 12); }
+    else if (o.type === 'renard') sprite(pasAnim ? SPR.renard1 : SPR.renard2, o.x, solY - 10);
+    else if (o.type === 'chasseur') sprite(SPR.chasseur, o.x, solY - 28);
+  }
+
+  // Lapin
+  let img;
+  if (etat === 'fin') img = SPR.lapinMort;
+  else if (!lapin.auSol) img = SPR.lapinSaut;
+  else if (etat === 'debut') img = SPR.lapin1;
+  else img = (Math.floor(tempsAnim * 12) % 2) ? SPR.lapin1 : SPR.lapin2;
+  sprite(img, lapin.x, solY - 16 - lapin.h);
+}
+
+// ---------- HUD ----------
+const elScore = document.getElementById('score');
+const elCarottes = document.getElementById('nbCarottes');
+const elRecord = document.getElementById('record');
+function cinq(n) { return String(Math.min(n, 99999)).padStart(5, '0'); }
+function majHud() {
+  elScore.textContent = cinq(lapin ? score() : 0);
+  elCarottes.textContent = '🥕 ' + (nbCarottes || 0);
+  elRecord.textContent = 'REC ' + cinq(record);
+}
+
+// ---------- Boucle ----------
+let dernier = performance.now();
+function boucle(t) {
+  const dt = Math.min(0.05, (t - dernier) / 1000);
+  dernier = t;
+  maj(dt);
+  dessiner();
+  requestAnimationFrame(boucle);
+}
+document.addEventListener('visibilitychange', () => {
+  dernier = performance.now();
+  if (document.hidden) appuye = false;
+});
+
+nouvellePartie();
+majHud();
+redimensionner();
+requestAnimationFrame(t => { dernier = t; boucle(t); });
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
