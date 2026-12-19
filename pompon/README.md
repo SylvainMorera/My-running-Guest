@@ -2,7 +2,9 @@
 
 Jeu de plateforme à course automatique pour téléphone, en pixel art haute définition. Les chasseurs ont volé la Carotte d'Or : Pompon le lapin traverse 5 contrées pour la reprendre. Tous les dessins et les sons sont générés dans le code, sans fichier externe.
 
-**État :** les niveaux 1, La Prairie, et 2, La Forêt profonde, sont jouables. Le niveau 2 s'ouvre quand le niveau 1 est réussi. Les niveaux 3 à 5 apparaissent sur la carte avec la mention « bientôt ».
+**État :** les 5 niveaux sont jouables : La Prairie, La Forêt profonde, Les Marais, La Montagne et Le Campement, qui se termine par un combat contre le Grand Chasseur. Chaque niveau s'ouvre quand le précédent est réussi.
+
+**Héros :** Pompon est un lapin gris anthracite, aux yeux ambrés, avec une cicatrice sur l'œil et une oreille entaillée.
 
 ## Jouer sur iPhone
 
@@ -23,13 +25,20 @@ Après une première ouverture avec réseau, le jeu marche aussi sans connexion.
 
 ## Règles
 
+- **Nénuphars** (niveau 3) : ils coulent si on reste dessus, puis remontent.
+- **Pierres fissurées** (niveaux 4 et 5) : elles tremblent puis tombent quand on s'y pose.
+- **Tentes** (niveau 5) : elles font rebondir, comme les champignons.
+- **Combat final** (niveau 5) : le Grand Chasseur tire des bouchons, bas puis haut. Il faut lui sauter 3 fois sur la tête ; après chaque coup, il recule d'un bond. Si on le dépasse sans le toucher, il saute devant Pompon. L'arrivée apparaît quand il est vaincu.
 - **Plafond** : Pompon ne peut pas sortir par le haut de l'écran.
-- **Vies** : 3 au début de chaque niveau. On en perd une en touchant un ennemi ou une branche, ou en tombant dans un ravin. Après une vie perdue, on repart du début, ou du drapeau de mi-parcours s'il a été passé.
+- **Vies** : 3 au début de chaque niveau. On en perd une en touchant un ennemi ou une branche, ou en tombant dans un ravin. Après une vie perdue, on repart du début, ou du dernier drapeau passé.
 - **Ennemis** : on les bat en sautant sur leur tête, et Pompon rebondit.
   - **Renardeau** : il court vers Pompon.
   - **Hérisson** : quand ses piquants sont sortis, on ne peut pas lui sauter dessus.
   - **Corbeau** : il plonge sur Pompon.
   - **Araignée** (niveau 2) : elle monte et descend au bout de son fil ; on peut toujours glisser dessous, ou lui sauter dessus.
+  - **Grenouille** (niveau 3) : elle saute sur place en avançant ; on l'écrase sur sa tête.
+  - **Rocher** (niveau 4) : il dévale vers Pompon. On ne peut pas le détruire, mais on peut rebondir dessus.
+  - **Piège à loup et feu de camp** (niveau 5) : à sauter par-dessus, on ne peut pas se poser dessus.
   - **Taupe** : elle surgit de sa butte quand Pompon approche ; on peut lui sauter dessus quand elle est sortie.
   - **Essaim d'abeilles** : il zigzague au ras du sol ; on ne peut pas l'écraser, il faut l'éviter.
   - **Chasseur à bouchons** : il tire des bouchons, un coup bas (à sauter) puis un coup haut (à glisser dessous). On ne peut pas le battre, mais son chapeau sert de tremplin.
@@ -60,7 +69,7 @@ Après une première ouverture avec réseau, le jeu marche aussi sans connexion.
 ## Fichiers
 
 - `index.html` : tout le jeu.
-  - Les niveaux sont décrits par la classe `Constructeur` et les fonctions `niveau1()`, `niveau2()`…
+  - Les niveaux sont décrits par la classe `Constructeur` et les fonctions `niveau1()` à `niveau5()`
   - Les réglages de saut sont dans `PHY`.
 - `manifest.webmanifest`, `sw.js`, `icons/` : installation et jeu hors connexion. Incrémente `VERSION` dans `sw.js` à chaque modification.
 - `../tools/pompon-robot.js` : vérifie qu'un niveau peut être terminé (`node tools/pompon-robot.js 1`).

@@ -33,13 +33,15 @@ const n = (parseInt(process.argv[2], 10) || 1) - 1;
         etape(S, entree(a.f(t)), dt, vue); t += dt;
         if (S.vies < v || S.p.mort > 0 || S.p.y > HAUT - 8) return false;
         if (S.fini) return true;
+        if (S.ev.includes('bossTouche') || S.ev.includes('bossVaincu')) return 'boss';
       }
       return S.p.x - x0 >= S.vitesse * horizon * 0.7;     // bloqué contre une marche = échec
     }
     const journal = []; let enCours = null, tAct = 0, pas = 0;
     while (!st.fini && !st.perdu && pas < 120 * 400) {
       if (!enCours && pas % 4 === 0) {
-        const c = actions.find(a => sur(st, a, 1.5)) || actions[0];
+        const res = actions.map(a => sur(st, a, 1.5));
+        const c = actions[res.indexOf('boss')] || actions[res.findIndex(r => r)] || actions[0];
         if (c.nom !== 'rien') { enCours = c; tAct = 0; }
       }
       const v = st.vies;
@@ -49,7 +51,7 @@ const n = (parseInt(process.argv[2], 10) || 1) - 1;
       pas++;
     }
     return { termine: st.fini, duree_s: +st.temps.toFixed(1), vies: st.vies, carottes: st.carottesNiveau + '/' + st.totalCarottes,
-      ennemis_battus: st.ennemisBattus, journal };
+      ennemis_battus: st.ennemisBattus, boss_vaincu: st.avecBoss ? st.bossVaincu : undefined, or: st.or.filter(Boolean).length, score: st.score, journal };
   }, n);
   console.log(JSON.stringify(r, null, 1));
   if (erreurs.length) console.log('Erreurs :', erreurs);
