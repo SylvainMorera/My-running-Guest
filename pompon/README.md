@@ -28,6 +28,14 @@ Après une première ouverture avec réseau, le jeu marche aussi sans connexion.
   - **Renardeau** : il court vers Pompon.
   - **Hérisson** : quand ses piquants sont sortis, on ne peut pas lui sauter dessus.
   - **Corbeau** : il plonge sur Pompon.
+  - **Taupe** : elle surgit de sa butte quand Pompon approche ; on peut lui sauter dessus quand elle est sortie.
+  - **Essaim d'abeilles** : il zigzague au ras du sol ; on ne peut pas l'écraser, il faut l'éviter.
+  - **Chasseur à bouchons** : il tire des bouchons, un coup bas (à sauter) puis un coup haut (à glisser dessous). On ne peut pas le battre, mais son chapeau sert de tremplin.
+- **Plateformes mobiles** : elles montent et descendent au-dessus des ravins et portent Pompon.
+- **Poursuite** : un chasseur suit Pompon. La jauge sous les vies montre son avance ; elle diminue doucement avec le temps, remonte avec les carottes et les ennemis battus, et baisse quand Pompon est touché. Si elle tombe à zéro, Pompon est rattrapé et perd une vie.
+- **Carottes d'Or** : 3 par niveau, cachées en hauteur. La carte garde celles déjà trouvées.
+- **Score et combos** : carotte 10 points, ennemi 100 points multipliés par le nombre d'ennemis écrasés sans toucher le sol, Carotte d'Or 1 000, bonus 200, et 500 par vie restante à l'arrivée. Le record de chaque niveau est gardé.
+- **Carottes ramassées** : elles sont gardées quand on perd une vie ; le compte repart à zéro seulement quand on recommence le niveau.
 - **Bonus** :
 
   | Bonus | Effet |
@@ -42,7 +50,7 @@ Après une première ouverture avec réseau, le jeu marche aussi sans connexion.
 - **Étoiles**, de 1 à 3 :
   - une pour l'arrivée ;
   - une pour au moins 80 % des carottes du niveau ;
-  - une pour aucune vie perdue.
+  - une pour aucune vie perdue **et** les 3 Carottes d'Or.
 
   Le niveau suivant s'ouvre quand le précédent est réussi. La progression est gardée sur le téléphone.
 
