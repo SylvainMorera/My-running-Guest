@@ -434,11 +434,85 @@ function terrierHD() {
   f.push({ px: [[10, 12], [14, 10], [30, 9], [36, 12], [20, 11]], c: '#9fd16a' });
   return peindre(48, 32, f);
 }
-SPR.lapin1 = lapinHD('A');
-SPR.lapin2 = lapinHD('B');
-SPR.lapinSaut = lapinHD('saut');
-SPR.lapinMort = lapinHD('mort');
-SPR.lapinGlisse = glisseHD();
+// ---------- Pompon, version sombre et rusée ----------
+const POIL = { fonce: '#45464f', moyen: '#5d5f6b', clair: '#8b8d99', ventre: '#9a9ba6', oreille: '#7d4f5a',
+  cicatrice: '#c9b3a8', oeil: '#f0b232', pupille: '#14121a', nez: '#2a2630' };
+function oreilleEntaillee(x, y, l, a, c) {
+  // oreille longue et fine, avec une entaille en V sur le bord
+  const cs = Math.cos(a), sn = Math.sin(a), P = (u, v) => [x + u * cs - v * sn, y + u * sn + v * cs];
+  return { f: poly([P(-2.2, 0), P(-2.5, -l * 0.55), P(-1, -l), P(1, -l * 0.9), P(2.3, -l * 0.66), P(-0.4, -l * 0.55), P(2.4, -l * 0.42), P(2.2, 0)]), c };
+}
+function lapinSombre(pose) {
+  const f = [];
+  // Oreille du fond (couchée vers l'arrière, rusé)
+  f.push({ f: ell(18.5, 7.5, 1.9, 6.4, -0.6), c: POIL.fonce });
+  f.push({ f: ell(18.7, 8, 0.8, 4.4, -0.6), c: POIL.oreille, trait: false, ombre: false });
+  // Queue courte, sombre
+  f.push({ f: ell(4.5, 17, 2.6, 2.4), c: POIL.clair });
+  // Pattes selon la pose (longues, de coureur)
+  if (pose === 'A') {
+    f.push({ f: ell(5.5, 28.8, 5.2, 1.6), c: POIL.fonce });
+    f.push({ f: ell(21, 25.8, 1.5, 4, 0.5), c: POIL.moyen });
+    f.push({ f: ell(23.5, 29.2, 3.2, 1.3), c: POIL.fonce });
+  } else if (pose === 'B') {
+    f.push({ f: ell(10.5, 29.2, 5.2, 1.5), c: POIL.fonce });
+    f.push({ f: ell(17.5, 26.2, 1.5, 3.8), c: POIL.moyen });
+    f.push({ f: ell(18.5, 29.4, 3.2, 1.3), c: POIL.fonce });
+  } else if (pose === 'saut') {
+    f.push({ f: ell(3.2, 25, 5.4, 1.6, -0.55), c: POIL.fonce });
+    f.push({ f: ell(24, 24, 1.5, 3.8, -0.9), c: POIL.moyen });
+    f.push({ f: ell(26.5, 26.2, 3, 1.3, 0.4), c: POIL.fonce });
+  } else {
+    f.push({ f: ell(6, 28.8, 5, 1.6), c: POIL.fonce });
+    f.push({ f: ell(21.5, 29.2, 3, 1.4), c: POIL.fonce });
+  }
+  // Corps allongé au dos arrondi, cuisse puissante, ventre discret
+  f.push({ f: ell(14.5, 19.6, 10, 6, -0.12), c: POIL.moyen });
+  f.push({ f: ell(17.5, 23.6, 4.8, 1.5), c: POIL.ventre, trait: false, ombre: false });
+  f.push({ f: ell(9.5, 21, 4.6, 5, 0.3), c: POIL.moyen });
+  f.push({ f: ell(8, 18.4, 3.2, 1.3, -0.4), c: POIL.clair, trait: false, ombre: false });
+  f.push({ f: ell(14, 15.2, 5, 1.1, -0.15), c: POIL.fonce, trait: false, ombre: false });
+  // Tête fine, museau allongé
+  f.push({ f: ell(23, 12.8, 5.9, 4.8, -0.15), c: POIL.moyen });
+  f.push({ f: poly([[25, 10.6], [31.2, 13.4], [30.8, 15.6], [25, 17]]), c: POIL.moyen });
+  f.push({ f: ell(27.8, 15.8, 2.4, 1.1), c: POIL.ventre, trait: false, ombre: false });
+  f.push({ f: ell(30.8, 13.8, 0.9, 0.9), c: POIL.nez, trait: false, ombre: false });
+  // Oreille avant, entaillée, légèrement couchée
+  f.push(oreilleEntaillee(21.8, 9.5, 12, -0.45, POIL.moyen));
+  f.push({ f: ell(20.4, 4.6, 0.7, 3.4, -0.45), c: POIL.oreille, trait: false, ombre: false });
+  if (pose === 'mort') {
+    f.push({ px: [[25, 11], [27, 11], [26, 12], [25, 13], [27, 13]], c: POIL.pupille });
+  } else {
+    // Œil en amande, ambre, pupille fendue, sourcil bas ; cicatrice sur l'œil
+    f.push({ f: poly([[23.2, 12.4], [25.6, 10.8], [28.4, 11.6], [26, 13.6]]), c: POIL.oeil, trait: false, ombre: false });
+    f.push({ f: rect(25.6, 10.9, 26.6, 13.4), c: POIL.pupille, trait: false, ombre: false });
+    f.push({ f: poly([[22.8, 11.2], [26, 9.4], [29, 10.6], [28.8, 11.3], [26, 10.4], [23, 12]]), c: POIL.nez, trait: false, ombre: false });
+    f.push({ f: poly([[23.4, 8.4], [24.4, 8.2], [28.6, 15.6], [27.6, 15.8]]), c: POIL.cicatrice, trait: false, ombre: false });
+  }
+  return peindre(32, 32, f);
+}
+function glisseSombre() {
+  const f = [];
+  f.push({ f: ell(14, 13.5, 1.7, 6.6, -1.3), c: POIL.fonce });
+  f.push({ f: ell(4, 22.5, 2.4, 2.2), c: POIL.clair });
+  f.push({ f: ell(6, 28.8, 5.4, 1.5), c: POIL.fonce });
+  f.push({ f: ell(25.5, 29, 3.6, 1.4), c: POIL.fonce });
+  f.push({ f: ell(15, 24.8, 11.5, 4.2), c: POIL.moyen });
+  f.push({ f: ell(16.5, 27, 7, 1.6), c: POIL.ventre, trait: false });
+  f.push({ f: ell(24.5, 22, 5.4, 4), c: POIL.moyen });
+  f.push({ f: poly([[26, 20.5], [31.5, 22.6], [31, 24.4], [26, 25.4]]), c: POIL.moyen });
+  f.push({ f: ell(31, 22.9, 0.8, 0.7), c: POIL.nez, trait: false, ombre: false });
+  f.push({ f: ell(19, 18, 1.7, 6.4, -1.35), c: POIL.moyen });
+  f.push({ f: poly([[24.6, 21], [26.4, 20], [28.4, 20.7], [26.6, 21.8]]), c: POIL.oeil, trait: false, ombre: false });
+  f.push({ f: rect(26.2, 20.1, 26.9, 21.7), c: POIL.pupille, trait: false, ombre: false });
+  f.push({ f: poly([[24.2, 20.1], [26.6, 19], [28.8, 19.8], [26.6, 19.6]]), c: POIL.fonce, trait: false, ombre: false });
+  return peindre(32, 32, f);
+}
+SPR.lapin1 = lapinSombre('A');
+SPR.lapin2 = lapinSombre('B');
+SPR.lapinSaut = lapinSombre('saut');
+SPR.lapinMort = lapinSombre('mort');
+SPR.lapinGlisse = glisseSombre();
 SPR.renard1 = renardHD('A');
 SPR.renard2 = renardHD('B');
 SPR.herisson = herissonHD(false);
@@ -564,6 +638,116 @@ SPR.chasseur = chasseurHD();
 SPR.poursuivant1 = chasseurCourseHD(true);
 SPR.poursuivant2 = chasseurCourseHD(false);
 
+// ---------- Dessins des niveaux 3 à 5 ----------
+function grenouilleHD(saut) {
+  const f = [], v = '#5e9a2e', vf = '#3f6e1c', ventre = '#d8e59a';
+  if (saut) { f.push({ f: ell(19, 16, 5, 1.6, 0.5), c: vf }); f.push({ f: ell(4, 15.5, 3.5, 1.4, -0.5), c: vf }); }
+  else { f.push({ f: ell(17, 17.5, 5, 1.7), c: vf }); f.push({ f: ell(5, 17.5, 3.4, 1.4), c: vf }); f.push({ f: ell(16, 13.5, 4.5, 3.6), c: v }); }
+  f.push({ f: ell(12, 11.5, 9, 5.5), c: v });
+  f.push({ f: ell(10, 14, 5.5, 2.4), c: ventre, trait: false });
+  f.push({ f: ell(6, 6.5, 2.8, 2.6), c: v });
+  f.push({ f: ell(12, 6.2, 2.8, 2.6), c: v });
+  f.push({ f: ell(6, 6.3, 1.5, 1.5), c: '#f4d23a', trait: false, ombre: false });
+  f.push({ f: ell(12, 6, 1.5, 1.5), c: '#f4d23a', trait: false, ombre: false });
+  f.push({ f: rect(5.6, 5.4, 6.4, 7.2), c: '#141218', trait: false, ombre: false });
+  f.push({ f: rect(11.6, 5.1, 12.4, 6.9), c: '#141218', trait: false, ombre: false });
+  f.push({ f: rect(3, 11, 11, 11.8), c: vf, trait: false, ombre: false });
+  return peindre(24, 20, f);
+}
+function rocherHD() {
+  const f = [];
+  f.push({ f: poly([[3, 9], [6, 3], [12, 1.5], [18, 4], [20.5, 11], [17.5, 18], [10, 20], [4, 16.5]]), c: '#8a8f9c' });
+  f.push({ f: poly([[6, 5], [11, 3], [14, 5], [9, 8]]), c: '#b3b8c4', trait: false, ombre: false });
+  f.push({ f: poly([[12, 10], [17, 12], [14, 16], [11, 14]]), c: '#6a6f7c', trait: false, ombre: false });
+  f.push({ px: [[7, 12], [8, 13], [9, 13], [15, 7], [16, 8]], c: '#5a5f6a' });
+  return peindre(22, 22, f);
+}
+function piegeHD() {
+  const f = [], fer = '#6d6f78', fonce = '#3d3f47';
+  f.push({ f: rect(1, 8, 23, 10), c: fonce });
+  for (let i = 0; i < 6; i++) {
+    f.push({ f: poly([[2 + i * 3.6, 8.5], [3.8 + i * 3.6, 2.5], [5.6 + i * 3.6, 8.5]]), c: fer });
+  }
+  f.push({ f: ell(12, 8.6, 3, 1.4), c: '#b08a3a' });
+  return peindre(24, 12, f);
+}
+function feuHD(k) {
+  const f = [];
+  f.push({ f: rect(2, 15, 22, 18), c: '#5a3416' });
+  f.push({ f: poly([[1, 18.5], [12, 13.5], [23, 18.5], [12, 16.5]]), c: '#7a4c24' });
+  const h = k ? 0 : 1.5;
+  f.push({ f: poly([[5, 15], [8, 6 + h], [11, 10], [13, 2 - h], [16, 9], [18, 5 + h], [19.5, 15]]), c: '#ff6a1a' });
+  f.push({ f: poly([[8, 15], [10, 9 + h], [12.5, 6], [15, 10 - h], [16.5, 15]]), c: '#ffc928', trait: false, ombre: false });
+  f.push({ f: ell(12.3, 13.5, 2, 1.5), c: '#fff2a8', trait: false, ombre: false });
+  return peindre(24, 20, f);
+}
+function tenteHD(ecrase) {
+  const f = [], k = ecrase ? 0.75 : 1, bas = 23.5, haut = bas - 20 * k;
+  f.push({ f: poly([[1, bas], [16, haut], [31, bas]]), c: '#c9a36a' });
+  f.push({ f: poly([[16, haut], [31, bas], [22, bas]]), c: '#a8834e', trait: false, ombre: false });
+  f.push({ f: poly([[12.5, bas], [16, bas - 9 * k], [19.5, bas]]), c: '#3a2a1c', trait: false, ombre: false });
+  f.push({ f: rect(15.4, haut - 2.5, 16.6, haut + 1), c: '#5a3416', ombre: false });
+  f.push({ f: poly([[16.6, haut - 2.5], [21, haut - 1.5], [16.6, haut - 0.5]]), c: '#e0303a', ombre: false });
+  return peindre(32, 24, f);
+}
+function bossHD(pose) {
+  // Le Grand Chasseur : plus massif, barbe rousse, veste à carreaux rouges, chapeau à plume.
+  const f = [], peau = '#e9b98a', barbe = '#b5541c', veste = '#b3262e', carreau = '#7a141a', pant = '#3f4a28', botte = '#2e1a0e';
+  const ec = pose === 'saut' ? 3 : 0;
+  f.push({ f: ell(12 - ec, 62, 6, 2.6), c: botte });
+  f.push({ f: ell(28 + ec, 62, 6, 2.6), c: botte });
+  f.push({ f: rect(8 - ec, 42, 17 - ec, 60), c: pant });
+  f.push({ f: rect(23 + ec, 42, 32 + ec, 60), c: pant });
+  f.push({ f: rect(4, 24, 36, 43), c: veste });
+  f.push({ f: ell(20, 24.5, 16, 5), c: veste });
+  for (let i = 0; i < 4; i++) f.push({ f: rect(4, 27 + i * 4, 36, 28 + i * 4), c: carreau, trait: false, ombre: false });
+  for (let i = 0; i < 4; i++) f.push({ f: rect(8 + i * 8, 22, 9 + i * 8, 43), c: carreau, trait: false, ombre: false });
+  f.push({ f: rect(5, 41, 35, 44), c: '#3a2416' });
+  f.push({ f: rect(18.5, 41, 21.5, 44), c: '#d9b23a', trait: false, ombre: false });
+  f.push({ f: rect(0, 29, 22, 31.5), c: '#3c3c46' });
+  f.push({ f: poly([[20, 28.5], [31, 27], [32, 33], [21, 33.5]]), c: '#8a5226' });
+  f.push({ f: ell(9, 31, 3, 2.6), c: peau });
+  f.push({ f: ell(20, 15, 8.5, 8), c: peau });
+  f.push({ f: ell(19, 21, 8.5, 5.5), c: barbe });
+  f.push({ f: ell(13, 18, 3.5, 1.6), c: barbe, trait: false });
+  f.push({ f: ell(11.5, 15.5, 2.4, 2), c: peau });
+  f.push({ f: ell(15.5, 12.6, 1.2, 1.5), c: '#141218', trait: false, ombre: false });
+  f.push({ f: poly([[12.5, 9.8], [18, 10.6], [18, 11.6], [12.5, 11]]), c: '#5a2a0e', trait: false, ombre: false });
+  f.push({ f: ell(20, 6, 8, 5), c: '#3f4a28' });
+  f.push({ f: ell(20, 9.2, 13, 2.4), c: '#3f4a28' });
+  f.push({ f: rect(12.5, 6.4, 27.5, 8.2), c: '#b3262e', trait: false, ombre: false });
+  f.push({ f: ell(29, 3.5, 1.4, 5, 0.6), c: '#e8e2d0' });
+  return peindre(40, 66, f);
+}
+function nenupharTuile() {
+  const c = document.createElement('canvas'); c.width = 32; c.height = 16; const x = c.getContext('2d');
+  x.fillStyle = '#2f7a3a'; x.beginPath(); x.ellipse(16, 6, 15.5, 5.5, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#4fa84a'; x.beginPath(); x.ellipse(16, 5, 14, 4.2, 0, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#2f7a3a'; x.beginPath(); x.moveTo(16, 5); x.lineTo(24, 1); x.lineTo(27, 3); x.fill();
+  x.fillStyle = '#8fd17a'; x.fillRect(7, 3, 5, 1); x.fillRect(18, 6, 6, 1);
+  c.hd = true; c.brut = true; return c;
+}
+function pierreTuile(fissure) {
+  const c = document.createElement('canvas'); c.width = 32; c.height = 16; const x = c.getContext('2d');
+  x.fillStyle = '#7d8494'; x.fillRect(0, 0, 32, 14);
+  x.fillStyle = '#eef4ff'; x.fillRect(0, 0, 32, 4);
+  x.fillStyle = '#5e6472'; x.fillRect(0, 12, 32, 2); x.fillRect(15, 4, 2, 8);
+  if (fissure) { x.fillStyle = '#3d424e'; x.fillRect(6, 4, 1, 3); x.fillRect(7, 7, 1, 3); x.fillRect(8, 9, 2, 1); x.fillRect(23, 5, 1, 4); x.fillRect(24, 8, 2, 1); }
+  c.hd = true; c.brut = true; return c;
+}
+SPR.grenouille1 = grenouilleHD(false);
+SPR.grenouille2 = grenouilleHD(true);
+SPR.rocher = rocherHD();
+SPR.piege = piegeHD();
+SPR.feu1 = feuHD(0);
+SPR.feu2 = feuHD(1);
+SPR.tente = tenteHD(false);
+SPR.tenteEcrase = tenteHD(true);
+SPR.boss = bossHD('A');
+SPR.bossSaut = bossHD('saut');
+SPR.nenuphar = nenupharTuile();
+SPR.pierre = pierreTuile(true);
+
 // ---------- Constantes ----------
 const T = 16;              // taille d'une case
 const LIGNES = 12;         // hauteur du niveau en cases
@@ -581,7 +765,7 @@ class Constructeur {
   constructor(hBase) {
     this.h = []; this.cur = hBase;
     this.plateformes = []; this.ennemis = []; this.objets = []; this.branches = []; this.champignons = [];
-    this.milieu = 0; this.arrivee = 0;
+    this.drapeaux = []; this.arrivee = 0; this.avecBoss = false;
   }
   get c() { return this.h.length; }
   sol(n, h) { if (h !== undefined) this.cur = h; for (let i = 0; i < n; i++) this.h.push(this.cur); return this; }
@@ -615,11 +799,21 @@ class Constructeur {
     this.plateformes.push({ x: (this.c + dc) * T, y: y0, y0, w: longueur * T, amp: amplitude, per: periode, ph: decalage || 0, mobile: true });
     return this;
   }
-  champignon(dc, hauteur) {     // sur le sol actuel, ou sur une plateforme posée à « hauteur » cases
-    this.champignons.push({ x: (this.c + dc) * T + 1, y: this.yCase(hauteur !== undefined ? hauteur : this.cur) - 10, w: 14, h: 10 }); return this;
+  champignon(dc, hauteur, style) {     // sur le sol actuel, ou sur une plateforme posée à « hauteur » cases
+    const tente = style === 'tente';
+    this.champignons.push({ x: (this.c + dc) * T + 1, y: this.yCase(hauteur != null ? hauteur : this.cur) - (tente ? 16 : 10), w: tente ? 28 : 14, h: tente ? 16 : 10, style: style || 'champignon' }); return this;
+  }
+  nenuphar(dc, hauteur, longueur) {     // flotte, puis coule si on reste dessus
+    this.plateformes.push({ x: (this.c + dc) * T, y: this.yCase(hauteur), w: longueur * T, type: 'nenuphar' }); return this;
+  }
+  fragile(dc, hauteur, longueur) {      // pierre fissurée : tremble puis tombe
+    this.plateformes.push({ x: (this.c + dc) * T, y: this.yCase(hauteur), w: longueur * T, type: 'fragile' }); return this;
+  }
+  arene(dc, longueur) {                 // combat final : l'arrivée apparaît quand le boss est vaincu
+    this.ennemi('boss', dc); this.avecBoss = true; this.sol(longueur); return this;
   }
   branche(dc) { this.branches.push({ x: (this.c + dc) * T, dc }); return this; }
-  drapeauMilieu(dc) { this.milieu = (this.c + (dc || 0)) * T; return this; }
+  drapeauMilieu(dc) { this.drapeaux.push((this.c + (dc || 0)) * T); return this; }
   finir(dc) { this.arrivee = (this.c + (dc || 0)) * T; this.sol(30); return this; }
 }
 
@@ -720,14 +914,127 @@ function niveau2() {
   return b;
 }
 
+function niveau3() {
+  const b = new Constructeur(2);
+  b.sol(14).carottes(5, 5, 0).sol(10);
+  b.carottes(-1, 4, 1, 1.5).ravin(4).sol(10);
+  // Nénuphars : ils coulent si on traîne dessus
+  b.nenuphar(1, 1.8, 3).nenuphar(6, 1.8, 3).carottesA(1, 3, 1.8).carottesA(6, 3, 1.8).ravin(10).sol(10);
+  b.ennemi('grenouille', 6).carottes(10, 4, 0).sol(14);
+  b.ennemi('grenouille', 4).ennemi('grenouille', 10).carottes(1, 5, 0).sol(16);
+  b.objet('gland', 3, 2).sol(8);
+  b.sol(6, 3).carottes(0, 4, 1).sol(6, 4).sol(8, 2);
+  b.nenuphar(1, 1.8, 3).nenuphar(6, 2.6, 3).nenuphar(11, 1.8, 3).carottesA(6, 3, 2.6).ravin(15).sol(10);
+  // Carotte d'Or n° 1 : champignon, puis troncs en hauteur
+  b.champignon(3).plateforme(7, 7, 3).plateforme(12, 8, 3).objetA('or', 13, 8).carottesA(7, 3, 7).sol(20);
+  b.ennemi('abeilles', 8).ennemi('herisson', 16).sol(20);
+  b.drapeauMilieu(4).sol(12);
+  b.ennemi('grenouille', 5).ennemi('corbeau', 12, 6).sol(18);
+  b.plateformeMobile(2, 3, 4, 14, 2.6).ravin(8).sol(10);
+  // Carotte d'Or n° 2 : au-dessus du grand étang
+  b.nenuphar(1, 1.8, 3).nenuphar(7, 1.8, 3).nenuphar(13, 1.8, 3).objetA('or', 10, 5).ravin(17).sol(10);
+  b.objet('myrtille', 3, 2).sol(6);
+  b.ennemi('grenouille', 6).ennemi('renardeau', 12).ennemi('grenouille', 18).ennemi('abeilles', 24).carottes(2, 8, 0).sol(30);
+  b.branche(4).ennemi('grenouille', 12).carottes(14, 4, 0).sol(20);
+  b.objet('trefle', 3, 4).sol(8);
+  // Carotte d'Or n° 3 : le chapeau du chasseur
+  b.carottes(2, 4, 0).ennemi('tireur', 16).objet('or', 18, 6).sol(28);
+  b.nenuphar(1, 1.8, 3).nenuphar(6, 2.6, 3).nenuphar(11, 3.4, 3).nenuphar(16, 1.8, 3).carottesA(11, 3, 3.4).ravin(20).sol(10);
+  b.ennemi('grenouille', 5).ennemi('grenouille', 9).ennemi('grenouille', 13).carottes(2, 6, 2, 1).sol(20);
+  // Les roseaux : branches basses et grenouilles
+  b.carottes(1, 6, 0).branche(8).sol(14).ennemi('grenouille', 6).carottes(10, 5, 0).sol(18);
+  b.nenuphar(1, 1.8, 3).nenuphar(6, 1.8, 3).nenuphar(11, 2.6, 3).carottesA(1, 3, 1.8).carottesA(6, 3, 1.8).carottesA(11, 3, 2.6).ravin(15).sol(10);
+  b.ennemi('abeilles', 8).carottes(1, 5, 0).sol(14).ennemi('herisson', 6).carottes(10, 5, 0).sol(18);
+  b.carottes(-1, 6, 1, 2.2).ravin(6).sol(10);
+  b.carottes(2, 6, 0).sol(10);
+  b.finir(8);
+  return b;
+}
+
+function niveau4() {
+  const b = new Constructeur(3);
+  b.sol(14).carottes(5, 5, 0).sol(10);
+  b.carottes(-1, 5, 1, 2).ravin(5).sol(10);
+  // Rochers qui dévalent la pente
+  b.ennemi('rocher', 14).carottes(2, 5, 0).sol(18);
+  b.sol(6, 4).sol(6, 5).ennemi('rocher', 10).carottes(2, 4, 1).sol(14).sol(8, 3);
+  // Pierres fissurées : elles tombent quand on s'y pose
+  b.fragile(1, 3, 3).fragile(6, 4, 3).carottesA(1, 3, 3).carottesA(6, 3, 4).ravin(11).sol(10);
+  b.ennemi('corbeau', 10, 7).ennemi('renardeau', 14).sol(18);
+  b.objet('gland', 3, 2).sol(8);
+  // Carotte d'Or n° 1 : sur un piton
+  b.fragile(3, 5, 2).plateforme(7, 8, 3).objetA('or', 8, 8).carottesA(3, 2, 5).sol(16);
+  b.ennemi('rocher', 6).ennemi('rocher', 16).sol(24);
+  b.drapeauMilieu(4).sol(12);
+  b.carottes(-1, 5, 1, 2).ravin(5).sol(6).carottes(-1, 5, 1, 2).ravin(6).sol(10);
+  b.ennemi('herisson', 6).ennemi('taupe', 13).carottes(1, 4, 0).carottes(9, 4, 2).sol(18);
+  // Carotte d'Or n° 2 : une chaîne de pierres fissurées au-dessus du vide
+  b.fragile(2, 4, 2).fragile(6, 5, 2).fragile(10, 6, 2).objetA('or', 11, 8.2).fragile(13, 5, 3).ravin(18).sol(10);
+  b.objet('myrtille', 3, 2).sol(6);
+  b.ennemi('rocher', 8).ennemi('renardeau', 14).ennemi('rocher', 22).ennemi('corbeau', 26, 7).carottes(2, 8, 0).sol(32);
+  b.plateformeMobile(2, 4, 4, 16, 2.4).ravin(8).sol(10);
+  b.objet('plume', 2, 1).sol(8).carottes(0, 8, 2, 1).ravin(7).sol(10);
+  // Carotte d'Or n° 3 : le chapeau du chasseur
+  b.carottes(2, 4, 0).ennemi('tireur', 16).objet('or', 18, 5).sol(28);
+  b.ennemi('rocher', 6).ennemi('rocher', 14).carottes(2, 5, 2).sol(20);
+  // Le col enneigé : escalier de pierres, rochers et corbeaux
+  b.sol(6, 4).carottes(0, 4, 1).sol(6, 5).carottes(0, 4, 1).sol(6, 6).ennemi('rocher', 8).sol(14).sol(8, 4).sol(8, 3);
+  b.fragile(1, 4, 2).fragile(5, 5, 2).fragile(9, 4, 2).carottesA(1, 2, 4).carottesA(5, 2, 5).carottesA(9, 2, 4).ravin(13).sol(10);
+  b.ennemi('corbeau', 8, 7).ennemi('renardeau', 12).carottes(1, 6, 0).sol(16);
+  b.ennemi('rocher', 6).ennemi('taupe', 14).carottes(9, 4, 2).sol(20);
+  b.fragile(1, 3, 3).fragile(6, 3, 3).fragile(11, 3, 3).carottesA(1, 3, 3).carottesA(6, 3, 3).carottesA(11, 3, 3).ravin(15).sol(10);
+  b.carottes(2, 6, 0).sol(10);
+  b.finir(8);
+  return b;
+}
+
+function niveau5() {
+  const b = new Constructeur(2);
+  b.sol(14).carottes(5, 5, 0).sol(10);
+  b.ennemi('piege', 8).carottes(6, 4, 2, 1).sol(14);
+  b.ennemi('feu', 6).carottes(5, 3, 2, 1).ennemi('piege', 14).carottes(12, 4, 2, 1).sol(20);
+  // Les tentes font rebondir
+  b.champignon(4, null, 'tente').plateforme(9, 7, 4).carottesA(9, 4, 7).sol(18);
+  b.ennemi('renardeau', 6).ennemi('piege', 12).ennemi('renardeau', 16).carottes(1, 4, 0).sol(22);
+  b.carottes(-1, 6, 1, 2.2).ravin(6).sol(8);
+  b.carottes(2, 5, 0).ennemi('tireur', 14).sol(22);
+  // Carotte d'Or n° 1 : une tente, puis un tronc perché
+  b.champignon(3, null, 'tente').plateforme(9, 8, 3).objetA('or', 10, 8).sol(18);
+  b.ennemi('feu', 6).ennemi('araignee', 13).ennemi('feu', 20).carottes(4, 3, 2, 1).carottes(18, 3, 2, 1).sol(26);
+  b.objet('gland', 3, 2).sol(8);
+  b.ennemi('rocher', 10).carottes(1, 5, 0).sol(16);
+  b.drapeauMilieu(4).sol(12);
+  b.ennemi('piege', 6).ennemi('taupe', 12).ennemi('piege', 18).carottes(4, 3, 2, 1).carottes(16, 3, 2, 1).sol(24);
+  b.plateformeMobile(2, 3, 4, 14, 2.6).ravin(8).sol(8);
+  // Carotte d'Or n° 2 : une tente au-dessus d'un feu de camp
+  b.champignon(2, null, 'tente').ennemi('feu', 7).objetA('or', 6, 8).sol(16);
+  b.ennemi('abeilles', 8).branche(16).sol(24);
+  b.objet('trefle', 3, 4).sol(8);
+  // Carotte d'Or n° 3 : deux chasseurs
+  b.carottes(-1, 6, 1, 2.2).ravin(6).sol(6).ennemi('tireur', 10).ennemi('tireur', 24).objet('or', 26, 6).sol(34);
+  b.fragile(1, 3, 3).fragile(6, 3, 3).carottesA(1, 3, 3).carottesA(6, 3, 3).ravin(10).sol(8);
+  // La palissade : pièges, feux et tentes
+  b.ennemi('piege', 5).champignon(10, null, 'tente').carottes(12, 5, 5, 1).ennemi('feu', 14).sol(22);
+  b.ennemi('renardeau', 4).ennemi('renardeau', 8).ennemi('araignee', 14).carottes(1, 6, 0).sol(20);
+  b.carottes(-1, 6, 1, 2.2).ravin(6).sol(6).ennemi('piege', 4).ennemi('feu', 10).carottes(8, 3, 2, 1).sol(16);
+  b.ennemi('abeilles', 6).ennemi('taupe', 14).carottes(1, 5, 0).sol(20);
+  // Combat final contre le Grand Chasseur
+  b.carottes(2, 6, 0).drapeauMilieu(10).sol(14);
+  b.arene(22, 260);
+  return b;
+}
+
 const NIVEAUX = [
   { nom: 'La Prairie', ico: '🌼', vitesse: 95, doubleSaut: false, theme: 'prairie', fabrique: niveau1,
     texte: 'Un chasseur te poursuit : ne traîne pas ! Saute sur les méchants, glisse sous les branches et trouve les 3 Carottes d\'Or cachées.' },
   { nom: 'La Forêt profonde', ico: '🌲', vitesse: 100, doubleSaut: true, theme: 'foret', fabrique: niveau2,
     texte: 'Nouveau : le double saut ! Appuie une 2e fois sur SAUTER en l\'air. Les champignons te propulsent (tiens SAUTER pour monter plus haut) et les araignées se glissent dessous.' },
-  { nom: 'Les Marais', ico: '🐸', bientot: true },
-  { nom: 'La Montagne', ico: '🏔️', bientot: true },
-  { nom: 'Le Campement', ico: '⛺', bientot: true }
+  { nom: 'Les Marais', ico: '🐸', vitesse: 105, doubleSaut: true, theme: 'marais', fabrique: niveau3,
+    texte: 'Brume et eau noire. Les nénuphars coulent si tu restes dessus : saute de l\'un à l\'autre. Écrase les grenouilles quand elles retombent.' },
+  { nom: 'La Montagne', ico: '🏔️', vitesse: 110, doubleSaut: true, theme: 'montagne', fabrique: niveau4,
+    texte: 'Les pierres fissurées s\'effondrent sous tes pattes et les rochers dévalent la pente : saute par-dessus, ou rebondis dessus.' },
+  { nom: 'Le Campement', ico: '⛺', vitesse: 110, doubleSaut: true, theme: 'nuit', fabrique: niveau5, final: true,
+    texte: 'Le repaire des chasseurs. Évite les pièges et les feux, rebondis sur les tentes. Au bout du camp, le Grand Chasseur : saute-lui 3 fois sur la tête pour reprendre la Carotte d\'Or !' }
 ];
 
 const THEMES = {
@@ -741,6 +1048,24 @@ const THEMES = {
     ciel: ['#3e7a52', '#a9d6a0'], collinesLoin: '#2f6140', collinesPres: '#244d33',
     herbe: '#3f8f3a', herbeClaire: '#72c44e', terre: '#5e3d26', terreFonce: '#432a19', caillou: '#7a5838',
     planche: '#6b4529', plancheClaire: '#6fae3a', tronc: true, fleurs: ['#f4ecff', '#ff7a7a', '#ffd23f']
+  },
+  marais: {
+    marais: true, eau: true,
+    ciel: ['#6f8a7e', '#c9d8c6'], collinesLoin: '#5d7a62', collinesPres: '#46624b',
+    herbe: '#6a8f3a', herbeClaire: '#93b45a', terre: '#4f4330', terreFonce: '#3a3022', caillou: '#6a5c42',
+    planche: '#6b4529', plancheClaire: '#7aa04a', tronc: true, fleurs: ['#e8f0d0', '#c58adf', '#f2e36a']
+  },
+  montagne: {
+    montagne: true,
+    ciel: ['#8fbfe8', '#eaf4ff'], collinesLoin: '#a9b8cf', collinesPres: '#8695ad',
+    herbe: '#e9f1fb', herbeClaire: '#ffffff', terre: '#7d8494', terreFonce: '#5e6472', caillou: '#a7adba',
+    planche: '#7d8494', plancheClaire: '#eef4ff', fleurs: ['#ffffff', '#cfe3ff', '#9fb4d0']
+  },
+  nuit: {
+    nuit: true,
+    ciel: ['#0f1530', '#3a3b6b'], collinesLoin: '#232847', collinesPres: '#1a1e36',
+    herbe: '#2f5a32', herbeClaire: '#467a3e', terre: '#3e2c1e', terreFonce: '#2c1f15', caillou: '#5a4430',
+    planche: '#6b4529', plancheClaire: '#8a5a32', fleurs: ['#c9c9e0', '#7a7aa8', '#e0c060']
   }
 };
 
@@ -790,16 +1115,16 @@ function nouvelEtat(n) {
   const S = {
     n, vitesse: def.vitesse, doubleSaut: def.doubleSaut,
     h: b.h, largeur: b.h.length * T,
-    plateformes: b.plateformes.map(p => ({ ...p, yPrec: p.y })),
+    plateformes: b.plateformes.map(p => ({ ...p, y0: p.y0 != null ? p.y0 : p.y, yPrec: p.y, depuis: -1, vy: 0, hors: false })),
     champignons: b.champignons.map(c => ({ ...c, t: 1 })),
     branches: b.branches.map(br => ({ x: br.x, w: 28, y: 0, h: 9, col: Math.floor(br.x / T) })),
     objets: b.objets.map((o, i) => ({ ...o, id: i, pris: false, iOr: o.type === 'or' ? iOr++ : -1 })),
-    ennemis: [], projectiles: [], milieu: b.milieu, arrivee: b.arrivee,
+    ennemis: [], projectiles: [], drapeaux: b.drapeaux.map(x => ({ x, pris: false })), arrivee: b.avecBoss ? Infinity : b.arrivee, avecBoss: b.avecBoss, bossVaincu: false,
     totalCarottes: b.objets.filter(o => o.type === 'carotte').length,
     vies: 3, carottes: 0, carottesNiveau: 0, viesPerdues: 0, ennemisBattus: 0,
     or: [false, false, false], score: 0, combo: 0, comboMax: 0,
     chasse: CHASSE.depart,
-    pointDepart: 3 * T, milieuPris: false, temps: 0,
+    pointDepart: 3 * T, reprise: 3 * T, temps: 0,
     p: null, fini: false, perdu: false, tFin: 0, ev: []
   };
   S.branches.forEach(br => { br.y = sommet(S, br.col) - 10 - br.h; });
@@ -814,7 +1139,7 @@ function nouveauLapin(S, x) {
     mort: 0, h: BOITE.h, surPl: -1, cause: '' };
 }
 function creerEnnemi(S, e, i) {
-  const taille = { araignee: [10, 8], renardeau: [14, 9], herisson: [14, 10], corbeau: [14, 9], taupe: [12, 10], abeilles: [14, 9], tireur: [10, 26] }[e.type];
+  const taille = { boss: [18, 40], grenouille: [12, 9], rocher: [13, 13], piege: [12, 5], feu: [12, 9], araignee: [10, 8], renardeau: [14, 9], herisson: [14, 10], corbeau: [14, 9], taupe: [12, 10], abeilles: [14, 9], tireur: [10, 26] }[e.type];
   const col = Math.floor(e.x / T);
   const o = { id: i, type: e.type, x: e.x, w: taille[0], h: taille[1], vx: 0, vy: 0, etat: 'vivant', t: hachage(i) * 3, actif: false };
   const sol = sommet(S, col);
@@ -823,6 +1148,9 @@ function creerEnnemi(S, e, i) {
   else if (e.type === 'abeilles') { o.yc = sol - 26; o.y = o.yc; }
   else if (e.type === 'tireur') { o.y = sol - o.h; o.tir = 0.6; o.coups = 0; }
   else if (e.type === 'araignee') { o.yBas = sol - 16; o.yHaut = sol - 64; o.y = o.yHaut; }
+  else if (e.type === 'grenouille') { o.y = sol - o.h; o.saut = 0.4 + hachage(i + 9) * 1.2; }
+  else if (e.type === 'boss') { o.y = sol - o.h; o.pv = 3; o.tir = 1.2; o.coups = 0; o.vole = 0; o.x0 = e.x; }
+  else if (e.type === 'rocher') { o.y = sol - o.h; o.rot = 0; }
   else o.y = sol - o.h;
   return o;
 }
@@ -843,9 +1171,20 @@ function etape(S, E, dt, largeurVue) {
   S.temps += dt;
   // Plateformes mobiles (elles bougent même pendant une animation)
   for (const pl of S.plateformes) {
-    if (!pl.mobile) continue;
     pl.yPrec = pl.y;
-    pl.y = pl.y0 + Math.sin(S.temps * 2 * Math.PI / pl.per + pl.ph) * pl.amp;
+    if (pl.mobile) pl.y = pl.y0 + Math.sin(S.temps * 2 * Math.PI / pl.per + pl.ph) * pl.amp;
+    else if (pl.type === 'nenuphar' && pl.depuis >= 0) {
+      // il coule doucement 0,3 s après qu'on s'y pose, puis remonte quand on l'a quitté
+      pl.depuis += dt;
+      const dessus = p.surPl >= 0 && S.plateformes[p.surPl] === pl;
+      if (pl.depuis > 0.3 && dessus) pl.y = Math.min(pl.y0 + 34, pl.y + 34 * dt);
+      else if (!dessus && pl.depuis > 0.3) { pl.y = Math.max(pl.y0, pl.y - 20 * dt); if (pl.y <= pl.y0) pl.depuis = -1; }
+      pl.hors = pl.y > pl.y0 + 14;
+    } else if (pl.type === 'fragile' && pl.depuis >= 0) {
+      pl.depuis += dt;
+      if (pl.depuis > 0.45) { pl.vy = Math.min(PHY.chuteMax, pl.vy + PHY.gravite * 0.7 * dt); pl.y += pl.vy * dt; }
+      if (pl.y > HAUT + 30) pl.hors = true;
+    }
   }
   if (S.fini) { S.tFin += dt; p.x += S.vitesse * dt; return; }
   if (S.perdu) return;
@@ -855,9 +1194,11 @@ function etape(S, E, dt, largeurVue) {
     p.mort -= dt; p.vy += PHY.gravite * dt; p.y += p.vy * dt;
     if (p.mort <= 0) {
       if (S.vies <= 0) { S.perdu = true; ev.push('perdu'); return; }
-      const depart = S.milieuPris ? S.milieu : S.pointDepart;
+      const depart = S.reprise;
       Object.assign(p, nouveauLapin(S, depart), { invincible: PHY.invincible });
       S.chasse = CHASSE.depart; S.projectiles = [];
+      for (const pl of S.plateformes) if (pl.type) { pl.y = pl.y0; pl.yPrec = pl.y0; pl.depuis = -1; pl.vy = 0; pl.hors = false; }
+      for (const e of S.ennemis) if (e.type === 'boss' && e.etat === 'vivant') { e.x = Math.max(e.x0, p.x + 300); e.y = sommet(S, Math.floor(e.x / T)) - e.h; e.vole = 0; e.tir = 1.5; }
       ev.push('reapparition');
     }
     return;
@@ -870,7 +1211,7 @@ function etape(S, E, dt, largeurVue) {
   p.aimant = Math.max(0, p.aimant - dt);
 
   // Porté par une plateforme mobile
-  if (p.auSol && p.surPl >= 0) { const pl = S.plateformes[p.surPl]; p.y += pl.y - pl.yPrec; }
+  if (p.auSol && p.surPl >= 0) { const pl = S.plateformes[p.surPl]; if (pl.hors) { p.auSol = false; p.surPl = -1; } else p.y += pl.y - pl.yPrec; }
 
   // Glissade (au sol, bouton tenu) ; on reste baissé sous une branche
   const sousBranche = S.branches.some(br => p.x + BOITE.w > br.x && p.x < br.x + br.w);
@@ -915,8 +1256,10 @@ function etape(S, E, dt, largeurVue) {
   for (let c = c1; c <= c2; c++) appui = Math.min(appui, sommet(S, c));
   if (p.vy >= 0) {
     S.plateformes.forEach((pl, i) => {
-      const marge = pl.mobile ? Math.abs(pl.y - pl.yPrec) + 3 : 0.5;
-      if (p.x + BOITE.w > pl.x && p.x < pl.x + pl.w && ancienBas <= pl.y + marge && bas >= pl.y - (pl.mobile ? 2 : 0) && pl.y < appui) { appui = pl.y; iPl = i; }
+      if (pl.hors) return;
+      const bouge = pl.mobile || pl.type;
+      const marge = bouge ? Math.abs(pl.y - pl.yPrec) + 3 : 0.5;
+      if (p.x + BOITE.w > pl.x && p.x < pl.x + pl.w && ancienBas <= pl.y + marge && bas >= pl.y - (bouge ? 2 : 0) && pl.y < appui) { appui = pl.y; iPl = i; }
     });
   }
   // Champignons rebondissants : ils propulsent Pompon dès qu'il les touche
@@ -925,13 +1268,14 @@ function etape(S, E, dt, largeurVue) {
     if (p.vy > -60 && p.x + BOITE.w > c.x && p.x < c.x + c.w && bas > c.y && p.y < c.y + c.h) {
       if (p.glisse) { p.glisse = false; p.h = BOITE.h; }
       p.y = c.y - p.h; p.vy = -PHY.impulsion * PHY.champignon; p.auSol = false; p.surPl = -1; p.tAir = PHY.coyote;
-      p.doubleUtilise = false; p.memoire = -1; c.t = 0; ev.push('champignon');
+      p.doubleUtilise = false; p.memoire = -1; c.t = 0; ev.push(c.style === 'tente' ? 'tente' : 'champignon');
       return;
     }
   }
   const etaitAuSol = p.auSol;
   if (p.vy >= 0 && bas >= appui && ancienBas <= appui + 6) {
     p.y = appui - p.h; p.vy = 0; p.auSol = true; p.tAir = 0; p.doubleUtilise = false; p.surPl = iPl;
+    if (iPl >= 0) { const pl = S.plateformes[iPl]; if (pl.type && pl.depuis < 0) { pl.depuis = 0; pl.vy = 0; if (pl.type === 'fragile') ev.push('craque'); } }
     if (!etaitAuSol) { ev.push('atterrit'); S.combo = 0; }
   } else {
     p.auSol = false; p.surPl = -1; p.tAir += dt;
@@ -974,6 +1318,22 @@ function etape(S, E, dt, largeurVue) {
       else if (e.phase === 'dehors') { e.tp -= dt; if (e.tp <= 0) e.phase = 'rentre'; }
       else if (e.phase === 'rentre') { e.sortie = Math.max(0, e.sortie - dt / 0.25); if (e.sortie <= 0) { e.phase = 'cachee'; e.tp = 1.2; } }
       if (e.sortie <= 0.05) continue;
+    } else if (e.type === 'grenouille') {
+      // elle saute sur place en avançant un peu vers Pompon
+      const s = sommet(S, Math.floor((e.x + e.w / 2) / T));
+      e.saut -= dt;
+      if (e.saut <= 0 && e.y + e.h >= s - 0.5) { e.vy = -250; e.saut = 1.6; }
+      if (e.vy !== 0 || e.y + e.h < s - 0.5) { e.x -= 40 * dt; e.vy += PHY.gravite * dt; e.y += e.vy * dt; if (e.y + e.h >= s) { e.y = s - e.h; e.vy = 0; } }
+      if (e.y > HAUT + 40) e.etat = 'ecrase';
+    } else if (e.type === 'rocher') {
+      // il dévale vers Pompon ; il tombe dans les ravins
+      e.x -= 85 * dt; e.rot -= 85 * dt / 6.5;
+      const s = sommet(S, Math.floor((e.x + e.w / 2) / T));
+      if (s === Infinity || e.y + e.h < s - 1) { e.vy += PHY.gravite * dt; e.y += e.vy * dt; if (s !== Infinity && e.y + e.h >= s) { e.y = s - e.h; e.vy = 0; } }
+      else e.y = s - e.h;
+      if (e.y > HAUT + 40) e.etat = 'ecrase';
+    } else if (e.type === 'boss') {
+      if (majBoss(S, e, dt, largeurVue)) continue;
     } else if (e.type === 'araignee') {
       // Elle monte et descend au bout de son fil ; en bas, on peut toujours glisser dessous
       const k = 0.5 + 0.5 * Math.cos(e.t * 2 * Math.PI / 2.8);
@@ -993,9 +1353,12 @@ function etape(S, E, dt, largeurVue) {
     }
     const be = boiteEnnemi(e);
     if (!chevauche(bl, be)) continue;
-    if (p.turbo > 0 && e.type !== 'tireur') { ejecter(S, e); continue; }
+    if (p.turbo > 0 && !INVULNERABLES.includes(e.type)) { ejecter(S, e); continue; }
     const surLaTete = p.vy > 0 && ancienBas <= be.y + 6;
     const piquants = e.type === 'herisson' && piquantsSortis(e);
+    if (surLaTete && e.type === 'boss') { toucherBoss(S, e); continue; }
+    if (surLaTete && e.type === 'rocher') { p.vy = -PHY.impulsion * 0.8; p.doubleUtilise = false; p.auSol = false; p.y = be.y - p.h; ev.push('tremplin'); continue; }
+    if (DANGERS.includes(e.type)) { toucher(S); if (p.mort > 0) return; continue; }
     if (surLaTete && e.type === 'tireur') {
       // On ne bat pas le chasseur : son chapeau sert de tremplin
       p.vy = -PHY.impulsion * 1.1; p.doubleUtilise = false; p.auSol = false; p.y = be.y - p.h;
@@ -1047,8 +1410,45 @@ function etape(S, E, dt, largeurVue) {
   }
 
   // Drapeaux
-  if (!S.milieuPris && S.milieu && p.x >= S.milieu) { S.milieuPris = true; ev.push('drapeau'); }
+  for (const d of S.drapeaux) if (!d.pris && p.x >= d.x) { d.pris = true; S.reprise = d.x; ev.push('drapeau'); }
+  // Combat final : si Pompon arrive au bout de l'arène sans avoir vaincu le boss, il est rattrapé
+  if (S.avecBoss && !S.bossVaincu && p.x > S.largeur - 30 * T) { p.cause = 'rattrape'; perdreVie(S, false); ev.push('rattrape'); return; }
   if (p.x >= S.arrivee) { S.fini = true; S.tFin = 0; gagner(S, POINTS.vieRestante * S.vies); ev.push('victoire'); }
+}
+const INVULNERABLES = ['tireur', 'boss', 'piege', 'feu', 'rocher'];
+const DANGERS = ['piege', 'feu'];     // on ne peut pas leur sauter dessus
+function majBoss(S, e, dt, largeurVue) {
+  // Le Grand Chasseur : il tire des bouchons (bas puis haut), recule d'un bond quand on lui saute sur la tête
+  const p = S.p;
+  if (e.vole > 0) {      // en plein bond : pas de collision
+    e.vole -= dt; e.x += e.vx * dt; e.vy += PHY.gravite * dt; e.y += e.vy * dt;
+    const s = sommet(S, Math.floor((e.x + e.w / 2) / T));
+    if (e.vy > 0 && e.y + e.h >= s) { e.y = s - e.h; e.vy = 0; e.vole = 0; e.tir = 0.9; }
+    return true;
+  }
+  if (p.x > e.x + e.w + 6) { bondBoss(S, e); return true; }       // dépassé : il saute devant Pompon
+  if (e.x - p.x < largeurVue - 60) {
+    e.tir -= dt;
+    if (e.tir <= 0) {
+      const haut = e.coups % 2 === 1, sol = e.y + e.h;
+      S.projectiles.push({ x: e.x - 6, y: haut ? sol - 15 : sol - 8, w: 6, h: 4, vx: -140 });
+      e.coups++; e.tir = [0, 1.0, 1.2, 1.4][e.pv] || 1.2; S.ev.push('tir');
+    }
+  }
+  return false;
+}
+function bondBoss(S, e) {
+  const cible = S.p.x + 250, duree = 0.9;
+  e.vx = (cible - e.x) / duree; e.vy = -420; e.vole = duree + 0.3; S.ev.push('bossSaute');
+}
+function toucherBoss(S, e) {
+  const p = S.p;
+  p.vy = -PHY.impulsion * 0.95; p.doubleUtilise = false; p.auSol = false; p.y = e.y - p.h;
+  e.pv--; S.combo++; gagner(S, 500 * e.pv + 500); S.chasse = Math.min(CHASSE.max, S.chasse + 30);
+  if (e.pv <= 0) {
+    e.etat = 'ejecte'; e.vx = 90; e.vy = -300; S.ennemisBattus++; S.bossVaincu = true; gagner(S, 3000);
+    S.arrivee = (Math.floor(p.x / T) + 14) * T; S.projectiles = []; S.ev.push('bossVaincu');
+  } else { S.ev.push('bossTouche'); bondBoss(S, e); }
 }
 function piquantsSortis(e) { return (e.t % 2.6) > 1.4; }
 function ejecter(S, e) { e.etat = 'ejecte'; e.vx = 120; e.vy = -260; S.ennemisBattus++; gagner(S, POINTS.ennemi); S.ev.push('ecrase'); }
@@ -1122,6 +1522,11 @@ const SONS = {
   tir: () => bip(180, 90, 0.08, 'square', 0.05),
   taupe: () => bip(220, 440, 0.1, 'triangle', 0.05),
   rattrape: () => melodie([392, 330, 262], 0.12, 'sawtooth'),
+  craque: () => bip(160, 60, 0.18, 'sawtooth', 0.05),
+  tente: () => { bip(110, 420, 0.22, 'triangle', 0.09); },
+  bossTouche: () => { bip(200, 60, 0.3, 'square', 0.09); bip(700, 1200, 0.15, 'square', 0.05, 0.1); },
+  bossSaute: () => bip(120, 300, 0.25, 'triangle', 0.07),
+  bossVaincu: () => melodie([392, 523, 659, 784, 1047, 1319, 1568], 0.1, 'square'),
   champignon: () => { bip(140, 520, 0.22, 'triangle', 0.09); bip(520, 900, 0.12, 'square', 0.03, 0.08); }
 };
 function vibrer(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
@@ -1156,12 +1561,14 @@ function dessinerFond() {
   grad.addColorStop(0, th.ciel[0]); grad.addColorStop(1, th.ciel[1]);
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
   if (th.foret) { dessinerForet(); return; }
+  if (th.nuit) { dessinerNuit(); return; }
+  if (th.montagne) { dessinerMontagne(); return; }
   // Soleil
   const sx = Math.round(W * 0.62);
-  ctx.fillStyle = '#fff3a6'; ctx.fillRect(sx, decalY + 26, 18, 18);
-  ctx.fillStyle = '#ffe066'; ctx.fillRect(sx + 2, decalY + 28, 14, 14);
+  ctx.fillStyle = th.marais ? '#e9eed9' : '#fff3a6'; ctx.fillRect(sx, decalY + 26, 18, 18);
+  ctx.fillStyle = th.marais ? '#dfe6cc' : '#ffe066'; ctx.fillRect(sx + 2, decalY + 28, 14, 14);
   // Nuages (lents)
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = th.marais ? '#d7e2d2' : '#ffffff';
   for (const n of nuages) {
     const x = ((n.x - camX * 0.1) % (W + 80) + W + 80) % (W + 80) - 40, y = decalY + n.y;
     ctx.fillRect(Math.round(x), Math.round(y), 26, 5); ctx.fillRect(Math.round(x + 5), Math.round(y - 3), 14, 3); ctx.fillRect(Math.round(x + 3), Math.round(y + 5), 20, 2);
@@ -1177,8 +1584,69 @@ function dessinerFond() {
       ctx.fillRect(x, decalY + HAUT - 32 - hh, 4, hh + 40);
     }
   }
+  if (th.marais) {   // roseaux au premier plan du décor
+    const dec = camX * 0.5;
+    for (let k = Math.floor(dec / 9) - 1; k < (dec + W) / 9 + 1; k++) {
+      if (hachage(k + 900) < 0.45) continue;
+      const x = Math.round(k * 9 - dec), h = 18 + Math.round(hachage(k + 950) * 16), b = decalY + HAUT - 24;
+      ctx.fillStyle = '#3f5a3a'; ctx.fillRect(x, b - h, 2, h);
+      ctx.fillStyle = '#6b4a2b'; ctx.fillRect(x - 1, b - h - 5, 4, 7);
+    }
+  }
 }
 
+function dessinerNuit() {
+  // Étoiles, lune, silhouettes de tentes et lueurs de feux au loin
+  for (let i = 0; i < 40; i++) {
+    const x = ((hachage(i + 70) * 900 - camX * 0.03) % (W + 20) + W + 20) % (W + 20) - 10, y = hachage(i + 140) * (decalY + 110);
+    ctx.fillStyle = (Math.floor(tAnim * 2 + i) % 7) ? '#e8e8ff' : '#9a9ac8'; ctx.fillRect(Math.round(x), Math.round(y), 1, 1);
+  }
+  const lx = Math.round(W * 0.7), ly = decalY + 22;
+  ctx.fillStyle = 'rgba(255,250,220,0.12)'; ctx.beginPath(); ctx.arc(lx + 8, ly + 8, 18, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f4f1dc'; ctx.beginPath(); ctx.arc(lx + 8, ly + 8, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#d9d4b8'; ctx.fillRect(lx + 4, ly + 5, 3, 2); ctx.fillRect(lx + 10, ly + 10, 2, 2);
+  const couches = [[theme.collinesLoin, 0.15, 60], [theme.collinesPres, 0.35, 90]];
+  for (const [coul, vit, ecart] of couches) {
+    const dec = camX * vit;
+    for (let k = Math.floor(dec / ecart) - 1; k < (dec + W) / ecart + 1; k++) {
+      const x = Math.round(k * ecart - dec + hachage(k * 3 + ecart) * 30), hT = 22 + Math.round(hachage(k * 7) * 14), base = decalY + HAUT - 30;
+      ctx.fillStyle = coul; ctx.beginPath(); ctx.moveTo(x, base); ctx.lineTo(x + hT * 0.8, base - hT); ctx.lineTo(x + hT * 1.6, base); ctx.fill();
+      ctx.fillRect(x - 40, base, ecart + 80, 60);
+      if (vit > 0.2 && hachage(k * 11) < 0.5) {
+        const fx = x + hT * 2.2, a = 0.25 + Math.sin(tAnim * 9 + k) * 0.08;
+        ctx.fillStyle = 'rgba(255,140,40,' + a + ')'; ctx.beginPath(); ctx.arc(fx, base - 2, 7, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+}
+function dessinerMontagne() {
+  // Soleil pâle, nuages, sommets enneigés en deux plans
+  const sx = Math.round(W * 0.62);
+  ctx.fillStyle = '#fffbe0'; ctx.fillRect(sx, decalY + 26, 16, 16);
+  ctx.fillStyle = '#ffffff';
+  for (const n of nuages) {
+    const x = ((n.x - camX * 0.1) % (W + 80) + W + 80) % (W + 80) - 40, y = decalY + n.y;
+    ctx.fillRect(Math.round(x), Math.round(y), 26, 5); ctx.fillRect(Math.round(x + 5), Math.round(y - 3), 14, 3);
+  }
+  const couches = [['#a9b8cf', '#ffffff', 0.12, 110, 70], ['#7e8ca5', '#eef4ff', 0.3, 80, 48]];
+  for (const [coul, neige, vit, ecart, hMax] of couches) {
+    const dec = camX * vit;
+    for (let k = Math.floor(dec / ecart) - 1; k < (dec + W) / ecart + 2; k++) {
+      const x = Math.round(k * ecart - dec), hP = hMax * (0.6 + hachage(k * 17 + ecart) * 0.4), base = decalY + HAUT - 20, l = ecart * 0.8;
+      ctx.fillStyle = coul; ctx.beginPath(); ctx.moveTo(x - l, base); ctx.lineTo(x, base - hP); ctx.lineTo(x + l, base); ctx.fill();
+      ctx.fillStyle = neige; ctx.beginPath(); ctx.moveTo(x - l * 0.28, base - hP * 0.72); ctx.lineTo(x, base - hP); ctx.lineTo(x + l * 0.28, base - hP * 0.72);
+      ctx.lineTo(x + l * 0.12, base - hP * 0.66); ctx.lineTo(x, base - hP * 0.74); ctx.lineTo(x - l * 0.14, base - hP * 0.64); ctx.fill();
+      ctx.fillStyle = coul; ctx.fillRect(x - l, base, 2 * l, 40);
+    }
+  }
+}
+function dessinerMarais() {
+  // Brume qui dérive devant le décor
+  for (let i = 0; i < 5; i++) {
+    const x = ((i * 130 - camX * 0.5 - tAnim * 6) % (W + 160) + W + 160) % (W + 160) - 80, y = decalY + HAUT - 50 - (i % 3) * 18;
+    ctx.fillStyle = 'rgba(235,245,235,0.16)'; ctx.fillRect(Math.round(x), y, 90, 7); ctx.fillRect(Math.round(x + 15), y - 4, 60, 4);
+  }
+}
 function dessinerForet() {
   // Rayons de lumière, troncs lointains puis proches, feuillage en haut
   ctx.fillStyle = 'rgba(255,255,210,0.10)';
@@ -1212,8 +1680,15 @@ function dessinerNiveau() {
       let g = c; while (g > 0 && !S.h[g]) g--;
       const hv = Math.max(S.h[g] || 1, 1);
       const yt = decalY + (LIGNES - hv) * T + 4, x = Math.round(c * T - camX);
-      ctx.fillStyle = '#3d2a1c'; ctx.fillRect(x, yt, T, decalY + HAUT - yt);
-      ctx.fillStyle = '#24170f'; ctx.fillRect(x, yt + 14, T, decalY + HAUT - yt - 14);
+      if (theme.eau) {     // eau noire du marais, avec des reflets
+        const ye = decalY + (LIGNES - 1.6) * T;
+        ctx.fillStyle = '#24463f'; ctx.fillRect(x, ye, T, decalY + HAUT - ye);
+        ctx.fillStyle = '#3d6b5e'; ctx.fillRect(x, ye, T, 2);
+        const o = Math.floor(tAnim * 3 + c) % 4; ctx.fillStyle = '#5f8f80'; ctx.fillRect(x + o * 3, ye + 5 + (c % 3) * 3, 4, 1);
+        continue;
+      }
+      ctx.fillStyle = theme.nuit ? '#1a1310' : theme.montagne ? '#4a5468' : '#3d2a1c'; ctx.fillRect(x, yt, T, decalY + HAUT - yt);
+      ctx.fillStyle = theme.nuit ? '#0e0a08' : theme.montagne ? '#2e3444' : '#24170f'; ctx.fillRect(x, yt + 14, T, decalY + HAUT - yt - 14);
       continue;
     }
     const x = c * T - camX, yTop = decalY + (LIGNES - h) * T;
@@ -1231,12 +1706,18 @@ function dessinerNiveau() {
   // Plateformes
   for (const pl of S.plateformes) {
     if (pl.x + pl.w < camX - 20 || pl.x > camX + W + 20) continue;
-    for (let x = pl.x; x < pl.x + pl.w; x += T) sprite(TUILES.planche, x - camX, decalY + pl.y, T, 8);
+    if (pl.type === 'fragile' && pl.hors) continue;
+    const tuile = pl.type === 'nenuphar' ? SPR.nenuphar : pl.type === 'fragile' ? SPR.pierre : TUILES.planche;
+    const tremble = pl.type === 'fragile' && pl.depuis >= 0 && pl.depuis < 0.45 ? Math.round(Math.sin(tAnim * 60)) : 0;
+    if (pl.type === 'nenuphar' && pl.y > pl.y0 + 1) ctx.globalAlpha = Math.max(0.25, 1 - (pl.y - pl.y0) / 30);
+    for (let x = pl.x; x < pl.x + pl.w; x += T) sprite(tuile, x - camX + tremble, decalY + pl.y, T, 8);
+    ctx.globalAlpha = 1;
   }
   // Champignons rebondissants
   for (const c of S.champignons) {
     const x = c.x - camX; if (x < -20 || x > W + 20) continue;
-    sprite(c.t < 0.18 ? SPR.champignonEcrase : SPR.champignon, x - 1, decalY + c.y + c.h - 12, 16, 12);
+    if (c.style === 'tente') sprite(c.t < 0.18 ? SPR.tenteEcrase : SPR.tente, x - 2, decalY + c.y + c.h - 24, 32, 24);
+    else sprite(c.t < 0.18 ? SPR.champignonEcrase : SPR.champignon, x - 1, decalY + c.y + c.h - 12, 16, 12);
   }
   // Branches basses : un arbre en arrière-plan dont une branche pend au-dessus du chemin
   for (const br of S.branches) {
@@ -1254,10 +1735,12 @@ function dessinerNiveau() {
     ctx.fillStyle = '#5cc24a'; ctx.fillRect(x - 4, y - 1, 4, 2); ctx.fillRect(x + 11, y, 4, 2); ctx.fillRect(x + 21, y + 1, 3, 2);
   }
   // Drapeaux
-  if (S.milieu) drapeau(S.milieu - camX, S.h[Math.floor(S.milieu / T)], S.milieuPris ? '#ff7d12' : '#7fd3ff');
-  const xa = S.arrivee - camX;
-  drapeau(xa, S.h[Math.floor(S.arrivee / T)], '#ffd23f', true);
-  sprite(SPR.terrier, xa + 40, decalY + (LIGNES - S.h[Math.floor(S.arrivee / T) + 3]) * T - 24);
+  for (const d of S.drapeaux) drapeau(d.x - camX, S.h[Math.floor(d.x / T)], d.pris ? '#ff7d12' : '#7fd3ff');
+  if (isFinite(S.arrivee)) {
+    const xa = S.arrivee - camX;
+    drapeau(xa, S.h[Math.floor(S.arrivee / T)], '#ffd23f', true);
+    if (xa + 40 < W + 60) sprite(SPR.terrier, xa + 40, decalY + (LIGNES - S.h[Math.floor(S.arrivee / T) + 3]) * T - 24);
+  }
 }
 function drapeau(x, h, coul, grand) {
   if (x < -30 || x > W + 30) return;
@@ -1319,6 +1802,22 @@ function dessinerEntites() {
         continue;
       }
       img = SPR.abeille1; w = 9; h = 7;
+    }
+    else if (e.type === 'grenouille') { img = e.vy !== 0 ? SPR.grenouille2 : SPR.grenouille1; w = 14; h = 12; dx = -1; dy = e.h - 12; }
+    else if (e.type === 'piege') { img = SPR.piege; w = 14; h = 7; dx = -1; dy = e.h - 7; }
+    else if (e.type === 'feu') {
+      ctx.fillStyle = 'rgba(255,150,50,' + (0.18 + Math.sin(tAnim * 10) * 0.06) + ')'; ctx.beginPath(); ctx.arc(x + 6, y + 4, 14, 0, Math.PI * 2); ctx.fill();
+      img = Math.floor(tAnim * 8) % 2 ? SPR.feu1 : SPR.feu2; w = 14; h = 12; dx = -1; dy = e.h - 12;
+    }
+    else if (e.type === 'rocher') {
+      if (e.etat === 'vivant') { ctx.save(); ctx.translate(x + 6.5, y + 6.5); ctx.rotate(e.rot); sprite(SPR.rocher, -7, -7, 14, 14); ctx.restore(); continue; }
+      img = SPR.rocher; w = 14; h = 14;
+    }
+    else if (e.type === 'boss') {
+      img = e.vole > 0 ? SPR.bossSaut : SPR.boss; w = 24; h = 40; dx = -3; dy = 0;
+      if (e.etat === 'vivant') {      // cœurs du boss au-dessus de sa tête
+        for (let k = 0; k < 3; k++) { ctx.fillStyle = k < e.pv ? '#ff4d5e' : 'rgba(255,255,255,0.35)'; ctx.fillRect(Math.round(x - 2 + k * 8), Math.round(y - 9), 6, 5); }
+      }
     }
     else if (e.type === 'araignee') {
       if (e.etat === 'vivant') { ctx.fillStyle = 'rgba(235,235,245,0.75)'; ctx.fillRect(Math.round(x + 5), 0, 1, Math.max(0, Math.round(y + 1))); }
@@ -1389,6 +1888,7 @@ function dessiner(dt) {
   dessinerProjectiles();
   dessinerPoursuivant();
   dessinerLapin();
+  if (theme.marais) dessinerMarais();
   dessinerParticules(dt);
 }
 
@@ -1470,6 +1970,7 @@ function terminerNiveau() {
   $('finDetail').innerHTML = '🥕 ' + S.carottesNiveau + ' / ' + S.totalCarottes + ' carottes · ✨ ' + S.or.filter(Boolean).length + ' / 3 Carottes d\'Or' +
     '<br>' + (S.viesPerdues === 0 ? 'Aucune vie perdue !' : S.viesPerdues + ' vie(s) perdue(s)') + ' · meilleur combo ×' + Math.max(1, S.comboMax) +
     '<br><small>★ arrivée · ★ 80 % des carottes · ★ 3 Carottes d\'Or sans perdre de vie</small>';
+  if (NIVEAUX[niveauCourant].final) $('finDetail').innerHTML = '<b>Pompon a repris la Carotte d\'Or : la forêt est sauvée !</b><br>' + $('finDetail').innerHTML;
   const suivant = NIVEAUX[niveauCourant + 1];
   $('btnSuivant').hidden = !suivant || !!suivant.bientot;
   mode = 'fin'; afficher('ecranFin');
@@ -1533,6 +2034,8 @@ function traiterEvenements() {
     if (e === 'aie') vibrer(200);
     if (e === 'bouclier') { vibrer(60); eclats(p.x + 5, p.y + 5, '#ffd23f', 12); }
     if (e === 'drapeau') texte(p.x + 5, p.y - 6, 'Drapeau !', '#ffffff');
+    if (e === 'bossTouche') { eclats(p.x + 5, p.y + p.h, '#ff4d5e', 16); texte(p.x + 5, p.y - 6, 'TOUCHÉ !', '#ff6b7a'); vibrer(60); }
+    if (e === 'bossVaincu') { eclats(p.x + 5, p.y, '#ffd23f', 30); texte(p.x + 5, p.y - 8, 'LE GRAND CHASSEUR EST VAINCU !', '#ffd23f'); vibrer(120); }
     if (e === 'perdu') setTimeout(() => { if (mode === 'jeu') { mode = 'perdu'; afficher('ecranPerdu'); } }, 400);
   }
   S.ev.length = 0;
