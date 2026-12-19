@@ -51,7 +51,16 @@
   #hud .carottes { color:#ffb347; }
   #hud .bonus { font-size:14px; }
   #hud .espace { flex:1; }
-  #hud .nom { font-size:12px; opacity:.85; }
+  #hud .or { color:#ffd23f; }
+  #hud .score { color:#fff; letter-spacing:1px; }
+  #jauge { position:absolute; top:56px; left:10px; display:flex; align-items:center; gap:4px; font-size:13px; pointer-events:none;
+    filter:drop-shadow(1px 1px 0 rgba(0,0,0,.5)); }
+  #jauge .barre { width:110px; height:9px; border:2px solid #fff; border-radius:6px; background:rgba(0,0,0,.35); overflow:hidden; }
+  #jauge i { display:block; height:100%; width:70%; background:#58c03e; }
+  #jauge.danger i { background:#e8463a; }
+  #jauge.danger { animation:clignote .4s steps(2) infinite; }
+  @keyframes clignote { 50% { opacity:.45; } }
+  .niveau .extra { font-size:11px; display:block; opacity:.9; margin-top:2px; }
   #pauseBtn { pointer-events:auto; width:42px; height:42px; border-radius:10px; border:3px solid #fff;
     background:rgba(0,0,0,.35); color:#fff; font:800 16px/1 var(--police); padding:0; }
 
@@ -91,11 +100,13 @@
     <div id="hud">
       <span class="vies" id="vies">♥3</span>
       <span class="carottes" id="hudCarottes">🥕0</span>
+      <span class="or" id="hudOr">✨0/3</span>
       <span class="bonus" id="hudBonus"></span>
       <span class="espace"></span>
-      <span class="nom" id="hudNom"></span>
+      <span class="score" id="hudScore">0</span>
       <button id="pauseBtn" type="button" aria-label="Pause">II</button>
     </div>
+    <div id="jauge" aria-label="Distance du chasseur"><span>🏃‍♂️</span><div class="barre"><i id="jaugeFill"></i></div><span>🐰</span></div>
     <div class="ecran" id="ecranIntro" hidden>
       <p id="introNum">Niveau 1</p>
       <h1 id="introNom">La Prairie</h1>
@@ -114,6 +125,7 @@
     <div class="ecran" id="ecranFin" hidden>
       <h1>NIVEAU RÉUSSI !</h1>
       <div class="etoiles" id="finEtoiles"></div>
+      <h2 id="finScore"></h2>
       <p id="finDetail"></p>
       <div class="boutons">
         <button class="gros-bouton" id="btnSuivant" type="button">SUIVANT</button>
@@ -123,7 +135,7 @@
     </div>
     <div class="ecran" id="ecranPerdu" hidden>
       <h1>PLUS DE VIES…</h1>
-      <p>Les chasseurs ont rattrapé Pompon. Il reprend son souffle et repart !</p>
+      <p id="perduTexte">Les chasseurs ont rattrapé Pompon. Il reprend son souffle et repart !</p>
       <div class="boutons">
         <button class="gros-bouton" id="btnReessayer" type="button">RÉESSAYER</button>
         <button class="gros-bouton second" id="btnCartePerdu" type="button">CARTE</button>
@@ -442,6 +454,85 @@ SPR.plume = plumeHD();
 SPR.buisson = buissonHD();
 SPR.terrier = terrierHD();
 
+function taupeHD() {
+  const f = [];
+  f.push({ f: ell(6, 17.5, 2.6, 1.6), c: '#f2a0b0', ombre: false });               // pattes roses
+  f.push({ f: ell(19, 17.5, 2.6, 1.6), c: '#f2a0b0', ombre: false });
+  f.push({ f: ell(14, 11, 10.5, 8), c: '#5e4a40' });                                 // corps
+  f.push({ f: ell(13, 13.5, 6, 4), c: '#7d665a', trait: false });
+  f.push({ f: ell(3.5, 11.5, 3.4, 2.6), c: '#f2a0b0' });                              // museau
+  f.push({ f: ell(1.4, 10.8, 1.2, 1.1), c: '#c0405a', ombre: false });
+  f.push({ f: rect(6, 6.5, 9.5, 7.3), c: '#1d1b22', trait: false, ombre: false });    // yeux plissés
+  f.push({ f: rect(11, 6.5, 13.5, 7.3), c: '#1d1b22', trait: false, ombre: false });
+  f.push({ f: ell(9, 4, 7, 2.2), c: '#f0c020' });                                     // casque de mineur
+  f.push({ f: ell(9, 4.3, 1.5, 1.3), c: '#fff7c0', trait: false, ombre: false });
+  return peindre(28, 20, f);
+}
+function abeilleHD(ailesHautes) {
+  const f = [];
+  if (ailesHautes) { f.push({ f: ell(9, 3.5, 3, 3.2, -0.4), c: '#e8f6ff' }); f.push({ f: ell(12.5, 4, 2.6, 3, 0.3), c: '#d4ecfa' }); }
+  else { f.push({ f: ell(9.5, 5.5, 3.6, 2.2), c: '#e8f6ff' }); f.push({ f: ell(13, 6, 3, 2), c: '#d4ecfa' }); }
+  f.push({ f: poly([[15, 9], [17.5, 9.8], [15, 10.8]]), c: '#1d1b22', ombre: false });  // dard
+  f.push({ f: ell(10, 9.8, 5.6, 3.8), c: '#ffc928' });
+  f.push({ f: rect(8.5, 6, 9.8, 13.5), c: '#2b2420', trait: false, ombre: false });
+  f.push({ f: rect(11.8, 6, 13, 13.5), c: '#2b2420', trait: false, ombre: false });
+  f.push({ f: ell(4.2, 9.5, 2.8, 2.8), c: '#2b2420' });
+  f.push({ px: [[3, 9]], c: '#ffffff' });
+  return peindre(18, 14, f);
+}
+function bouchonHD() {
+  const f = [];
+  f.push({ f: rect(3, 1, 11, 6), c: '#d9b07a' });
+  f.push({ f: ell(2.5, 3.5, 2, 2.6), c: '#b98a52' });
+  f.push({ px: [[6, 3], [9, 2], [8, 5]], c: '#9c6e3a' });
+  return peindre(12, 8, f);
+}
+function carotteOrHD() {
+  const f = [];
+  f.push({ f: ell(4.8, 3.5, 1.4, 3.6, -0.5), c: '#fff1a0' });
+  f.push({ f: ell(9.2, 3.5, 1.4, 3.6, 0.5), c: '#fff1a0' });
+  f.push({ f: ell(7, 3, 1.3, 3.2), c: '#fff1a0' });
+  f.push({ f: poly([[1.5, 7], [12.5, 7], [7.5, 19.8], [6.5, 19.8]]), c: '#ffc61a' });
+  f.push({ f: ell(7, 7.5, 5.5, 2.2), c: '#ffc61a' });
+  f.push({ px: [[4, 10], [5, 10], [8, 13], [9, 13], [5, 15], [6, 15]], c: '#c98e00' });
+  f.push({ px: [[4, 8], [5, 9]], c: '#ffffff' });
+  return peindre(14, 20, f);
+}
+function chasseurCourseHD(pas) {
+  // Le chasseur poursuivant, tourné vers la droite, deux poses de course.
+  const C = COUL, f = [];
+  const j1 = pas ? [[9, 53], [23, 50]] : [[13, 53], [19, 52]];
+  f.push({ f: ell(j1[0][0], j1[0][1], 4.8, 2.3), c: C.bottes });
+  f.push({ f: ell(j1[1][0], j1[1][1], 4.8, 2.3), c: C.bottes });
+  f.push({ f: pas ? poly([[10, 37], [16, 37], [12, 52], [6, 51]]) : rect(10, 37, 16, 52), c: C.vert });
+  f.push({ f: pas ? poly([[16, 37], [22, 37], [26, 49], [20, 51]]) : rect(16, 37, 22, 51), c: C.vert });
+  f.push({ f: rect(6, 22, 26, 36), c: C.gilet });
+  f.push({ f: ell(16, 22.5, 10, 3.5), c: C.gilet });
+  f.push({ f: rect(15.5, 24, 16.5, 35), c: '#c95c08', trait: false, ombre: false });
+  f.push({ f: rect(7, 35, 25, 38), c: C.brun });
+  f.push({ f: rect(13, 26.5, 32, 28.5), c: C.fusil });
+  f.push({ f: ell(19, 28.6, 2.4, 2.1), c: C.peau });
+  f.push({ f: ell(14, 26, 3, 4.6, 1.0), c: C.gilet });
+  f.push({ f: rect(13, 17, 19, 21), c: C.peau });
+  f.push({ f: ell(16, 13, 6.3, 6.3), c: C.peau });
+  f.push({ f: ell(22.2, 14, 2.3, 1.9), c: C.peau });
+  f.push({ f: ell(19.2, 17.2, 3.9, 1.6), c: C.brun, trait: false });
+  f.push({ f: ell(19.4, 11.6, 1, 1.4), c: C.noir, trait: false, ombre: false });
+  f.push({ f: rect(17.5, 8.6, 21, 9.6), c: C.brun, trait: false, ombre: false });
+  f.push({ f: ell(16, 4.8, 6.2, 4.4), c: C.vert });
+  f.push({ f: ell(16, 7.6, 9.6, 1.9), c: C.vert });
+  f.push({ f: rect(10.5, 5.2, 21.5, 6.6), c: C.gilet, trait: false, ombre: false });
+  return peindre(32, 56, f);
+}
+SPR.taupe = taupeHD();
+SPR.abeille1 = abeilleHD(true);
+SPR.abeille2 = abeilleHD(false);
+SPR.bouchon = bouchonHD();
+SPR.or = carotteOrHD();
+SPR.chasseur = chasseurHD();
+SPR.poursuivant1 = chasseurCourseHD(true);
+SPR.poursuivant2 = chasseurCourseHD(false);
+
 // ---------- Constantes ----------
 const T = 16;              // taille d'une case
 const LIGNES = 12;         // hauteur du niveau en cases
@@ -479,11 +570,19 @@ class Constructeur {
     for (let i = 0; i < n; i++) this.objets.push({ type: 'carotte', x: (this.c + dc) * T + 2 + i * 13, y: this.yCase(hauteur) - 14 });
     return this;
   }
-  objet(type, dc, haut) {
+  objet(type, dc, haut) {        // « haut » en cases au-dessus du sol actuel
     this.objets.push({ type, x: (this.c + dc) * T + 3, y: this.yCase(this.cur + (haut || 0)) - 16 }); return this;
+  }
+  objetA(type, dc, hauteur) {    // « hauteur » en cases depuis le bas du niveau
+    this.objets.push({ type, x: (this.c + dc) * T + 3, y: this.yCase(hauteur) - 16 }); return this;
   }
   plateforme(dc, hauteur, longueur) {
     this.plateformes.push({ x: (this.c + dc) * T, y: this.yCase(hauteur), w: longueur * T }); return this;
+  }
+  plateformeMobile(dc, hauteur, longueur, amplitude, periode, decalage) {
+    const y0 = this.yCase(hauteur);
+    this.plateformes.push({ x: (this.c + dc) * T, y: y0, y0, w: longueur * T, amp: amplitude, per: periode, ph: decalage || 0, mobile: true });
+    return this;
   }
   branche(dc) { this.branches.push({ x: (this.c + dc) * T, dc }); return this; }
   drapeauMilieu(dc) { this.milieu = (this.c + (dc || 0)) * T; return this; }
@@ -494,47 +593,46 @@ function niveau1() {
   const b = new Constructeur(2);
   // Départ et premières carottes
   b.sol(14).carottes(5, 5, 0).sol(10);
-  // Premier petit ravin, carottes en arc au-dessus
   b.carottes(-1, 4, 1, 1.2).ravin(2).sol(10);
   b.carottes(2, 5, 0).sol(8);
-  // Premier renardeau : on saute dessus
+  // Premier renardeau, première taupe
   b.ennemi('renardeau', 10).sol(16);
-  b.carottes(0, 3, 2).sol(6);
+  b.ennemi('taupe', 9).carottes(2, 3, 2).sol(16);
   // Marche à monter puis à descendre
   b.sol(8, 3).carottes(1, 4, 0).sol(2).sol(8, 2);
   b.carottes(-1, 4, 1, 1.4).ravin(2).sol(9);
-  // Plateformes au-dessus du sol avec carottes
   b.plateforme(3, 5, 4).carottesA(3, 4, 5).sol(10);
   b.ennemi('renardeau', 6).ennemi('renardeau', 11).sol(16);
-  // Trèfle à 4 feuilles
   b.objet('trefle', 4, 2).sol(10);
-  // Branche basse : glisser dessous
+  // Branche basse, puis premier essaim d'abeilles
   b.branche(6).sol(14);
-  b.carottes(1, 5, 0).sol(8);
-  // Escalier
-  b.sol(5, 3).sol(5, 4).carottes(0, 4, 0).sol(6).sol(6, 2);
+  b.ennemi('abeilles', 9).carottes(1, 5, 0).sol(18);
+  // Escalier avec une plateforme haute : Carotte d'Or n° 1
+  b.sol(5, 3).sol(2, 4).plateforme(2, 7, 3).objetA('or', 3, 7).carottes(0, 4, 0).sol(10).sol(6, 2);
   b.carottes(-1, 5, 1, 1.6).ravin(3).sol(10);
-  // Hérisson : sauter dessus quand ses piquants sont rentrés (ou par-dessus)
   b.ennemi('herisson', 8).sol(16);
   b.objet('gland', 3, 2).sol(10);
   // Drapeau de mi-parcours
   b.drapeauMilieu(4).sol(14);
-  b.carottes(1, 6, 0).sol(10);
-  // Série de ravins avec plateforme
+  b.ennemi('taupe', 6).ennemi('taupe', 13).carottes(1, 6, 0).sol(20);
   b.ravin(2).sol(5).carottes(-1, 4, 1, 1.2).ravin(2).sol(5).ravin(3).sol(10);
+  // Très grand ravin avec une plateforme qui monte et descend : Carotte d'Or n° 2 tout en haut
+  b.carottes(2, 3, 1, 1).plateformeMobile(3, 3, 5, 16, 2.4).objetA('or', 7.6, 6.2).ravin(9).sol(12);
   b.plateforme(2, 5, 3).plateforme(7, 6, 3).carottesA(2, 3, 5).carottesA(7, 3, 6).objet('myrtille', 8, 5).sol(12);
-  // Myrtille turbo : file à travers les renardeaux
-  b.ennemi('renardeau', 6).ennemi('renardeau', 12).ennemi('herisson', 18).sol(24);
+  // Myrtille turbo : file à travers les ennemis
+  b.ennemi('renardeau', 6).ennemi('renardeau', 12).ennemi('herisson', 18).ennemi('abeilles', 25).sol(32);
   b.carottes(0, 6, 0).sol(10);
-  b.branche(4).branche(14).sol(22);
+  b.branche(4).ennemi('abeilles', 11).branche(18).sol(26);
   // Plume : planer au-dessus d'un grand ravin
   b.objet('plume', 2, 1).sol(8);
-  b.carottes(0, 8, 2, 1).ravin(5).sol(10);
+  b.carottes(0, 8, 2, 1).ravin(4).sol(11);
   b.ennemi('corbeau', 14, 6).sol(18);
-  // Trèfle doré : aimant à carottes
+  // Chasseur à bouchons : rebondir sur son chapeau pour la Carotte d'Or n° 3
+  b.carottes(2, 4, 0).ennemi('tireur', 16).objet('or', 16, 4.5).sol(30);
   b.objet('aimant', 2, 1).sol(4);
   b.carottes(4, 6, 0).carottes(4, 6, 2).sol(8).sol(6, 3).carottes(0, 4, 2).sol(6).sol(8, 2);
-  b.ennemi('herisson', 6).ennemi('renardeau', 14).sol(18);
+  b.ennemi('herisson', 6).ennemi('taupe', 13).ennemi('renardeau', 20).sol(24);
+  b.ennemi('tireur', 14).sol(22);
   b.carottes(-1, 4, 1, 1.3).ravin(2).sol(6).carottes(-1, 4, 1, 1.3).ravin(2).sol(10);
   b.carottes(2, 6, 0).sol(10);
   b.finir(8);
@@ -543,7 +641,7 @@ function niveau1() {
 
 const NIVEAUX = [
   { nom: 'La Prairie', ico: '🌼', vitesse: 95, doubleSaut: false, theme: 'prairie', fabrique: niveau1,
-    texte: 'Saute par-dessus les ravins et sur la tête des renardeaux. Glisse sous les branches basses.' },
+    texte: 'Un chasseur te poursuit : ne traîne pas ! Saute sur les méchants, glisse sous les branches et trouve les 3 Carottes d\'Or cachées.' },
   { nom: 'La Forêt profonde', ico: '🌲', bientot: true },
   { nom: 'Les Marais', ico: '🐸', bientot: true },
   { nom: 'La Montagne', ico: '🏔️', bientot: true },
@@ -587,17 +685,23 @@ function tuiles(th) {
 }
 
 // ---------- État d'une partie (objets simples, copiables) ----------
+const CHASSE = { depart: 120, max: 170, derive: 1.6, parCarotte: 1.5, parEnnemi: 8, parCoup: 25, blocage: 1.0 };
+const POINTS = { carotte: 10, ennemi: 100, or: 1000, bonus: 200, vieRestante: 500 };
+
 function nouvelEtat(n) {
   const def = NIVEAUX[n], b = def.fabrique();
+  let iOr = 0;
   const S = {
     n, vitesse: def.vitesse, doubleSaut: def.doubleSaut,
     h: b.h, largeur: b.h.length * T,
-    plateformes: b.plateformes.map(p => ({ ...p })),
+    plateformes: b.plateformes.map(p => ({ ...p, yPrec: p.y })),
     branches: b.branches.map(br => ({ x: br.x, w: 28, y: 0, h: 9, col: Math.floor(br.x / T) })),
-    objets: b.objets.map((o, i) => ({ ...o, id: i, pris: false })),
-    ennemis: [], milieu: b.milieu, arrivee: b.arrivee,
+    objets: b.objets.map((o, i) => ({ ...o, id: i, pris: false, iOr: o.type === 'or' ? iOr++ : -1 })),
+    ennemis: [], projectiles: [], milieu: b.milieu, arrivee: b.arrivee,
     totalCarottes: b.objets.filter(o => o.type === 'carotte').length,
     vies: 3, carottes: 0, carottesNiveau: 0, viesPerdues: 0, ennemisBattus: 0,
+    or: [false, false, false], score: 0, combo: 0, comboMax: 0,
+    chasse: CHASSE.depart,
     pointDepart: 3 * T, milieuPris: false, temps: 0,
     p: null, fini: false, perdu: false, tFin: 0, ev: []
   };
@@ -609,15 +713,19 @@ function nouvelEtat(n) {
 function nouveauLapin(S, x) {
   const col = Math.floor(x / T);
   return { x, y: sommet(S, col) - BOITE.h, vy: 0, auSol: true, glisse: false, tAir: 0, memoire: -1,
-    doubleUtilise: false, tenu: false, invincible: 0, bouclier: false, turbo: 0, plume: 0, aimant: 0,
-    mort: 0, h: BOITE.h };
+    doubleUtilise: false, invincible: 0, bouclier: false, turbo: 0, plume: 0, aimant: 0,
+    mort: 0, h: BOITE.h, surPl: -1, cause: '' };
 }
 function creerEnnemi(S, e, i) {
-  const taille = { renardeau: [14, 9], herisson: [14, 10], corbeau: [14, 9] }[e.type];
+  const taille = { renardeau: [14, 9], herisson: [14, 10], corbeau: [14, 9], taupe: [12, 10], abeilles: [14, 9], tireur: [10, 26] }[e.type];
   const col = Math.floor(e.x / T);
   const o = { id: i, type: e.type, x: e.x, w: taille[0], h: taille[1], vx: 0, vy: 0, etat: 'vivant', t: hachage(i) * 3, actif: false };
+  const sol = sommet(S, col);
   if (e.type === 'corbeau') { o.y = (LIGNES - e.enLair) * T; o.y0 = o.y; o.phase = 'vol'; }
-  else o.y = sommet(S, col) - o.h;
+  else if (e.type === 'taupe') { o.sol = sol; o.y = sol; o.phase = 'cachee'; o.sortie = 0; o.tp = 0; }
+  else if (e.type === 'abeilles') { o.yc = sol - 26; o.y = o.yc; }
+  else if (e.type === 'tireur') { o.y = sol - o.h; o.tir = 0.6; o.coups = 0; }
+  else o.y = sol - o.h;
   return o;
 }
 function sommet(S, col) {      // haut du sol dans une colonne (Infinity si ravin)
@@ -625,11 +733,22 @@ function sommet(S, col) {      // haut du sol dans une colonne (Infinity si ravi
   return h > 0 ? (LIGNES - h) * T : Infinity;
 }
 function chevauche(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
+function boiteEnnemi(e) {
+  if (e.type === 'taupe') { const hv = Math.round(e.h * e.sortie); return { x: e.x, y: e.sol - hv, w: e.w, h: hv }; }
+  return { x: e.x, y: e.y, w: e.w, h: e.h };
+}
+function gagner(S, points) { S.score += points; }
 
 // ---------- Une étape de jeu : entrée = { saut, sautTenu, glisse } ----------
 function etape(S, E, dt, largeurVue) {
   const p = S.p, ev = S.ev;
   S.temps += dt;
+  // Plateformes mobiles (elles bougent même pendant une animation)
+  for (const pl of S.plateformes) {
+    if (!pl.mobile) continue;
+    pl.yPrec = pl.y;
+    pl.y = pl.y0 + Math.sin(S.temps * 2 * Math.PI / pl.per + pl.ph) * pl.amp;
+  }
   if (S.fini) { S.tFin += dt; p.x += S.vitesse * dt; return; }
   if (S.perdu) return;
 
@@ -640,6 +759,7 @@ function etape(S, E, dt, largeurVue) {
       if (S.vies <= 0) { S.perdu = true; ev.push('perdu'); return; }
       const depart = S.milieuPris ? S.milieu : S.pointDepart;
       Object.assign(p, nouveauLapin(S, depart), { invincible: PHY.invincible });
+      S.chasse = CHASSE.depart; S.projectiles = [];
       ev.push('reapparition');
     }
     return;
@@ -651,11 +771,12 @@ function etape(S, E, dt, largeurVue) {
   p.plume = Math.max(0, p.plume - dt);
   p.aimant = Math.max(0, p.aimant - dt);
 
+  // Porté par une plateforme mobile
+  if (p.auSol && p.surPl >= 0) { const pl = S.plateformes[p.surPl]; p.y += pl.y - pl.yPrec; }
+
   // Glissade (au sol, bouton tenu) ; on reste baissé sous une branche
   const sousBranche = S.branches.some(br => p.x + BOITE.w > br.x && p.x < br.x + br.w);
-  const veutGlisser = E.glisse && p.auSol;
-  const doitRester = p.glisse && sousBranche && p.auSol;
-  const glisse = veutGlisser || doitRester;
+  const glisse = (E.glisse && p.auSol) || (p.glisse && sousBranche && p.auSol);
   if (glisse !== p.glisse) { const bas = p.y + p.h; p.glisse = glisse; p.h = glisse ? BOITE.hGlisse : BOITE.h; p.y = bas - p.h; if (glisse) ev.push('glisse'); }
 
   // Saut (mémoire d'appui, temps de grâce au bord, double saut)
@@ -664,7 +785,7 @@ function etape(S, E, dt, largeurVue) {
     if (p.auSol || p.tAir < PHY.coyote) {
       if (!p.glisse || !sousBranche) {
         if (p.glisse) { const bas = p.y + p.h; p.glisse = false; p.h = BOITE.h; p.y = bas - p.h; }
-        p.vy = -PHY.impulsion; p.auSol = false; p.tAir = PHY.coyote; p.memoire = -1; ev.push('saut');
+        p.vy = -PHY.impulsion; p.auSol = false; p.surPl = -1; p.tAir = PHY.coyote; p.memoire = -1; ev.push('saut');
       }
     } else if (E.saut && S.doubleSaut && !p.doubleUtilise) {
       p.vy = -PHY.impulsion * PHY.double; p.doubleUtilise = true; p.memoire = -1; ev.push('double');
@@ -678,34 +799,38 @@ function etape(S, E, dt, largeurVue) {
   if (p.plume > 0 && p.vy > PHY.plumeChute) p.vy = PHY.plumeChute;
 
   // Avance automatique, avec blocage contre une marche trop haute
-  const ancienBas = p.y + p.h;
+  const ancienBas = p.y + p.h, xAvant = p.x;
   const vx = S.vitesse * (p.turbo > 0 ? PHY.turbo : 1);
   p.x += vx * dt;
   const colAvant = Math.floor((p.x + BOITE.w) / T);
   if (sommet(S, colAvant) < ancienBas - 1) p.x = colAvant * T - BOITE.w - 0.01;
 
+  // Le chasseur poursuivant : il gagne du terrain si Pompon est bloqué ou traîne
+  S.chasse = Math.min(CHASSE.max, S.chasse + (p.x - xAvant) - S.vitesse * dt - CHASSE.derive * dt);
+  if (S.chasse <= 0) { p.cause = 'rattrape'; perdreVie(S, false); ev.push('rattrape'); return; }
+
   // Déplacement vertical et appuis (sol, plateformes à sens unique)
   p.y += p.vy * dt;
   const bas = p.y + p.h;
-  let appui = Infinity;
+  let appui = Infinity, iPl = -1;
   const c1 = Math.floor(p.x / T), c2 = Math.floor((p.x + BOITE.w - 0.01) / T);
   for (let c = c1; c <= c2; c++) appui = Math.min(appui, sommet(S, c));
   if (p.vy >= 0) {
-    for (const pl of S.plateformes) {
-      if (p.x + BOITE.w > pl.x && p.x < pl.x + pl.w && ancienBas <= pl.y + 0.5 && bas >= pl.y) appui = Math.min(appui, pl.y);
-    }
+    S.plateformes.forEach((pl, i) => {
+      const marge = pl.mobile ? Math.abs(pl.y - pl.yPrec) + 3 : 0.5;
+      if (p.x + BOITE.w > pl.x && p.x < pl.x + pl.w && ancienBas <= pl.y + marge && bas >= pl.y - (pl.mobile ? 2 : 0) && pl.y < appui) { appui = pl.y; iPl = i; }
+    });
   }
   const etaitAuSol = p.auSol;
   if (p.vy >= 0 && bas >= appui && ancienBas <= appui + 6) {
-    p.y = appui - p.h; p.vy = 0; p.auSol = true; p.tAir = 0; p.doubleUtilise = false;
-    if (!etaitAuSol) ev.push('atterrit');
+    p.y = appui - p.h; p.vy = 0; p.auSol = true; p.tAir = 0; p.doubleUtilise = false; p.surPl = iPl;
+    if (!etaitAuSol) { ev.push('atterrit'); S.combo = 0; }
   } else {
-    // On reste au sol si on marche sur une plateforme sans tomber
-    p.auSol = false; p.tAir += dt;
+    p.auSol = false; p.surPl = -1; p.tAir += dt;
   }
 
   // Chute dans un ravin
-  if (p.y > HAUT + 6) { perdreVie(S, true); return; }
+  if (p.y > HAUT + 6) { p.cause = 'chute'; perdreVie(S, true); return; }
 
   // Branches basses
   const bl = { x: p.x, y: p.y, w: BOITE.w, h: p.h };
@@ -730,22 +855,56 @@ function etape(S, E, dt, largeurVue) {
       if (e.phase === 'vol') { e.x -= 25 * dt; e.y = e.y0 + Math.sin(e.t * 3) * 4; if (e.x - p.x < 95) { e.phase = 'pique'; } }
       else if (e.phase === 'pique') { e.x -= 70 * dt; e.y += 120 * dt; if (e.y > sommet(S, Math.floor(e.x / T)) - 22 || e.y > HAUT - 40) e.phase = 'remonte'; }
       else { e.x -= 70 * dt; e.y -= 90 * dt; }
+    } else if (e.type === 'taupe') {
+      // Cachée → sort quand Pompon approche → reste dehors → rentre → attend
+      const devant = e.x - (p.x + BOITE.w);
+      if (e.phase === 'cachee') { e.tp -= dt; if (e.tp <= 0 && devant < 62 && devant > -4) { e.phase = 'sort'; ev.push('taupe'); } }
+      else if (e.phase === 'sort') { e.sortie = Math.min(1, e.sortie + dt / 0.18); if (e.sortie >= 1) { e.phase = 'dehors'; e.tp = 1.3; } }
+      else if (e.phase === 'dehors') { e.tp -= dt; if (e.tp <= 0) e.phase = 'rentre'; }
+      else if (e.phase === 'rentre') { e.sortie = Math.max(0, e.sortie - dt / 0.25); if (e.sortie <= 0) { e.phase = 'cachee'; e.tp = 1.2; } }
+      if (e.sortie <= 0.05) continue;
+    } else if (e.type === 'abeilles') {
+      e.x -= 18 * dt;
+      e.y = e.yc + Math.sin(e.t * 2.4) * 7;     // zigzag : en bas on glisse dessous, en haut on saute par-dessus
+    } else if (e.type === 'tireur') {
+      if (e.x - p.x < largeurVue - 40 && e.x > p.x + 20) {
+        e.tir -= dt;
+        if (e.tir <= 0) {
+          const haut = e.coups % 2 === 1, sol = e.y + e.h;
+          S.projectiles.push({ x: e.x - 6, y: haut ? sol - 15 : sol - 8, w: 6, h: 4, vx: -125 });
+          e.coups++; e.tir = 1.7; ev.push('tir');
+        }
+      }
     }
-    const be = { x: e.x, y: e.y, w: e.w, h: e.h };
+    const be = boiteEnnemi(e);
     if (!chevauche(bl, be)) continue;
+    if (p.turbo > 0 && e.type !== 'tireur') { ejecter(S, e); continue; }
+    const surLaTete = p.vy > 0 && ancienBas <= be.y + 6;
     const piquants = e.type === 'herisson' && piquantsSortis(e);
-    if (p.turbo > 0) { ejecter(S, e); continue; }
-    const surLaTete = p.vy > 0 && ancienBas <= e.y + 6;
+    if (surLaTete && e.type === 'tireur') {
+      // On ne bat pas le chasseur : son chapeau sert de tremplin
+      p.vy = -PHY.impulsion * 1.1; p.doubleUtilise = false; p.auSol = false; p.y = be.y - p.h;
+      ev.push('tremplin'); continue;
+    }
     if (surLaTete && !piquants) {
       e.etat = 'ecrase'; e.t = 0; S.ennemisBattus++;
+      S.combo++; S.comboMax = Math.max(S.comboMax, S.combo);
+      gagner(S, POINTS.ennemi * S.combo); S.chasse = Math.min(CHASSE.max, S.chasse + CHASSE.parEnnemi);
       p.vy = -PHY.impulsion * PHY.rebond; p.doubleUtilise = false; p.auSol = false;
-      ev.push('ecrase');
+      ev.push(S.combo > 1 ? 'combo' : 'ecrase');
     } else {
       toucher(S);
       if (surLaTete) p.vy = -PHY.impulsion * 0.6;
       if (p.mort > 0) return;
     }
   }
+
+  // Bouchons
+  for (const b of S.projectiles) {
+    b.x += b.vx * dt;
+    if (!b.fini && chevauche(bl, b)) { b.fini = true; toucher(S); if (p.mort > 0) return; }
+  }
+  S.projectiles = S.projectiles.filter(b => !b.fini && b.x > p.x - 200);
 
   // Objets
   for (const o of S.objets) {
@@ -754,48 +913,68 @@ function etape(S, E, dt, largeurVue) {
       const dx = p.x + 5 - (o.x + 3), dy = p.y + 6 - (o.y + 5), d = Math.hypot(dx, dy);
       if (d < 70) { o.x += dx / d * 160 * dt; o.y += dy / d * 160 * dt; }
     }
-    const bo = { x: o.x, y: o.y, w: o.type === 'carotte' ? 7 : 10, h: 10 };
+    const bo = { x: o.x, y: o.y, w: o.type === 'carotte' || o.type === 'or' ? 7 : 10, h: 10 };
     if (!chevauche(bl, bo)) continue;
     o.pris = true;
     if (o.type === 'carotte') {
-      S.carottes++; S.carottesNiveau++; ev.push('carotte');
+      S.carottes++; S.carottesNiveau++; gagner(S, POINTS.carotte); ev.push('carotte');
+      S.chasse = Math.min(CHASSE.max, S.chasse + CHASSE.parCarotte);
       if (S.carottes % 100 === 0) { S.vies++; ev.push('vie'); }
-    } else if (o.type === 'trefle') { S.vies++; ev.push('vie'); }
-    else if (o.type === 'gland') { p.bouclier = true; ev.push('bonus'); }
-    else if (o.type === 'myrtille') { p.turbo = PHY.dureeTurbo; ev.push('bonus'); }
-    else if (o.type === 'plume') { p.plume = PHY.dureePlume; ev.push('bonus'); }
-    else if (o.type === 'aimant') { p.aimant = PHY.dureeAimant; ev.push('bonus'); }
+    } else if (o.type === 'or') { S.or[o.iOr] = true; gagner(S, POINTS.or); ev.push('or'); }
+    else {
+      gagner(S, POINTS.bonus);
+      if (o.type === 'trefle') { S.vies++; ev.push('vie'); }
+      else if (o.type === 'gland') { p.bouclier = true; ev.push('bonus'); }
+      else if (o.type === 'myrtille') { p.turbo = PHY.dureeTurbo; ev.push('bonus'); }
+      else if (o.type === 'plume') { p.plume = PHY.dureePlume; ev.push('bonus'); }
+      else if (o.type === 'aimant') { p.aimant = PHY.dureeAimant; ev.push('bonus'); }
+    }
   }
 
   // Drapeaux
   if (!S.milieuPris && S.milieu && p.x >= S.milieu) { S.milieuPris = true; ev.push('drapeau'); }
-  if (p.x >= S.arrivee) { S.fini = true; S.tFin = 0; ev.push('victoire'); }
+  if (p.x >= S.arrivee) { S.fini = true; S.tFin = 0; gagner(S, POINTS.vieRestante * S.vies); ev.push('victoire'); }
 }
 function piquantsSortis(e) { return (e.t % 2.6) > 1.4; }
-function ejecter(S, e) { e.etat = 'ejecte'; e.vx = 120; e.vy = -260; S.ennemisBattus++; S.ev.push('ecrase'); }
+function ejecter(S, e) { e.etat = 'ejecte'; e.vx = 120; e.vy = -260; S.ennemisBattus++; gagner(S, POINTS.ennemi); S.ev.push('ecrase'); }
 function toucher(S) {
   const p = S.p;
   if (p.invincible > 0 || p.turbo > 0) return;
-  if (p.bouclier) { p.bouclier = false; p.invincible = 1.2; S.ev.push('bouclier'); return; }
+  if (p.bouclier) { p.bouclier = false; p.invincible = 1.2; S.chasse = Math.max(10, S.chasse - CHASSE.parCoup); S.ev.push('bouclier'); return; }
+  p.cause = p.cause || 'coup';
   perdreVie(S, false);
 }
 function perdreVie(S, chute) {
   const p = S.p;
-  S.vies--; S.viesPerdues++;
+  S.vies--; S.viesPerdues++; S.combo = 0;
   p.mort = 1.3; p.vy = chute ? -200 : -260; p.glisse = false; p.h = BOITE.h;
   S.ev.push('aie');
 }
 function etoiles(S) {
-  return 1 + (S.carottesNiveau >= Math.ceil(S.totalCarottes * 0.8) ? 1 : 0) + (S.viesPerdues === 0 ? 1 : 0);
+  return 1 + (S.carottesNiveau >= Math.ceil(S.totalCarottes * 0.8) ? 1 : 0) + (S.viesPerdues === 0 && S.or.every(Boolean) ? 1 : 0);
 }
 
 // ---------- Sons ----------
 let audio = null;
 let sonActif = localStorage.getItem('pompon-son') !== 'non';
 function initAudio() {
+  // iPhone : le son des pages web suit l'interrupteur silencieux ; « playback » demande à jouer quand même
+  // (API Audio Session de Safari, ignorée par les navigateurs qui ne la connaissent pas).
+  if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch (e) {} }
   if (!audio) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); }
-  if (audio && audio.state === 'suspended') audio.resume();
+  if (!audio) return;
+  // Sur iPhone l'état peut être « suspended » ou « interrupted » (après un appel, une mise en veille…).
+  if (audio.state !== 'running') audio.resume().catch(() => {});
+  // Un son vide joué pendant un geste débloque définitivement le son sur iOS.
+  if (!audioDebloque) {
+    try { const s = audio.createBufferSource(); s.buffer = audio.createBuffer(1, 1, 22050); s.connect(audio.destination); s.start(0); audioDebloque = true; } catch (e) {}
+  }
 }
+let audioDebloque = false;
+// Safari sur iPhone n'accepte d'activer le son que pendant certains gestes (fin de toucher, clic).
+document.addEventListener('touchend', initAudio, { passive: true });
+document.addEventListener('click', initAudio);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && audio && audio.state !== 'running') audio.resume().catch(() => {}); });
 function bip(f1, f2, duree, type, volume, delai) {
   if (!sonActif || !audio) return;
   const t = audio.currentTime + (delai || 0);
@@ -821,7 +1000,13 @@ const SONS = {
   drapeau: () => melodie([523, 784, 1047], 0.1),
   victoire: () => melodie([523, 659, 784, 1047, 0, 784, 1047, 1319], 0.11),
   perdu: () => melodie([523, 466, 415, 349], 0.2, 'triangle'),
-  glisse: () => bip(300, 200, 0.1, 'triangle', 0.04)
+  glisse: () => bip(300, 200, 0.1, 'triangle', 0.04),
+  combo: () => { bip(300, 120, 0.12, 'square', 0.07); bip(900, 1400, 0.12, 'square', 0.05, 0.05); },
+  or: () => melodie([784, 988, 1175, 1568, 1976], 0.08, 'triangle'),
+  tremplin: () => bip(200, 900, 0.2, 'square', 0.06),
+  tir: () => bip(180, 90, 0.08, 'square', 0.05),
+  taupe: () => bip(220, 440, 0.1, 'triangle', 0.05),
+  rattrape: () => melodie([392, 330, 262], 0.12, 'sawtooth')
 };
 function vibrer(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
 
@@ -945,7 +1130,13 @@ function dessinerEntites() {
     const x = o.x - camX; if (x < -20 || x > W + 20) continue;
     const y = decalY + o.y + Math.sin(tAnim * 4 + o.id) * 1.5;
     if (o.type === 'carotte') sprite(SPR.carotte, x, y);
-    else {
+    else if (o.type === 'or') {
+      ctx.fillStyle = 'rgba(255,230,120,' + (0.35 + Math.sin(tAnim * 5) * 0.2) + ')';
+      ctx.beginPath(); ctx.arc(x + 3.5, y + 5, 9, 0, Math.PI * 2); ctx.fill();
+      sprite(SPR.or, x, y);
+      const e = Math.floor(tAnim * 4) % 4; ctx.fillStyle = '#ffffff';
+      ctx.fillRect(Math.round(x + [-3, 9, 8, -2][e]), Math.round(y + [0, 1, 9, 10][e]), 1, 1);
+    } else {
       // halo pour les bonus
       ctx.fillStyle = 'rgba(255,255,255,' + (0.3 + Math.sin(tAnim * 6) * 0.15) + ')';
       ctx.beginPath(); ctx.arc(x + 5, y + 5, 8, 0, Math.PI * 2); ctx.fill();
@@ -960,11 +1151,48 @@ function dessinerEntites() {
     let img, w = null, h = null, dx = -3, dy = 0;
     if (e.type === 'renardeau') { img = Math.floor(e.t * 8) % 2 ? SPR.renard1 : SPR.renard2; w = 20; h = 10; dy = e.h - 10; }
     else if (e.type === 'herisson') { img = piquantsSortis(e) ? SPR.herissonPiquants : SPR.herisson; w = 16; h = 10; dx = -1; dy = e.h - 10; }
+    else if (e.type === 'taupe') {
+      if (e.etat === 'vivant') {
+        // monticule de terre, puis la taupe qui sort (coupée au niveau du sol)
+        const sol = decalY + e.sol;
+        ctx.save(); ctx.beginPath(); ctx.rect(x - 4, sol - 20, 22, 20); ctx.clip();
+        sprite(SPR.taupe, x - 1, sol - 10 * e.sortie, 14, 10); ctx.restore();
+        ctx.fillStyle = '#93592c'; ctx.fillRect(Math.round(x - 3), Math.round(sol - 3), 18, 3);
+        ctx.fillStyle = '#b97a42'; ctx.fillRect(Math.round(x - 1), Math.round(sol - 5), 14, 2);
+        continue;
+      }
+      img = SPR.taupe; w = 14; h = 10; dx = -1;
+    }
+    else if (e.type === 'abeilles') {
+      if (e.etat === 'vivant') {
+        const a = Math.floor(e.t * 14) % 2 ? SPR.abeille1 : SPR.abeille2;
+        sprite(a, x, y + Math.sin(e.t * 9) * 1.5, 9, 7);
+        sprite(a, x + 6, y + 3 + Math.sin(e.t * 9 + 2) * 1.5, 9, 7);
+        sprite(a, x + 3, y - 2 + Math.sin(e.t * 9 + 4) * 1.5, 9, 7);
+        continue;
+      }
+      img = SPR.abeille1; w = 9; h = 7;
+    }
+    else if (e.type === 'tireur') { img = SPR.chasseur; w = 16; h = 28; dx = -4; dy = -2; }
     else { img = Math.floor(e.t * 6) % 2 ? SPR.corbeau1 : SPR.corbeau2; w = 16; h = 10; dx = -1; }
     if (e.etat === 'ecrase') { sprite(img, x + dx, y + dy + h * 0.6, w, h * 0.4); continue; }
     if (e.etat === 'ejecte') { ctx.save(); ctx.translate(x + 7, y + 5); ctx.rotate(e.vy / 200); sprite(img, -10, -5, w, h); ctx.restore(); continue; }
     sprite(img, x + dx, y + dy, w, h);
   }
+}
+
+function dessinerProjectiles() {
+  for (const b of S.projectiles) sprite(SPR.bouchon, b.x - camX, decalY + b.y - 0.5, 6, 4);
+}
+function dessinerPoursuivant() {
+  // Le chasseur qui court derrière Pompon (visible quand il se rapproche)
+  if (S.fini || S.p.mort > 0) return;
+  const x = S.p.x - S.chasse - camX - 14;
+  if (x < -20) return;
+  const img = Math.floor(tAnim * 8) % 2 ? SPR.poursuivant1 : SPR.poursuivant2;
+  const col = Math.max(0, Math.floor((S.p.x - S.chasse) / T)), s = sommet(S, col);
+  const sol = decalY + (s === Infinity ? sommet(S, Math.floor(S.p.x / T)) : s);
+  sprite(img, x, (isFinite(sol) ? sol : decalY + HAUT - 32) - 28, 16, 28);
 }
 
 function dessinerLapin() {
@@ -1007,6 +1235,8 @@ function dessiner(dt) {
   dessinerFond();
   dessinerNiveau();
   dessinerEntites();
+  dessinerProjectiles();
+  dessinerPoursuivant();
   dessinerLapin();
   dessinerParticules(dt);
 }
@@ -1015,7 +1245,11 @@ function dessiner(dt) {
 const $ = id => document.getElementById(id);
 const PROGRES_CLE = 'pompon-progres';
 let progres = (() => { try { return JSON.parse(localStorage.getItem(PROGRES_CLE)) || null; } catch (e) { return null; } })()
-  || { ouverts: 1, etoiles: [0, 0, 0, 0, 0] };
+  || {};
+progres.ouverts = progres.ouverts || 1;
+progres.etoiles = progres.etoiles || [0, 0, 0, 0, 0];
+progres.or = progres.or || [[], [], [], [], []];
+progres.records = progres.records || [0, 0, 0, 0, 0];
 function sauverProgres() { localStorage.setItem(PROGRES_CLE, JSON.stringify(progres)); }
 
 let mode = 'carte';    // 'carte' | 'intro' | 'jeu' | 'pause' | 'fin' | 'perdu'
@@ -1033,8 +1267,10 @@ function construireCarte() {
     b.type = 'button'; b.className = 'niveau' + (ouvert ? '' : ' ferme');
     b.style.background = ['#4caf50', '#2e7d4f', '#3f7f8a', '#7a8aa8', '#8a4a3a'][i];
     const et = progres.etoiles[i] || 0;
+    const nbOr = (progres.or[i] || []).filter(Boolean).length;
     b.innerHTML = '<span class="ico">' + (ouvert ? nv.ico : '🔒') + '</span><span class="num">Niveau ' + (i + 1) + '</span>' +
-      nv.nom + '<span class="et">' + (nv.bientot ? 'bientôt' : '★'.repeat(et) + '☆'.repeat(3 - et)) + '</span>';
+      nv.nom + '<span class="et">' + (nv.bientot ? 'bientôt' : '★'.repeat(et) + '☆'.repeat(3 - et)) + '</span>' +
+      (ouvert ? '<span class="extra">✨ ' + nbOr + '/3 · record ' + (progres.records[i] || 0) + '</span>' : '');
     b.addEventListener('click', () => { if (ouvert) { initAudio(); lancerNiveau(i); } });
     box.appendChild(b);
   });
@@ -1050,7 +1286,6 @@ function lancerNiveau(i) {
   $('introNum').textContent = 'Niveau ' + (i + 1);
   $('introNom').textContent = nv.nom;
   $('introTexte').textContent = nv.texte;
-  $('hudNom').textContent = (i + 1) + '. ' + nv.nom;
   mode = 'intro'; afficher('ecranIntro');
   redimensionner(); majHud();
 }
@@ -1058,6 +1293,11 @@ function majHud() {
   if (!S) return;
   $('vies').textContent = '♥' + Math.max(0, S.vies);
   $('hudCarottes').textContent = '🥕' + S.carottes;
+  $('hudOr').textContent = '✨' + S.or.filter(Boolean).length + '/3';
+  $('hudScore').textContent = String(S.score).padStart(6, '0');
+  const part = Math.max(0, Math.min(1, S.chasse / CHASSE.max));
+  $('jaugeFill').style.width = Math.round(part * 100) + '%';
+  $('jauge').classList.toggle('danger', S.chasse < 45 && !S.fini);
   const p = S.p, b = [];
   if (p.bouclier) b.push('🛡️');
   if (p.turbo > 0) b.push('⚡' + Math.ceil(p.turbo));
@@ -1069,11 +1309,16 @@ function terminerNiveau() {
   const n = etoiles(S);
   progres.etoiles[niveauCourant] = Math.max(progres.etoiles[niveauCourant] || 0, n);
   progres.ouverts = Math.max(progres.ouverts, niveauCourant + 2);
+  const dejaOr = progres.or[niveauCourant] || [];
+  progres.or[niveauCourant] = S.or.map((v, k) => v || !!dejaOr[k]);
+  const nouveauRecord = S.score > (progres.records[niveauCourant] || 0);
+  if (nouveauRecord) progres.records[niveauCourant] = S.score;
   sauverProgres();
+  $('finScore').textContent = 'Score : ' + S.score + (nouveauRecord ? '  ★ NOUVEAU RECORD !' : '  (record : ' + progres.records[niveauCourant] + ')');
   $('finEtoiles').innerHTML = '★'.repeat(n) + '<span class="vide">' + '★'.repeat(3 - n) + '</span>';
-  $('finDetail').innerHTML = '🥕 ' + S.carottesNiveau + ' / ' + S.totalCarottes + ' carottes' +
-    '<br>' + (S.viesPerdues === 0 ? 'Aucune vie perdue !' : S.viesPerdues + ' vie(s) perdue(s)') +
-    '<br><small>★ arrivée · ★ 80 % des carottes · ★ sans perdre de vie</small>';
+  $('finDetail').innerHTML = '🥕 ' + S.carottesNiveau + ' / ' + S.totalCarottes + ' carottes · ✨ ' + S.or.filter(Boolean).length + ' / 3 Carottes d\'Or' +
+    '<br>' + (S.viesPerdues === 0 ? 'Aucune vie perdue !' : S.viesPerdues + ' vie(s) perdue(s)') + ' · meilleur combo ×' + Math.max(1, S.comboMax) +
+    '<br><small>★ arrivée · ★ 80 % des carottes · ★ 3 Carottes d\'Or sans perdre de vie</small>';
   const suivant = NIVEAUX[niveauCourant + 1];
   $('btnSuivant').hidden = !suivant || !!suivant.bientot;
   mode = 'fin'; afficher('ecranFin');
@@ -1127,7 +1372,10 @@ function traiterEvenements() {
   const p = S.p;
   for (const e of S.ev) {
     if (SONS[e]) SONS[e]();
-    if (e === 'ecrase') eclats(p.x + 5, p.y + p.h, '#ffffff', 8);
+    if (e === 'ecrase') { eclats(p.x + 5, p.y + p.h, '#ffffff', 8); texte(p.x + 5, p.y - 4, '+100', '#ffffff'); }
+    if (e === 'combo') { eclats(p.x + 5, p.y + p.h, '#ffd23f', 12); texte(p.x + 5, p.y - 4, '+' + 100 * S.combo + ' ×' + S.combo, '#ffd23f'); }
+    if (e === 'or') { eclats(p.x + 5, p.y, '#ffe680', 18); texte(p.x + 5, p.y - 6, 'CAROTTE D\'OR !', '#ffd23f'); vibrer(40); }
+    if (e === 'rattrape') texte(p.x + 5, p.y - 6, 'Rattrapé !', '#ff6b7a');
     if (e === 'carotte') eclats(p.x + 5, p.y, '#ffb347', 3);
     if (e === 'vie') texte(p.x + 5, p.y - 4, '+1 ♥', '#ff6b7a');
     if (e === 'bonus') eclats(p.x + 5, p.y, '#ffd23f', 10);
