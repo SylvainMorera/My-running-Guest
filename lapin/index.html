@@ -391,12 +391,23 @@ window.addEventListener('resize', redimensionner);
 let audio = null;
 let sonActif = localStorage.getItem('lapin-son') !== 'non';
 function initAudio() {
-  if (!audio) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (AC) audio = new AC();
+  // iPhone : le son des pages web suit l'interrupteur silencieux ; « playback » demande à jouer quand même
+  // (API Audio Session de Safari, ignorée par les navigateurs qui ne la connaissent pas).
+  if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch (e) {} }
+  if (!audio) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audio = new AC(); }
+  if (!audio) return;
+  // Sur iPhone l'état peut être « suspended » ou « interrupted » (après un appel, une mise en veille…).
+  if (audio.state !== 'running') audio.resume().catch(() => {});
+  // Un son vide joué pendant un geste débloque définitivement le son sur iOS.
+  if (!audioDebloque) {
+    try { const s = audio.createBufferSource(); s.buffer = audio.createBuffer(1, 1, 22050); s.connect(audio.destination); s.start(0); audioDebloque = true; } catch (e) {}
   }
-  if (audio && audio.state === 'suspended') audio.resume();
 }
+let audioDebloque = false;
+// Safari sur iPhone n'accepte d'activer le son que pendant certains gestes (fin de toucher, clic).
+document.addEventListener('touchend', initAudio, { passive: true });
+document.addEventListener('click', initAudio);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && audio && audio.state !== 'running') audio.resume().catch(() => {}); });
 function bip(f1, f2, duree, type, volume, delai) {
   if (!sonActif || !audio) return;
   const t = audio.currentTime + (delai || 0);
