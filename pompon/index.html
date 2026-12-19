@@ -524,6 +524,37 @@ function chasseurCourseHD(pas) {
   f.push({ f: rect(10.5, 5.2, 21.5, 6.6), c: C.gilet, trait: false, ombre: false });
   return peindre(32, 56, f);
 }
+function champignonHD(ecrase) {
+  // Champignon rebondissant : chapeau violet à pois clairs, pied crème (écrasé quand il propulse)
+  const f = [], k = ecrase ? 0.7 : 1, bas = 23.5;
+  f.push({ f: rect(11, bas - 10 * k, 21, bas), c: '#f1e6cf' });
+  f.push({ f: ell(13.5, bas - 5 * k, 1.2, 2.5 * k), c: '#d8c8a8', trait: false, ombre: false });
+  const cy = bas - 11 * k;
+  f.push({ f: ell(16, cy, 15, 8 * k), c: '#8e5bd6' });
+  f.push({ f: rect(2, cy, 30, cy + 2.5 * k), c: '#6a3fae' });
+  [[9, cy - 3 * k, 2.6], [17, cy - 5 * k, 2.2], [24, cy - 2 * k, 2.4], [13, cy + 0.5 * k, 1.5]].forEach(([x, y, r]) =>
+    f.push({ f: ell(x, y, r, r * k), c: '#e6d6ff', trait: false, ombre: false }));
+  return peindre(32, 24, f);
+}
+function araigneeHD(pattes) {
+  const f = [], noir = '#2a1f33';
+  const d = pattes ? 1.2 : -1.2;
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) {
+    const y = 8 + i * 2.6, x0 = 12 + s * 4, x1 = 12 + s * (10 + (i % 2) * 1.5), yb = y + 3 + (i % 2 ? d : -d);
+    f.push({ f: poly([[x0, y - 0.6], [x1, yb - 0.6], [x1, yb + 0.8], [x0, y + 0.8]]), c: noir, ombre: false });
+  }
+  f.push({ f: ell(12, 13, 6.5, 5.5), c: '#5b3a78' });
+  f.push({ f: ell(12, 6.5, 4.2, 3.6), c: '#4a2e63' });
+  f.push({ f: ell(12, 14, 2.5, 2), c: '#c84a6a', trait: false, ombre: false });
+  f.push({ f: ell(10.3, 6.4, 1.3, 1.4), c: '#ffffff', trait: false, ombre: false });
+  f.push({ f: ell(13.7, 6.4, 1.3, 1.4), c: '#ffffff', trait: false, ombre: false });
+  f.push({ px: [[10, 7], [14, 7]], c: '#1d1b22' });
+  return peindre(24, 20, f);
+}
+SPR.champignon = champignonHD(false);
+SPR.champignonEcrase = champignonHD(true);
+SPR.araignee1 = araigneeHD(true);
+SPR.araignee2 = araigneeHD(false);
 SPR.taupe = taupeHD();
 SPR.abeille1 = abeilleHD(true);
 SPR.abeille2 = abeilleHD(false);
@@ -540,7 +571,7 @@ const HAUT = T * LIGNES;   // 192
 const PHY = {
   impulsion: 310, gravite: 1500, graviteTenue: 0.5, chuteMax: 520,
   coyote: 0.08, memoire: 0.13, double: 0.85, rebond: 0.8,
-  plumeChute: 45, turbo: 1.45,
+  plumeChute: 45, turbo: 1.45, champignon: 1.3,
   dureeTurbo: 5, dureePlume: 8, dureeAimant: 8, invincible: 1.5
 };
 const BOITE = { w: 10, h: 13, hGlisse: 7 };
@@ -549,7 +580,7 @@ const BOITE = { w: 10, h: 13, hGlisse: 7 };
 class Constructeur {
   constructor(hBase) {
     this.h = []; this.cur = hBase;
-    this.plateformes = []; this.ennemis = []; this.objets = []; this.branches = [];
+    this.plateformes = []; this.ennemis = []; this.objets = []; this.branches = []; this.champignons = [];
     this.milieu = 0; this.arrivee = 0;
   }
   get c() { return this.h.length; }
@@ -583,6 +614,9 @@ class Constructeur {
     const y0 = this.yCase(hauteur);
     this.plateformes.push({ x: (this.c + dc) * T, y: y0, y0, w: longueur * T, amp: amplitude, per: periode, ph: decalage || 0, mobile: true });
     return this;
+  }
+  champignon(dc, hauteur) {     // sur le sol actuel, ou sur une plateforme posée à « hauteur » cases
+    this.champignons.push({ x: (this.c + dc) * T + 1, y: this.yCase(hauteur !== undefined ? hauteur : this.cur) - 10, w: 14, h: 10 }); return this;
   }
   branche(dc) { this.branches.push({ x: (this.c + dc) * T, dc }); return this; }
   drapeauMilieu(dc) { this.milieu = (this.c + (dc || 0)) * T; return this; }
@@ -639,10 +673,58 @@ function niveau1() {
   return b;
 }
 
+function niveau2() {
+  const b = new Constructeur(2);
+  // Départ : apprendre le double saut sur des ravins trop larges pour un saut simple
+  b.sol(14).carottes(5, 5, 0).sol(10);
+  b.carottes(-1, 6, 1, 2.2).ravin(6).sol(10);
+  b.carottes(2, 5, 0).sol(6);
+  // Premier champignon : il propulse vers un tronc en hauteur
+  b.champignon(4).plateforme(7, 7, 5).carottesA(7, 6, 7).sol(16);
+  b.ennemi('renardeau', 6).sol(14);
+  // Première araignée : glisser dessous, ou lui sauter dessus
+  b.ennemi('araignee', 8).carottes(2, 4, 0).sol(16);
+  // Souches en escalier
+  b.sol(6, 3).carottes(0, 4, 1).sol(6, 5).carottes(0, 4, 1).sol(4, 3).sol(8, 2);
+  b.carottes(-1, 6, 1, 2).ravin(6).sol(10);
+  b.ennemi('renardeau', 5).ennemi('renardeau', 10).ennemi('herisson', 16).sol(20);
+  // Carotte d'Or n° 1 : champignon, puis double saut jusqu'au tronc le plus haut
+  b.champignon(3).plateforme(7, 6, 3).plateforme(12, 8, 3).objetA('or', 13, 8).carottesA(7, 3, 6).sol(20);
+  b.branche(5).ennemi('abeilles', 14).sol(22);
+  b.objet('gland', 3, 2).sol(8);
+  // Ravin avec un tronc au milieu
+  b.carottes(-1, 3, 1, 1).ravin(4).sol(0).plateforme(0, 4, 3).carottesA(0, 3, 4).ravin(7).sol(12);
+  // Drapeau de mi-parcours
+  b.drapeauMilieu(4).sol(14);
+  b.ennemi('araignee', 4).ennemi('araignee', 11).carottes(1, 6, 0).sol(18);
+  b.ennemi('taupe', 6).ennemi('corbeau', 14, 6).sol(20);
+  // Très grand ravin : un champignon sur un tronc pour traverser, la Carotte d'Or n° 2 tout en haut
+  b.carottes(-1, 3, 1, 1).ravin(4).sol(0).plateforme(0, 3, 3).champignon(1, 3).ravin(9).sol(12);
+  b.objetA('or', -19, 8.25);
+  b.objet('myrtille', 3, 2).sol(8);
+  // Myrtille turbo : file à travers les ennemis
+  b.ennemi('renardeau', 6).ennemi('araignee', 12).ennemi('herisson', 18).ennemi('renardeau', 24).sol(30);
+  // Plateformes mobiles au-dessus de deux ravins
+  b.plateformeMobile(2, 3, 4, 14, 2.6).ravin(8).sol(8);
+  b.plateformeMobile(2, 3, 4, 14, 2.6, Math.PI).ravin(8).sol(12);
+  b.objet('trefle', 4, 4).sol(10);
+  b.branche(4).ennemi('abeilles', 12).branche(20).sol(28);
+  // Chasseur à bouchons : son chapeau, puis un double saut pour la Carotte d'Or n° 3
+  b.carottes(2, 4, 0).ennemi('tireur', 16).objet('or', 18, 6).sol(30);
+  b.objet('aimant', 2, 1).sol(4);
+  b.carottes(2, 6, 0).champignon(10).carottes(11, 5, 6, 1).sol(22);
+  b.ennemi('araignee', 6).ennemi('taupe', 13).ennemi('renardeau', 20).sol(26);
+  b.carottes(-1, 6, 1, 2.2).ravin(6).sol(8).carottes(-1, 6, 1, 2.2).ravin(6).sol(10);
+  b.carottes(2, 6, 0).sol(10);
+  b.finir(8);
+  return b;
+}
+
 const NIVEAUX = [
   { nom: 'La Prairie', ico: '🌼', vitesse: 95, doubleSaut: false, theme: 'prairie', fabrique: niveau1,
     texte: 'Un chasseur te poursuit : ne traîne pas ! Saute sur les méchants, glisse sous les branches et trouve les 3 Carottes d\'Or cachées.' },
-  { nom: 'La Forêt profonde', ico: '🌲', bientot: true },
+  { nom: 'La Forêt profonde', ico: '🌲', vitesse: 100, doubleSaut: true, theme: 'foret', fabrique: niveau2,
+    texte: 'Nouveau : le double saut ! Appuie une 2e fois sur SAUTER en l\'air. Les champignons te propulsent (tiens SAUTER pour monter plus haut) et les araignées se glissent dessous.' },
   { nom: 'Les Marais', ico: '🐸', bientot: true },
   { nom: 'La Montagne', ico: '🏔️', bientot: true },
   { nom: 'Le Campement', ico: '⛺', bientot: true }
@@ -653,6 +735,12 @@ const THEMES = {
     ciel: ['#8fd6f7', '#d8f3ff'], collinesLoin: '#9fd889', collinesPres: '#6fc25a',
     herbe: '#58c03e', herbeClaire: '#8fe06a', terre: '#b97a42', terreFonce: '#93592c', caillou: '#d9a66a',
     planche: '#a9672e', plancheClaire: '#d08f4c', fleurs: ['#ffffff', '#ffd23f', '#ff7aa8']
+  },
+  foret: {
+    foret: true,
+    ciel: ['#3e7a52', '#a9d6a0'], collinesLoin: '#2f6140', collinesPres: '#244d33',
+    herbe: '#3f8f3a', herbeClaire: '#72c44e', terre: '#5e3d26', terreFonce: '#432a19', caillou: '#7a5838',
+    planche: '#6b4529', plancheClaire: '#6fae3a', tronc: true, fleurs: ['#f4ecff', '#ff7a7a', '#ffd23f']
   }
 };
 
@@ -676,6 +764,14 @@ function tuiles(th) {
     for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? th.terreFonce : th.caillou; x.fillRect(Math.floor(hachage(i + 90) * 28), Math.floor(hachage(i + 130) * 29), 3, 2); }
   });
   const planche = toile(32, 16, x => {
+    if (th.tronc) {      // tronc moussu
+      x.fillStyle = th.planche; x.fillRect(0, 0, 32, 14);
+      x.fillStyle = '#54351f'; for (let i = 0; i < 32; i += 6) x.fillRect(i + (i % 12 ? 1 : 3), 5, 4, 1);
+      x.fillStyle = '#54351f'; x.fillRect(0, 9, 32, 1);
+      x.fillStyle = th.plancheClaire; x.fillRect(0, 0, 32, 4); x.fillRect(5, 4, 6, 1); x.fillRect(20, 4, 8, 2);
+      x.fillStyle = 'rgba(0,0,0,.28)'; x.fillRect(0, 12, 32, 2);
+      return;
+    }
     x.fillStyle = th.planche; x.fillRect(0, 0, 32, 14);
     x.fillStyle = th.plancheClaire; x.fillRect(0, 0, 32, 3);
     x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, 12, 32, 2); x.fillRect(15, 3, 2, 9);
@@ -695,6 +791,7 @@ function nouvelEtat(n) {
     n, vitesse: def.vitesse, doubleSaut: def.doubleSaut,
     h: b.h, largeur: b.h.length * T,
     plateformes: b.plateformes.map(p => ({ ...p, yPrec: p.y })),
+    champignons: b.champignons.map(c => ({ ...c, t: 1 })),
     branches: b.branches.map(br => ({ x: br.x, w: 28, y: 0, h: 9, col: Math.floor(br.x / T) })),
     objets: b.objets.map((o, i) => ({ ...o, id: i, pris: false, iOr: o.type === 'or' ? iOr++ : -1 })),
     ennemis: [], projectiles: [], milieu: b.milieu, arrivee: b.arrivee,
@@ -717,7 +814,7 @@ function nouveauLapin(S, x) {
     mort: 0, h: BOITE.h, surPl: -1, cause: '' };
 }
 function creerEnnemi(S, e, i) {
-  const taille = { renardeau: [14, 9], herisson: [14, 10], corbeau: [14, 9], taupe: [12, 10], abeilles: [14, 9], tireur: [10, 26] }[e.type];
+  const taille = { araignee: [10, 8], renardeau: [14, 9], herisson: [14, 10], corbeau: [14, 9], taupe: [12, 10], abeilles: [14, 9], tireur: [10, 26] }[e.type];
   const col = Math.floor(e.x / T);
   const o = { id: i, type: e.type, x: e.x, w: taille[0], h: taille[1], vx: 0, vy: 0, etat: 'vivant', t: hachage(i) * 3, actif: false };
   const sol = sommet(S, col);
@@ -725,6 +822,7 @@ function creerEnnemi(S, e, i) {
   else if (e.type === 'taupe') { o.sol = sol; o.y = sol; o.phase = 'cachee'; o.sortie = 0; o.tp = 0; }
   else if (e.type === 'abeilles') { o.yc = sol - 26; o.y = o.yc; }
   else if (e.type === 'tireur') { o.y = sol - o.h; o.tir = 0.6; o.coups = 0; }
+  else if (e.type === 'araignee') { o.yBas = sol - 16; o.yHaut = sol - 64; o.y = o.yHaut; }
   else o.y = sol - o.h;
   return o;
 }
@@ -821,6 +919,16 @@ function etape(S, E, dt, largeurVue) {
       if (p.x + BOITE.w > pl.x && p.x < pl.x + pl.w && ancienBas <= pl.y + marge && bas >= pl.y - (pl.mobile ? 2 : 0) && pl.y < appui) { appui = pl.y; iPl = i; }
     });
   }
+  // Champignons rebondissants : ils propulsent Pompon dès qu'il les touche
+  for (const c of S.champignons) {
+    c.t += dt;
+    if (p.vy > -60 && p.x + BOITE.w > c.x && p.x < c.x + c.w && bas > c.y && p.y < c.y + c.h) {
+      if (p.glisse) { p.glisse = false; p.h = BOITE.h; }
+      p.y = c.y - p.h; p.vy = -PHY.impulsion * PHY.champignon; p.auSol = false; p.surPl = -1; p.tAir = PHY.coyote;
+      p.doubleUtilise = false; p.memoire = -1; c.t = 0; ev.push('champignon');
+      return;
+    }
+  }
   const etaitAuSol = p.auSol;
   if (p.vy >= 0 && bas >= appui && ancienBas <= appui + 6) {
     p.y = appui - p.h; p.vy = 0; p.auSol = true; p.tAir = 0; p.doubleUtilise = false; p.surPl = iPl;
@@ -828,6 +936,9 @@ function etape(S, E, dt, largeurVue) {
   } else {
     p.auSol = false; p.surPl = -1; p.tAir += dt;
   }
+
+  // Plafond : on ne sort pas par le haut de l'écran (feuillage, ciel)
+  if (p.y < 2) { p.y = 2; if (p.vy < 0) p.vy = 0; }
 
   // Chute dans un ravin
   if (p.y > HAUT + 6) { p.cause = 'chute'; perdreVie(S, true); return; }
@@ -863,6 +974,10 @@ function etape(S, E, dt, largeurVue) {
       else if (e.phase === 'dehors') { e.tp -= dt; if (e.tp <= 0) e.phase = 'rentre'; }
       else if (e.phase === 'rentre') { e.sortie = Math.max(0, e.sortie - dt / 0.25); if (e.sortie <= 0) { e.phase = 'cachee'; e.tp = 1.2; } }
       if (e.sortie <= 0.05) continue;
+    } else if (e.type === 'araignee') {
+      // Elle monte et descend au bout de son fil ; en bas, on peut toujours glisser dessous
+      const k = 0.5 + 0.5 * Math.cos(e.t * 2 * Math.PI / 2.8);
+      e.y = e.yBas + (e.yHaut - e.yBas) * k;
     } else if (e.type === 'abeilles') {
       e.x -= 18 * dt;
       e.y = e.yc + Math.sin(e.t * 2.4) * 7;     // zigzag : en bas on glisse dessous, en haut on saute par-dessus
@@ -1006,7 +1121,8 @@ const SONS = {
   tremplin: () => bip(200, 900, 0.2, 'square', 0.06),
   tir: () => bip(180, 90, 0.08, 'square', 0.05),
   taupe: () => bip(220, 440, 0.1, 'triangle', 0.05),
-  rattrape: () => melodie([392, 330, 262], 0.12, 'sawtooth')
+  rattrape: () => melodie([392, 330, 262], 0.12, 'sawtooth'),
+  champignon: () => { bip(140, 520, 0.22, 'triangle', 0.09); bip(520, 900, 0.12, 'square', 0.03, 0.08); }
 };
 function vibrer(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
 
@@ -1039,6 +1155,7 @@ function dessinerFond() {
   const grad = ctx.createLinearGradient(0, 0, 0, H);
   grad.addColorStop(0, th.ciel[0]); grad.addColorStop(1, th.ciel[1]);
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  if (th.foret) { dessinerForet(); return; }
   // Soleil
   const sx = Math.round(W * 0.62);
   ctx.fillStyle = '#fff3a6'; ctx.fillRect(sx, decalY + 26, 18, 18);
@@ -1059,6 +1176,31 @@ function dessinerFond() {
       const hh = Math.round(hc / 2) * 2;
       ctx.fillRect(x, decalY + HAUT - 32 - hh, 4, hh + 40);
     }
+  }
+}
+
+function dessinerForet() {
+  // Rayons de lumière, troncs lointains puis proches, feuillage en haut
+  ctx.fillStyle = 'rgba(255,255,210,0.10)';
+  for (let i = 0; i < 4; i++) {
+    const x0 = ((i * 170 - camX * 0.05) % (W + 200) + W + 200) % (W + 200) - 100;
+    ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0 + 30, 0); ctx.lineTo(x0 + 90, H); ctx.lineTo(x0 + 50, H); ctx.fill();
+  }
+  const couches = [['#4d7f5a', '#43724f', 0.2, 70, 10], ['#35593f', '#2c4b35', 0.45, 46, 16]];
+  for (const [coul, ombre, vit, ecart, larg] of couches) {
+    const dec = camX * vit;
+    for (let k = Math.floor(dec / ecart) - 1; k < (dec + W) / ecart + 1; k++) {
+      const x = Math.round(k * ecart - dec + hachage(k * 13 + larg) * ecart * 0.6), l = larg + Math.floor(hachage(k * 5 + larg) * 6);
+      ctx.fillStyle = coul; ctx.fillRect(x, 0, l, H);
+      ctx.fillStyle = ombre; ctx.fillRect(x + l - 3, 0, 3, H);
+    }
+  }
+  // Feuillage (canopée) en haut de l'écran
+  const dc = camX * 0.6;
+  for (let k = Math.floor(dc / 8) - 1; k * 8 - dc < W + 8; k++) {
+    const x = Math.round(k * 8 - dc), hf = 10 + Math.round(hachage(k + 500) * 14) + (decalY > 0 ? 40 : 0);
+    ctx.fillStyle = '#1f4a2c'; ctx.fillRect(x, 0, 9, hf);
+    ctx.fillStyle = '#2b6439'; ctx.fillRect(x + 2, hf - 4, 5, 3);
   }
 }
 
@@ -1090,6 +1232,11 @@ function dessinerNiveau() {
   for (const pl of S.plateformes) {
     if (pl.x + pl.w < camX - 20 || pl.x > camX + W + 20) continue;
     for (let x = pl.x; x < pl.x + pl.w; x += T) sprite(TUILES.planche, x - camX, decalY + pl.y, T, 8);
+  }
+  // Champignons rebondissants
+  for (const c of S.champignons) {
+    const x = c.x - camX; if (x < -20 || x > W + 20) continue;
+    sprite(c.t < 0.18 ? SPR.champignonEcrase : SPR.champignon, x - 1, decalY + c.y + c.h - 12, 16, 12);
   }
   // Branches basses : un arbre en arrière-plan dont une branche pend au-dessus du chemin
   for (const br of S.branches) {
@@ -1172,6 +1319,10 @@ function dessinerEntites() {
         continue;
       }
       img = SPR.abeille1; w = 9; h = 7;
+    }
+    else if (e.type === 'araignee') {
+      if (e.etat === 'vivant') { ctx.fillStyle = 'rgba(235,235,245,0.75)'; ctx.fillRect(Math.round(x + 5), 0, 1, Math.max(0, Math.round(y + 1))); }
+      img = Math.floor(e.t * 5) % 2 ? SPR.araignee1 : SPR.araignee2; w = 12; h = 10; dx = -1; dy = -1;
     }
     else if (e.type === 'tireur') { img = SPR.chasseur; w = 16; h = 28; dx = -4; dy = -2; }
     else { img = Math.floor(e.t * 6) % 2 ? SPR.corbeau1 : SPR.corbeau2; w = 16; h = 10; dx = -1; }
