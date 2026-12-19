@@ -1,6 +1,6 @@
 # Lapin Runner
 
-Jeu de course sans fin pour téléphone, en pixel art : un lapin saute par-dessus des buissons, des renards et des chasseurs, et ramasse des carottes. Tous les dessins sont originaux et générés dans le code, ainsi que les sons. Il n'y a aucun fichier externe.
+Jeu de course sans fin pour téléphone, en pixel art : un lapin saute par-dessus des buissons, des renards et des chasseurs, et ramasse des carottes. Tous les dessins sont originaux et générés dans le code, ainsi que les sons. Les personnages sont dessinés en haute définition : deux pixels de dessin par pixel de jeu, avec un contour, des reflets et des ombres. Il n'y a aucun fichier externe.
 
 ## Jouer sur iPhone
 
@@ -33,4 +33,4 @@ Jeu de course sans fin pour téléphone, en pixel art : un lapin saute par-dessu
 
 - `index.html` : tout le jeu (dessins, sons, règles). Les réglages sont dans l'objet `REGLAGES`.
 - `manifest.webmanifest`, `sw.js`, `icons/` : installation sur l'écran d'accueil et jeu hors connexion. Incrémente `VERSION` dans `sw.js` à chaque modification.
-- `../tools/build-lapin-icons.js` : régénère les icônes à partir du dessin du lapin (`node tools/build-lapin-icons.js`).
+- `../tools/build-lapin-icons.js` : régénère les icônes à partir du dessin du lapin du jeu (`node tools/build-lapin-icons.js`, nécessite Playwright).

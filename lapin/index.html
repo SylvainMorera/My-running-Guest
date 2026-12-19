@@ -120,158 +120,6 @@ const PAL = {
 };
 
 const DESSINS = {
-  lapin1: [
-    "........GG.GG...",
-    "........GP.GP...",
-    "........GP.GP...",
-    "........GP.GP...",
-    ".......GGGGGGG..",
-    "......GGGGGGKGG.",
-    "......GGGGGGGGGP",
-    ".WW..GGGGGGGGGG.",
-    "WWWGGGGGGGGGGG..",
-    ".WGGGGGGGGGGG...",
-    "..GGGGWWWWGGG...",
-    "..GGGWWWWWGGG...",
-    "...GGGGGGGGG....",
-    "...GG.....GG....",
-    "..GG.......GG...",
-    "..DD.......DD..."
-  ],
-  lapin2: [
-    "........GG.GG...",
-    "........GP.GP...",
-    "........GP.GP...",
-    "........GP.GP...",
-    ".......GGGGGGG..",
-    "......GGGGGGKGG.",
-    "......GGGGGGGGGP",
-    ".WW..GGGGGGGGGG.",
-    "WWWGGGGGGGGGGG..",
-    ".WGGGGGGGGGGG...",
-    "..GGGGWWWWGGG...",
-    "..GGGWWWWWGGG...",
-    "...GGGGGGGGG....",
-    "....GG...GG.....",
-    "....GG...GG.....",
-    "....DD...DD....."
-  ],
-  lapinSaut: [
-    ".........GG.GG..",
-    ".........GP.GP..",
-    "........GP.GP...",
-    "........GP.GP...",
-    ".......GGGGGGG..",
-    "......GGGGGGKGG.",
-    "......GGGGGGGGGP",
-    ".WW..GGGGGGGGGG.",
-    "WWWGGGGGGGGGGG..",
-    ".WGGGGGGGGGGG...",
-    "..GGGGWWWWGGG...",
-    "..GGGWWWWWGGGG..",
-    ".GGGGGGGGG..GGG.",
-    "GGG...........DD",
-    "DD..............",
-    "................"
-  ],
-  lapinMort: [
-    "........GG.GG...",
-    "........GP.GP...",
-    "........GP.GP...",
-    "........GP.GP...",
-    ".......GGGGGGG..",
-    "......GGGGGKGKG.",
-    "......GGGGGGKGGP",
-    ".WW..GGGGGKGKGG.",
-    "WWWGGGGGGGGGGG..",
-    ".WGGGGGGGGGGG...",
-    "..GGGGWWWWGGG...",
-    "..GGGWWWWWGGG...",
-    "...GGGGGGGGG....",
-    "...GG.....GG....",
-    "..GG.......GG...",
-    "..DD.......DD..."
-  ],
-  renard1: [
-    "..O.O...............",
-    "..OOO...............",
-    ".OOKOO..............",
-    "KOOOOOOOOOOOOOO....O",
-    ".ooOOOOOOOOOOOOO..OO",
-    "..ooOOOOOOOOOOOOOOOo",
-    "....OOOOOOOOOOOO.ooo",
-    "....OO........OO....",
-    "...OO..........OO...",
-    "...KK..........KK..."
-  ],
-  renard2: [
-    "..O.O...............",
-    "..OOO...............",
-    ".OOKOO..............",
-    "KOOOOOOOOOOOOOO.....",
-    ".ooOOOOOOOOOOOOO...O",
-    "..ooOOOOOOOOOOOOOOOO",
-    "....OOOOOOOOOOOO.ooo",
-    ".....OO......OO.....",
-    ".....OO......OO.....",
-    ".....KK......KK....."
-  ],
-  chasseur: [
-    "......VVVV......",
-    ".....VVVVVV.....",
-    "...HHHHHHHHHH...",
-    ".....SSSSSS.....",
-    "....SKSSSSS.....",
-    ".....SSSSSS.....",
-    ".....SBBBSS.....",
-    "......SSSS......",
-    "....HHHHHHHH....",
-    "...HHHHHHHHHH...",
-    "KKKKKKKKKKSHH...",
-    "..BKKKKKKSHHH...",
-    "...HHHHHHHHHH...",
-    "...HHHHHHHHHH...",
-    "...HHHHHHHHHH...",
-    "....HHHHHHHH....",
-    "....VVVVVVVV....",
-    "....VVVVVVVV....",
-    "....VVVVVVVV....",
-    "....VVV..VVV....",
-    "....VVV..VVV....",
-    "....VVV..VVV....",
-    "....VVV..VVV....",
-    "....VVV..VVV....",
-    "....VVV..VVV....",
-    "....VVV..VVV....",
-    "...BBBB..BBBB...",
-    "...BBBB..BBBB..."
-  ],
-  buisson: [
-    ".....gggg.......",
-    "...ggLLggg.gg...",
-    "..gLLggggggLLg..",
-    ".gLggggLgggggLg.",
-    ".ggggLggggLgggg.",
-    "gLgggggggggggLgg",
-    "gggLggggLgggggLg",
-    "ggggggggggggLggg",
-    "gLgggLgggggggggg",
-    "gggggggggLgggggg",
-    ".gggggggggggggg.",
-    "..BB........BB.."
-  ],
-  carotte: [
-    "..F.F..",
-    "...F...",
-    "..FFF..",
-    ".CCCCC.",
-    ".CCcCC.",
-    "..CCCC.",
-    "..CcC..",
-    "..CCC..",
-    "...CC..",
-    "...C..."
-  ],
   nuage: [
     ".....WWWW.......",
     "...WWWWWWWW.WW..",
@@ -306,6 +154,204 @@ function fabriquerSprite(lignes) {
 }
 const SPR = {};
 for (const nom in DESSINS) SPR[nom] = fabriquerSprite(DESSINS[nom]);
+
+// ---------- Personnages en haute définition ----------
+// Chaque personnage est décrit par des formes (ellipses, rectangles, polygones) sur une grille
+// deux fois plus fine que le jeu. Le peintre les transforme en pixels, ajoute un contour sombre,
+// les traits entre les parties, un reflet en haut et une ombre en bas de chaque forme.
+function ell(cx, cy, rx, ry, rot) {
+  const c = Math.cos(rot || 0), s = Math.sin(rot || 0);
+  return (x, y) => { const dx = x - cx, dy = y - cy, u = dx * c + dy * s, v = -dx * s + dy * c;
+    return (u * u) / (rx * rx) + (v * v) / (ry * ry) <= 1; };
+}
+function rect(x1, y1, x2, y2) { return (x, y) => x >= x1 && x <= x2 && y >= y1 && y <= y2; }
+function poly(pts) {
+  return (x, y) => { let d = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const [xi, yi] = pts[i], [xj, yj] = pts[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d;
+    } return d; };
+}
+function rvb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function teinte(h, vers, t) { const a = rvb(h); return a.map((v, i) => Math.round(v + (vers[i] - v) * t)); }
+const CONTOUR = [34, 24, 28];
+
+function peindre(w, h, formes) {
+  // 1 pixel de marge autour pour le contour.
+  const W2 = w + 2, H2 = h + 2;
+  const ids = new Int16Array(W2 * H2).fill(-1);
+  const dans = (k, x, y) => { const f = formes[k]; if (f.px) return f.px.some(p => p[0] === x && p[1] === y);
+    return f.f(x + 0.5, y + 0.5); };
+  formes.forEach((f, k) => {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (dans(k, x, y)) ids[(y + 1) * W2 + x + 1] = k;
+  });
+  const c = document.createElement('canvas'); c.width = W2; c.height = H2;
+  const x2d = c.getContext('2d'); const img = x2d.createImageData(W2, H2); const d = img.data;
+  const id = (x, y) => (x < 0 || y < 0 || x >= W2 || y >= H2) ? -1 : ids[y * W2 + x];
+  for (let Y = 0; Y < H2; Y++) for (let X = 0; X < W2; X++) {
+    const k = id(X, Y); let col = null;
+    if (k < 0) {
+      if (id(X - 1, Y) >= 0 || id(X + 1, Y) >= 0 || id(X, Y - 1) >= 0 || id(X, Y + 1) >= 0) col = CONTOUR;
+    } else {
+      const f = formes[k], x = X - 1, y = Y - 1;
+      col = rvb(f.c);
+      if (f.ombre !== false && !f.px) {
+        if (!dans(k, x, y - 1)) col = teinte(f.c, [255, 255, 255], 0.38);
+        else if (!dans(k, x, y + 1) || !dans(k, x, y + 2)) col = teinte(f.c, [0, 0, 0], 0.28);
+      }
+      if (f.trait !== false && !f.px) {
+        const v = [id(X - 1, Y), id(X + 1, Y), id(X, Y - 1), id(X, Y + 1)];
+        // Trait entre deux parties de couleurs différentes (sur la partie du dessus).
+        if (v.some(n => n >= 0 && n < k && formes[n].c !== f.c)) col = teinte(f.c, CONTOUR, 0.6);
+      }
+    }
+    if (col) { const i = (Y * W2 + X) * 4; d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255; }
+  }
+  x2d.putImageData(img, 0, 0);
+  c.hd = true;
+  return c;
+}
+
+const COUL = {
+  gris: '#bdb8c4', blanc: '#f8f5ef', rose: '#f39bb4', noir: '#1d1b22', oeil: '#ffffff',
+  roux: '#e36a1e', creme: '#fbe8cc', brun: '#5b2e15', bottes: '#4a2a14',
+  vert: '#4f6d2d', gilet: '#ff7d12', peau: '#f2c192', fusil: '#3c3c46', bois: '#8a5226',
+  feuille: '#2f9a3a', feuilleClaire: '#5cc24a', baie: '#e0303a', carotte: '#ff8a1a', fane: '#3fae3a'
+};
+
+function lapinHD(pose) {
+  const C = COUL, f = [];
+  // Oreille du fond
+  f.push({ f: ell(19.5, 7, 2.3, 6.3, -0.35), c: C.gris });
+  f.push({ f: ell(19.7, 7.5, 1, 4.6, -0.35), c: C.rose, trait: false, ombre: false });
+  // Queue
+  f.push({ f: ell(5.5, 16.5, 3.3, 3.3), c: C.blanc });
+  // Pattes selon la pose
+  if (pose === 'A') {
+    f.push({ f: ell(6, 28.6, 4.6, 1.9), c: C.gris });
+    f.push({ f: ell(20.5, 26, 1.8, 3.6, 0.45), c: C.gris });
+    f.push({ f: ell(22.5, 29, 3, 1.6), c: C.gris });
+  } else if (pose === 'B') {
+    f.push({ f: ell(10.5, 29, 4.6, 1.8), c: C.gris });
+    f.push({ f: ell(17.5, 26.5, 1.8, 3.4), c: C.gris });
+    f.push({ f: ell(18, 29.2, 3, 1.5), c: C.gris });
+  } else if (pose === 'saut') {
+    f.push({ f: ell(3.8, 25.5, 4.8, 1.9, -0.5), c: C.gris });
+    f.push({ f: ell(23.5, 24.5, 1.8, 3.4, -0.8), c: C.gris });
+    f.push({ f: ell(25.5, 26.5, 2.8, 1.5, 0.4), c: C.gris });
+  } else {
+    f.push({ f: ell(6, 28.6, 4.6, 1.9), c: C.gris });
+    f.push({ f: ell(21.5, 29, 3, 1.6), c: C.gris });
+  }
+  // Corps, ventre, cuisse
+  f.push({ f: ell(14.5, 19.5, 9.6, 6.6), c: C.gris });
+  f.push({ f: ell(16.5, 22.8, 6, 3), c: C.blanc, trait: false });
+  f.push({ f: ell(9.5, 21.5, 5.2, 5.2), c: C.gris });
+  // Tête, oreille avant, museau
+  f.push({ f: ell(23, 13, 6.6, 5.6), c: C.gris });
+  f.push({ f: ell(23.8, 6, 2.4, 6.4, 0.15), c: C.gris });
+  f.push({ f: ell(23.9, 6.5, 1.1, 4.7, 0.15), c: C.rose, trait: false, ombre: false });
+  f.push({ f: ell(26.8, 15.2, 3, 2.2), c: C.blanc, trait: false });
+  f.push({ f: ell(29.6, 13.4, 1.3, 1.1), c: C.rose, trait: false, ombre: false });
+  if (pose === 'mort') {
+    f.push({ px: [[24, 10], [26, 10], [25, 11], [24, 12], [26, 12]], c: C.noir });
+    f.push({ px: [[27, 17], [28, 17], [28, 18]], c: C.rose });
+  } else {
+    f.push({ f: ell(25.6, 11.6, 1.4, 1.9), c: C.noir, trait: false, ombre: false });
+    f.push({ px: [[25, 10]], c: C.oeil });
+  }
+  return peindre(32, 32, f);
+}
+
+function renardHD(pose) {
+  const C = COUL, f = [];
+  // Pattes
+  const pattes = pose === 'A'
+    ? [[12, 0.35], [16.5, -0.35], [27, 0.35], [31.5, -0.4]]
+    : [[13.5, 0], [15, 0.1], [28.5, -0.1], [30, 0]];
+  pattes.forEach(([x, r]) => {
+    f.push({ f: ell(x, 15.8, 1.4, 3.3, r), c: C.brun });
+    f.push({ f: ell(x - Math.sin(r) * 3, 18.6, 1.7, 0.9), c: C.noir, ombre: false });
+  });
+  // Queue
+  f.push({ f: ell(32.5, 9, 7, 3.3, -0.45), c: C.roux });
+  f.push({ f: ell(38, 6, 2.6, 2.2), c: C.creme });
+  // Corps
+  f.push({ f: ell(22, 11, 10.6, 4.6), c: C.roux });
+  f.push({ f: ell(21, 14.2, 7, 1.7), c: C.creme, trait: false });
+  f.push({ f: ell(13.5, 12.5, 3.6, 3.1), c: C.creme });
+  // Tête
+  f.push({ f: poly([[6, 0.5], [4.5, 5.5], [9.5, 5]]), c: C.roux });
+  f.push({ f: poly([[11.5, 0.5], [9, 5], [13.8, 5.5]]), c: C.roux });
+  f.push({ f: ell(9, 8, 4.9, 4), c: C.roux });
+  f.push({ f: poly([[0.5, 10.5], [7, 6.3], [8.5, 11.8]]), c: C.roux });
+  f.push({ f: ell(5, 11.2, 3.3, 1.4), c: C.creme, trait: false });
+  f.push({ f: ell(1.6, 10.3, 1.2, 1.1), c: C.noir, ombre: false });
+  f.push({ f: ell(7.8, 7.6, 1.4, 1), c: C.noir, trait: false, ombre: false });
+  f.push({ px: [[7, 7]], c: C.oeil });
+  return peindre(40, 20, f);
+}
+
+function chasseurHD() {
+  const C = COUL, f = [];
+  f.push({ f: ell(11, 53.6, 4.8, 2.3), c: C.bottes });
+  f.push({ f: ell(21.5, 53.6, 4.8, 2.3), c: C.bottes });
+  f.push({ f: rect(8, 37, 14, 52), c: C.vert });
+  f.push({ f: rect(18, 37, 24, 52), c: C.vert });
+  f.push({ f: ell(22, 28, 3, 6.5, 0.3), c: C.gilet });
+  f.push({ f: rect(6, 22, 26, 36), c: C.gilet });
+  f.push({ f: ell(16, 22.5, 10, 3.5), c: C.gilet });
+  f.push({ f: rect(15.5, 24, 16.5, 35), c: '#c95c08', trait: false, ombre: false });
+  f.push({ f: rect(7, 35, 25, 38), c: C.brun });
+  f.push({ f: poly([[18, 26.5], [27, 25], [28, 30.5], [19, 31]]), c: C.bois });
+  f.push({ f: rect(0, 26.5, 19, 28.5), c: C.fusil });
+  f.push({ f: ell(13, 26.5, 3, 4.6, -1.0), c: C.gilet });
+  f.push({ f: ell(9.5, 28.6, 2.4, 2.1), c: C.peau });
+  f.push({ f: rect(13, 17, 19, 21), c: C.peau });
+  f.push({ f: ell(16, 13, 6.3, 6.3), c: C.peau });
+  f.push({ f: ell(21.5, 13.5, 1.5, 2), c: C.peau });
+  f.push({ f: ell(9.8, 14, 2.3, 1.9), c: C.peau });
+  f.push({ f: ell(12.8, 17.2, 3.9, 1.6), c: C.brun, trait: false });
+  f.push({ f: ell(12.6, 11.6, 1, 1.4), c: C.noir, trait: false, ombre: false });
+  f.push({ f: rect(11, 8.6, 14.5, 9.6), c: C.brun, trait: false, ombre: false });
+  f.push({ f: ell(16, 4.8, 6.2, 4.4), c: C.vert });
+  f.push({ f: ell(16, 7.6, 9.6, 1.9), c: C.vert });
+  f.push({ f: rect(10.5, 5.2, 21.5, 6.6), c: C.gilet, trait: false, ombre: false });
+  return peindre(32, 56, f);
+}
+
+function buissonHD() {
+  const C = COUL, f = [];
+  f.push({ f: rect(7, 20, 9, 23), c: C.brun, ombre: false });
+  f.push({ f: rect(22, 20, 24, 23), c: C.brun, ombre: false });
+  [[8, 15, 7.5, 6.8], [16, 9.5, 8, 8], [24, 14, 7.5, 7.3], [12.5, 17.5, 8, 4.6], [20.5, 17.5, 8, 4.6]]
+    .forEach(([x, y, rx, ry]) => f.push({ f: ell(x, y, rx, ry), c: C.feuille }));
+  f.push({ px: [[12, 6], [13, 5], [19, 4], [5, 12], [6, 11], [24, 9], [25, 8], [16, 12], [10, 15]], c: C.feuilleClaire });
+  f.push({ px: [[20, 10], [9, 11], [27, 15], [14, 16]], c: C.baie });
+  return peindre(32, 24, f);
+}
+
+function carotteHD() {
+  const C = COUL, f = [];
+  f.push({ f: ell(4.8, 3.5, 1.4, 3.6, -0.5), c: C.fane });
+  f.push({ f: ell(9.2, 3.5, 1.4, 3.6, 0.5), c: C.fane });
+  f.push({ f: ell(7, 3, 1.3, 3.2), c: C.fane });
+  f.push({ f: poly([[1.5, 7], [12.5, 7], [7.5, 19.8], [6.5, 19.8]]), c: C.carotte });
+  f.push({ f: ell(7, 7.5, 5.5, 2.2), c: C.carotte });
+  f.push({ px: [[4, 10], [5, 10], [8, 13], [9, 13], [5, 15], [6, 15]], c: '#c9600c' });
+  return peindre(14, 20, f);
+}
+
+SPR.lapin1 = lapinHD('A');
+SPR.lapin2 = lapinHD('B');
+SPR.lapinSaut = lapinHD('saut');
+SPR.lapinMort = lapinHD('mort');
+SPR.renard1 = renardHD('A');
+SPR.renard2 = renardHD('B');
+SPR.chasseur = chasseurHD();
+SPR.buisson = buissonHD();
+SPR.carotte = carotteHD();
+
 
 // ---------- Réglages du jeu (unités : pixels du jeu, secondes) ----------
 const REGLAGES = {
@@ -577,7 +623,13 @@ function melange(a, b, t) {
   const bl = (pa & 255) * (1 - t) + (pb & 255) * t;
   return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (bl | 0) + ')';
 }
-function sprite(img, x, y) { ctx.drawImage(img, Math.round(x), Math.round(y)); }
+function sprite(img, x, y) {
+  if (img.hd) {
+    // Sprite haute définition : 2 pixels de dessin par pixel de jeu, plus 1 pixel de contour autour.
+    const px = Math.round(x * 2) / 2 - 0.5, py = Math.round(y * 2) / 2 - 0.5;
+    ctx.drawImage(img, px, py, img.width / 2, img.height / 2);
+  } else ctx.drawImage(img, Math.round(x), Math.round(y));
+}
 
 function dessiner() {
   if (!lapin) return;

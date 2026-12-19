@@ -2,7 +2,7 @@
 // Stratégie « cache d'abord, mise à jour en arrière-plan ».
 // Incrémenter VERSION à chaque modification d'un fichier du jeu.
 // Le site héberge d'autres apps sur la même origine : on ne supprime QUE les caches « lapin-runner-* ».
-var VERSION = 'lapin-runner-v1';
+var VERSION = 'lapin-runner-v2';
 var FICHIERS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
